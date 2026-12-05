@@ -1277,14 +1277,14 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: 财务收支与利润表（类金蝶 P&L + 酒店 GOP） ==================== -->
+    <!-- ==================== TAB 2: 财务收支与利润表（民宿精简版 USALI 经营财报） ==================== -->
     <section id="tab-expense" class="hidden space-y-5">
-      <!-- 一、顶部类金蝶「简版利润表（P&L）+ 现金流」核心看板 -->
+      <!-- 一、顶部酒店 6 大核心经营指标 + 民宿精简版 USALI 经营损益表 -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div>
-            <h2 class="text-sm font-semibold">一、经营损益（P&amp;L）与现金流阶梯</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">客房收入自动联动「每日经营与调价」台账，叠加其他收入与 4 大标准财务科目核算毛利、GOP 与现金结余</p>
+            <h2 class="text-sm font-semibold">一、酒店核心经营指标（USALI 简版）</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">自动联动「每日经营与调价」售出间夜/客房收入、本页流水与「保本与分月沙盘」装修折旧（含房租口径）</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
@@ -1303,50 +1303,56 @@
           </div>
         </div>
 
-        <!-- 5 阶梯核心损益 KPI 卡 -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-            <div id="pnl-k1-lbl" class="text-xs text-[var(--muted-foreground)]">营业总收入</div>
-            <div id="pnl-k1-val" class="text-xl font-bold num mt-1 text-[var(--primary)]">¥0</div>
-            <div id="pnl-k1-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5 num">客房 ¥0 · 其他 ¥0</div>
+        <!-- 6 大酒店核心经营指标 KPI 卡 -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">出租率 (OCC)</div>
+            <div id="usali-occ-val" class="text-lg font-bold num mt-1 text-[var(--primary)]">0.0%</div>
+            <div id="usali-occ-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5 num">售出 0 / 186 间夜</div>
           </div>
-          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-xs text-[var(--muted-foreground)]">主营业务成本</div>
-            <div id="pnl-k2-val" class="text-xl font-bold num mt-1">¥0</div>
-            <div id="pnl-k2-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5 num">占总营收 0.0%</div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">平均房价 (ADR)</div>
+            <div id="usali-adr-val" class="text-lg font-bold num mt-1">—</div>
+            <div id="usali-adr-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5 num">客房 ¥0</div>
           </div>
-          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-xs text-[var(--muted-foreground)]">毛利润 (Gross)</div>
-            <div id="pnl-k3-val" class="text-xl font-bold num mt-1 text-[var(--success)]">¥0</div>
-            <div id="pnl-k3-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5 num">毛利率 0.0%</div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">RevPAR</div>
+            <div id="usali-revpar-val" class="text-lg font-bold num mt-1">¥0</div>
+            <div id="usali-revpar-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5">每间可售房收入</div>
           </div>
-          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-xs text-[var(--muted-foreground)]">营业利润 (GOP)</div>
-            <div id="pnl-k4-val" class="text-xl font-bold num mt-1 text-[var(--success)]">¥0</div>
-            <div id="pnl-k4-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5 num">GOP 率 0.0%</div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">GOPPAR</div>
+            <div id="usali-goppar-val" class="text-lg font-bold num mt-1 text-[var(--success)]">¥0</div>
+            <div id="usali-goppar-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5">单房经营毛利</div>
           </div>
-          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] col-span-2 sm:col-span-1">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">GOP 率（含房租）</div>
+            <div id="usali-gopr-val" class="text-lg font-bold num mt-1 text-[var(--success)]">0.0%</div>
+            <div id="usali-gopr-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5">行业参考 25%–40%</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
             <div class="text-xs text-[var(--muted-foreground)]">实际现金净结余</div>
-            <div id="pnl-k5-val" class="text-xl font-bold num mt-1 text-[var(--success)]">¥0</div>
-            <div id="pnl-k5-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5 num">净现率 0.0%（扣CapEx）</div>
+            <div id="usali-cash-val" class="text-lg font-bold num mt-1 text-[var(--success)]">¥0</div>
+            <div id="usali-cash-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5 num">净现率 0.0%</div>
           </div>
         </div>
 
-        <!-- 类金蝶标准损益表（简版） -->
+        <!-- 海春暖院｜民宿经营损益表（USALI 简版·含房租口径） -->
         <div class="pt-1">
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="text-xs font-semibold text-[var(--foreground)]">类金蝶标准损益表（简版 · 利润流向与现金结余）</h3>
-            <span id="pnl-tbl-tag" class="text-[11px] text-[var(--muted-foreground)]">单位：人民币元 · 支持打印/存PDF</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="text-xs font-semibold text-[var(--foreground)]">海春暖院｜民宿经营损益表（USALI 简版 · 含房租口径）</h3>
+            <span id="pnl-tbl-tag" class="text-[11px] text-[var(--muted-foreground)]">单位：人民币元 · 含房租与折旧联动 · 支持打印/存PDF</span>
           </div>
           <div class="overflow-x-auto">
-            <table class="w-full text-xs border-collapse min-w-[560px]">
+            <table class="w-full text-xs border-collapse min-w-[660px]">
               <thead>
                 <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                  <th class="text-left py-2 pr-2 font-medium">财务损益科目</th>
-                  <th id="pnl-th-mo" class="text-right py-2 px-2 font-medium">本月金额(元)</th>
+                  <th class="text-left py-2 pr-2 font-medium">财报科目</th>
+                  <th id="pnl-th-mo" class="text-right py-2 px-2 font-medium">本月实际</th>
                   <th class="text-right py-2 px-2 font-medium">占本月营收</th>
-                  <th class="text-right py-2 px-2 font-medium">全年累计(元)</th>
-                  <th class="text-right py-2 pl-2 font-medium">占全年营收</th>
+                  <th class="text-right py-2 px-2 font-medium">全年累计</th>
+                  <th class="text-right py-2 px-2 font-medium">占全年营收</th>
+                  <th class="text-right py-2 pl-2 font-medium">行业参考</th>
                 </tr>
               </thead>
               <tbody id="pnl-table-body"></tbody>
@@ -2813,22 +2819,45 @@
       "资本性支出(CapEx)": "bg-[var(--error)]/15 text-[var(--error)]",
     };
 
-    function calcPnL(roomRev, logs) {
-      let otherRev = 0, cogs = 0, salesExp = 0, mgmtExp = 0, capex = 0;
+    const USALI_DEPT_CATS = new Set(["客房耗材与洗护", "布草洗涤与运费", "客用餐饮与伴手礼", "客用接送与车票"]);
+    function calcPnL(roomRev, logs, deprAmt = 0) {
+      let otherRev = 0, deptDirect = 0, ag = 0, rent = 0, sm = 0, utilities = 0, pomec = 0, capex = 0;
       logs.forEach(r => {
         const amt = Number(r.amount) || 0;
-        if (r.dir === "in" || r.group === "其他业务收入") otherRev += amt;
-        else if (r.group === "主营业务成本") cogs += amt;
-        else if (r.group === "销售与推广费用") salesExp += amt;
-        else if (r.group === "资本性支出(CapEx)") capex += amt;
-        else mgmtExp += amt;
+        if (r.dir === "in" || r.group === "其他业务收入") {
+          otherRev += amt;
+        } else if (r.group === "资本性支出(CapEx)") {
+          capex += amt;
+        } else if (r.group === "销售与推广费用") {
+          sm += amt;
+        } else if (r.cat === "客房水电能耗") {
+          utilities += amt;
+        } else if (USALI_DEPT_CATS.has(r.cat) || r.group === "主营业务成本") {
+          deptDirect += amt;
+        } else if (r.cat === "场地房租") {
+          rent += amt;
+        } else if (r.cat === "日常维保与消杀") {
+          pomec += amt;
+        } else {
+          // 人工工资与福利、办公通讯与杂费、低值易耗与补货及自定义固定成本项均归入 A&G
+          ag += amt;
+        }
       });
       const totalRev = roomRev + otherRev;
-      const grossProfit = totalRev - cogs;
-      const periodExp = salesExp + mgmtExp;
-      const gop = grossProfit - periodExp;
+      const deptProfit = totalRev - deptDirect;
+      const opexTotal = ag + rent + sm + utilities + pomec;
+      const gop = deptProfit - opexTotal;
       const netCash = gop - capex;
-      return { roomRev, otherRev, totalRev, cogs, grossProfit, salesExp, mgmtExp, periodExp, gop, capex, netCash };
+      const depr = Math.max(0, Number(deprAmt) || 0);
+      const netProfit = gop - depr;
+      const totalOut = deptDirect + opexTotal + capex;
+      return {
+        roomRev, otherRev, totalRev,
+        deptDirect, deptProfit,
+        ag, rent, sm, utilities, pomec, opexTotal,
+        gop, capex, netCash, depr, netProfit,
+        totalOut,
+      };
     }
 
     function renderExpense(skipTableRebuild = false) {
@@ -2839,18 +2868,26 @@
       document.getElementById("exp-in-day").max = maxD;
       document.getElementById("exp-in-day-lbl").textContent = `日期 (1~${maxD}日)`;
 
-      // 读取「每日经营与调价」客房收入（本月 & 全年）
+      // 读取「每日经营与调价」客房收入与售出间夜（本月 & 全年）
       const dailyObj = (liveState && liveState.daily) ? liveState.daily : {};
       const mDaily = dailyObj[m] || [];
       const mRoomRev = mDaily.reduce((s, r) => s + (Number(r.rev) || 0), 0);
-      let yrRoomRev = 0;
+      const mSoldNights = mDaily.reduce((s, r) => s + (Number(r.rooms) || 0), 0);
+      const mAvailNights = 6 * maxD;
+
+      let yrRoomRev = 0, yrSoldNights = 0;
       Object.values(dailyObj).forEach(arr => {
-        if (Array.isArray(arr)) arr.forEach(r => { yrRoomRev += Number(r.rev) || 0; });
+        if (Array.isArray(arr)) arr.forEach(r => {
+          yrRoomRev += Number(r.rev) || 0;
+          yrSoldNights += Number(r.rooms) || 0;
+        });
       });
+      const yrAvailNights = 6 * 365;
 
       const mLogs = expenseLogs.filter(x => Number(x.month) === m).sort((a, b) => a.day - b.day || a.id - b.id);
-      const mPnl = calcPnL(mRoomRev, mLogs);
-      const yPnl = calcPnL(yrRoomRev, expenseLogs);
+      const deprYear = Math.max(0, Number(sbDepr) || 0);
+      const mPnl = calcPnL(mRoomRev, mLogs, deprYear / 12);
+      const yPnl = calcPnL(yrRoomRev, expenseLogs, deprYear);
 
       // 视角切换按钮样式
       const btnM = document.getElementById("exp-scope-m");
@@ -2860,57 +2897,98 @@
       btnM.className = expScope === "month" ? onCls : offCls;
       btnY.className = expScope === "year" ? onCls : offCls;
 
-      // 顶部 5 层损益与现金流 KPI（随 本月 / 全年累计 视角切换）
-      const cur = expScope === "month" ? mPnl : yPnl;
-      const scopeTag = expScope === "month" ? `${m} 月` : "全年累计";
+      // 顶部酒店 6 大核心经营指标（随 本月 / 全年累计 视角切换）
+      const isMo = expScope === "month";
+      const cur = isMo ? mPnl : yPnl;
+      const curSold = isMo ? mSoldNights : yrSoldNights;
+      const curAvail = isMo ? mAvailNights : yrAvailNights;
+      const scopeTag = isMo ? `${m} 月` : "全年累计";
       const pctOf = (v, base) => base > 0 ? fmtP(v / base) : "0.0%";
-      document.getElementById("pnl-k1-lbl").textContent = `${scopeTag}营业总收入`;
-      document.getElementById("pnl-k1-val").textContent = "¥" + fmt0(cur.totalRev);
-      document.getElementById("pnl-k1-sub").textContent = `客房 ¥${fmt0(cur.roomRev)} · 其他 ¥${fmt0(cur.otherRev)}`;
 
-      document.getElementById("pnl-k2-val").textContent = "¥" + fmt0(cur.cogs);
-      document.getElementById("pnl-k2-sub").textContent = `占总营收 ${pctOf(cur.cogs, cur.totalRev)}`;
+      const occ = curAvail > 0 ? curSold / curAvail : 0;
+      const adr = curSold > 0 ? cur.roomRev / curSold : 0;
+      const revpar = curAvail > 0 ? cur.roomRev / curAvail : 0;
+      const goppar = curAvail > 0 ? cur.gop / curAvail : 0;
+      const gopRate = cur.totalRev > 0 ? cur.gop / cur.totalRev : null;
 
-      const k3 = document.getElementById("pnl-k3-val");
-      k3.textContent = (cur.grossProfit >= 0 ? "¥" : "-¥") + fmt0(Math.abs(cur.grossProfit));
-      k3.className = "text-xl font-bold num mt-1 " + (cur.grossProfit >= 0 ? "text-[var(--success)]" : "text-[var(--error)]");
-      document.getElementById("pnl-k3-sub").textContent = `毛利率 ${pctOf(cur.grossProfit, cur.totalRev)}`;
+      document.getElementById("usali-occ-val").textContent = fmtP(occ);
+      document.getElementById("usali-occ-sub").textContent = `售出 ${curSold} / ${curAvail} 间夜`;
 
-      const k4 = document.getElementById("pnl-k4-val");
-      k4.textContent = (cur.gop >= 0 ? "¥" : "-¥") + fmt0(Math.abs(cur.gop));
-      k4.className = "text-xl font-bold num mt-1 " + (cur.gop >= 0 ? "text-[var(--success)]" : "text-[var(--error)]");
-      document.getElementById("pnl-k4-sub").textContent = `GOP 率 ${pctOf(cur.gop, cur.totalRev)}`;
+      document.getElementById("usali-adr-val").textContent = curSold > 0 ? "¥" + fmt0(adr) : "—";
+      document.getElementById("usali-adr-sub").textContent = `${scopeTag}客房 ¥${fmt0(cur.roomRev)}`;
 
-      const k5 = document.getElementById("pnl-k5-val");
-      k5.textContent = (cur.netCash >= 0 ? "¥" : "-¥") + fmt0(Math.abs(cur.netCash));
-      k5.className = "text-xl font-bold num mt-1 " + (cur.netCash >= 0 ? "text-[var(--success)]" : "text-[var(--error)]");
-      document.getElementById("pnl-k5-sub").textContent = `净现率 ${pctOf(cur.netCash, cur.totalRev)}（扣CapEx ¥${fmt0(cur.capex)}）`;
+      document.getElementById("usali-revpar-val").textContent = "¥" + fmt0(revpar);
+      document.getElementById("usali-revpar-sub").textContent = `每间可售房收入`;
 
-      // 类金蝶标准损益表（简版）
-      document.getElementById("pnl-th-mo").textContent = `${m}月金额(元)`;
+      const gopparEl = document.getElementById("usali-goppar-val");
+      gopparEl.textContent = (goppar >= 0 ? "¥" : "-¥") + fmt0(Math.abs(goppar));
+      gopparEl.className = "text-lg font-bold num mt-1 " + (goppar >= 0 ? "text-[var(--success)]" : "text-[var(--error)]");
+      document.getElementById("usali-goppar-sub").textContent = `单房经营毛利`;
+
+      const goprEl = document.getElementById("usali-gopr-val");
+      if (gopRate === null) {
+        goprEl.textContent = "—";
+        goprEl.className = "text-lg font-bold num mt-1 text-[var(--muted-foreground)]";
+      } else {
+        goprEl.textContent = fmtP(gopRate);
+        goprEl.className = "text-lg font-bold num mt-1 " + (gopRate < 0 ? "text-[var(--error)]" : (gopRate < 0.25 ? "text-[var(--warning)]" : "text-[var(--success)]"));
+      }
+      document.getElementById("usali-gopr-sub").textContent = "行业参考 25%–40%";
+
+      const cashEl = document.getElementById("usali-cash-val");
+      cashEl.textContent = (cur.netCash >= 0 ? "¥" : "-¥") + fmt0(Math.abs(cur.netCash));
+      cashEl.className = "text-lg font-bold num mt-1 " + (cur.netCash >= 0 ? "text-[var(--success)]" : "text-[var(--error)]");
+      document.getElementById("usali-cash-sub").textContent = `净现率 ${pctOf(cur.netCash, cur.totalRev)}`;
+
+      // 海春暖院｜民宿经营损益表（USALI 简版·含房租口径）
+      document.getElementById("pnl-th-mo").textContent = `${m}月实际`;
       const pnlRows = [
-        { lbl: "一、营业总收入", mv: mPnl.totalRev, yv: yPnl.totalRev, bold: true },
-        { lbl: "　其中：客房业务收入（联动每日台账）", mv: mPnl.roomRev, yv: yPnl.roomRev, sub: true },
-        { lbl: "　其中：其他业务收入（餐饮/零售等）", mv: mPnl.otherRev, yv: yPnl.otherRev, sub: true },
-        { lbl: "二、减：主营业务成本", mv: -mPnl.cogs, yv: -yPnl.cogs, neg: true },
-        { lbl: "三、毛利润（Gross Profit）", mv: mPnl.grossProfit, yv: yPnl.grossProfit, bold: true, hi: "bg-[var(--secondary)]/55" },
-        { lbl: "四、减：期间费用合计", mv: -mPnl.periodExp, yv: -yPnl.periodExp, neg: true },
-        { lbl: "　其中：销售与推广费用", mv: -mPnl.salesExp, yv: -yPnl.salesExp, sub: true },
-        { lbl: "　其中：管理与固定费用", mv: -mPnl.mgmtExp, yv: -yPnl.mgmtExp, sub: true },
-        { lbl: "五、营业利润 / 酒店 GOP", mv: mPnl.gop, yv: yPnl.gop, bold: true, hi: "bg-[var(--primary)]/8", colorSign: true },
-        { lbl: "六、减：资本性支出（CapEx）", mv: -mPnl.capex, yv: -yPnl.capex, neg: true },
-        { lbl: "七、实际现金净结余（Free Cash Flow）", mv: mPnl.netCash, yv: yPnl.netCash, bold: true, hi: "bg-[var(--success)]/10", colorSign: true },
+        { lbl: "一、营业总收入", mv: mPnl.totalRev, yv: yPnl.totalRev, bold: true, ref: "100%" },
+        { lbl: "　其中：客房业务收入（联动每日台账）", mv: mPnl.roomRev, yv: yPnl.roomRev, sub: true, ref: "—" },
+        { lbl: "　其中：其他业务收入（餐饮/零售等）", mv: mPnl.otherRev, yv: yPnl.otherRev, sub: true, ref: "—" },
+        { lbl: "二、减：部门直接成本（耗材/洗涤/餐饮/接送）", mv: -mPnl.deptDirect, yv: -yPnl.deptDirect, neg: true, ref: "10%–15%" },
+        { lbl: "三、部门经营利润（Departmental Profit）", mv: mPnl.deptProfit, yv: yPnl.deptProfit, bold: true, signedPct: true, hi: "bg-[var(--secondary)]/55", ref: "85%–90%" },
+        { lbl: "四、减：营业与固定费用（含房租）", mv: -mPnl.opexTotal, yv: -yPnl.opexTotal, neg: true, ref: "45%–60%" },
+        { lbl: "　其中：行政与总务 (A&G)", mv: -mPnl.ag, yv: -yPnl.ag, sub: true, ref: "人工 20%–28%" },
+        { lbl: "　其中：场地房租 (Rent)", mv: -mPnl.rent, yv: -yPnl.rent, sub: true, ref: "10%–20%" },
+        { lbl: "　其中：市场与营销 (S&M)", mv: -mPnl.sm, yv: -yPnl.sm, sub: true, ref: "2%–5%" },
+        { lbl: "　其中：能源费用 (Utilities)", mv: -mPnl.utilities, yv: -yPnl.utilities, sub: true, ref: "4%–8%" },
+        { lbl: "　其中：工程维保 (POMEC)", mv: -mPnl.pomec, yv: -yPnl.pomec, sub: true, ref: "2%–4%" },
+        { lbl: "五、经营利润 / GOP（已扣房租）", mv: mPnl.gop, yv: yPnl.gop, bold: true, signedPct: true, gopCheck: true, hi: "bg-[var(--primary)]/8", ref: "25%–40%" },
+        { lbl: "六、减：资本性支出 (CapEx)", mv: -mPnl.capex, yv: -yPnl.capex, neg: true, ref: "—" },
+        { lbl: "　→ 实际现金净结余（GOP − CapEx）", mv: mPnl.netCash, yv: yPnl.netCash, bold: true, signedPct: true, colorSign: true, hi: "bg-[var(--secondary)]/40", ref: "—" },
+        { lbl: "七、减：装修折旧与摊销 (D&A，联动沙盘)", mv: -mPnl.depr, yv: -yPnl.depr, neg: true, ref: "按摊销期" },
+        { lbl: "　→ 经营净利润（GOP − 折旧摊销）", mv: mPnl.netProfit, yv: yPnl.netProfit, bold: true, signedPct: true, colorSign: true, hi: "bg-[var(--success)]/10", ref: "15%–25%" },
       ];
       const fmtSigned = v => (v < 0 ? "-¥" : "¥") + fmt0(Math.abs(v));
+      const gopClr = (val, rev) => {
+        if (rev <= 0) return val < 0 ? "text-[var(--error)]" : "";
+        const r = val / rev;
+        return r < 0 ? "text-[var(--error)]" : (r < 0.25 ? "text-[var(--warning)]" : "text-[var(--success)]");
+      };
+      const fmtCellPct = (val, rev, signed, checkGop) => {
+        if (rev <= 0) return "—";
+        const ratio = (signed ? val : Math.abs(val)) / rev;
+        const txt = fmtP(ratio);
+        if (checkGop && ratio < 0.25) {
+          const cls = ratio < 0 ? "text-[var(--error)] font-semibold" : "text-[var(--warning)] font-semibold";
+          const tag = ratio < 0 ? " 亏损" : " 偏低";
+          return `<span class="${cls}">${txt}${tag}</span>`;
+        }
+        return txt;
+      };
       document.getElementById("pnl-table-body").innerHTML = pnlRows.map(r => {
-        const mClr = r.colorSign ? (r.mv >= 0 ? "text-[var(--success)]" : "text-[var(--error)]") : (r.sub ? "text-[var(--muted-foreground)]" : "");
-        const yClr = r.colorSign ? (r.yv >= 0 ? "text-[var(--success)]" : "text-[var(--error)]") : (r.sub ? "text-[var(--muted-foreground)]" : "");
+        const mClr = r.gopCheck ? gopClr(r.mv, mPnl.totalRev)
+          : (r.colorSign ? (r.mv >= 0 ? "text-[var(--success)]" : "text-[var(--error)]") : (r.sub ? "text-[var(--muted-foreground)]" : ""));
+        const yClr = r.gopCheck ? gopClr(r.yv, yPnl.totalRev)
+          : (r.colorSign ? (r.yv >= 0 ? "text-[var(--success)]" : "text-[var(--error)]") : (r.sub ? "text-[var(--muted-foreground)]" : ""));
         return `<tr class="border-b border-[var(--border)]/60 ${r.hi || ""} ${r.bold ? "font-semibold" : ""}">
           <td class="py-2 pr-2 ${r.sub ? "text-[var(--muted-foreground)]" : ""}">${r.lbl}</td>
           <td class="py-2 px-2 text-right num ${mClr}">${fmtSigned(r.mv)}</td>
-          <td class="py-2 px-2 text-right num text-[var(--muted-foreground)]">${mPnl.totalRev > 0 ? fmtP(Math.abs(r.mv) / mPnl.totalRev) : "—"}</td>
+          <td class="py-2 px-2 text-right num text-[var(--muted-foreground)]">${fmtCellPct(r.mv, mPnl.totalRev, r.signedPct, r.gopCheck)}</td>
           <td class="py-2 px-2 text-right num ${yClr}">${fmtSigned(r.yv)}</td>
-          <td class="py-2 pl-2 text-right num text-[var(--muted-foreground)]">${yPnl.totalRev > 0 ? fmtP(Math.abs(r.yv) / yPnl.totalRev) : "—"}</td>
+          <td class="py-2 px-2 text-right num text-[var(--muted-foreground)]">${fmtCellPct(r.yv, yPnl.totalRev, r.signedPct, r.gopCheck)}</td>
+          <td class="py-2 pl-2 text-right text-[11px] text-[var(--muted-foreground)] whitespace-nowrap">${r.ref || "—"}</td>
         </tr>`;
       }).join("");
 
@@ -3020,7 +3098,7 @@
           document.getElementById("exp-foot").innerHTML = `<tr class="font-semibold bg-[var(--secondary)]/60">
             <td colspan="3" class="py-2 pr-2">${m} 月${expGroupFilter === "全部" ? "流水净额" : expGroupFilter + "小计"}（共 ${visLogs.length} 笔）</td>
             <td class="py-2 px-2 text-right num ${visNet >= 0 ? "text-[var(--success)]" : "text-[var(--foreground)]"}">${visNet >= 0 ? "+¥" : "-¥"}${fmt0(Math.abs(visNet))}</td>
-            <td colspan="2" class="py-2 pl-2 font-normal text-[var(--muted-foreground)]">其他收入 +¥${fmt0(mPnl.otherRev)} · 各项支出 -¥${fmt0(mPnl.cogs + mPnl.periodExp + mPnl.capex)}</td>
+            <td colspan="2" class="py-2 pl-2 font-normal text-[var(--muted-foreground)]">其他收入 +¥${fmt0(mPnl.otherRev)} · 各项支出 -¥${fmt0(mPnl.totalOut)}</td>
           </tr>`;
 
           document.querySelectorAll(".exp-inp").forEach(inp => {
@@ -3395,7 +3473,7 @@
     const VALID_TABS = ["live", "expense", "cost", "sandbox", "season", "budget27", "matrix", "ctrip"];
     const TAB_META = {
       live:     ["每日经营与调价", "逐日录入营收与售出间数，自动触发智能预警、预算追赶与动态调价测算"],
-      expense:  ["财务收支与利润表", "类金蝶小企业损益表（P&L）+ 酒店 GOP 核算，4 大标准财务科目与现金流闭环"],
+      expense:  ["财务收支与利润表", "民宿精简版 USALI 经营财报（含房租口径），联动 OCC/ADR/RevPAR/GOPPAR、现金结余与折旧净利润"],
       cost:     ["成本底盘（变动+固定）", "一站式维护单间夜变动成本与月/年固定成本明细，修改自动联动预算、保本与收支红线"],
       sandbox:  ["保本与分月沙盘", "调节全年出租率、均价、固定费用与装修折旧，实时查看保本点与 1–12 月目标"],
       season:   ["淡旺季对比", "基于 7/8 月旺季、5/6/9/10 月平季、4/11 月淡季真实到手价与连住晚数对比毛利"],
