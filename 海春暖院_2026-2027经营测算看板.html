@@ -32,27 +32,34 @@
     .num { font-variant-numeric: tabular-nums; }
     input[type="number"]::-webkit-inner-spin-button { opacity: 0.35; }
 
-    /* SaaS 卡片质感升级（保留主题变量兼容深浅模式） */
-    main .bg-\[var\(--card\)\] {
+    /* SaaS 卡片质感升级（仅作用于 div 卡片容器，避免影响 input/select） */
+    main div.bg-\[var\(--card\)\] {
       border-radius: 0.75rem;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-      padding: 1.25rem;
+      padding: 1rem;
+    }
+    @media (min-width: 640px) {
+      main div.bg-\[var\(--card\)\] { padding: 1.25rem; }
     }
     main section { row-gap: 1.5rem; }
     main section > .space-y-5 > * + * { margin-top: 1.5rem; }
 
-    /* KPI 数字排版精修 */
+    /* KPI 数字排版精修（手机端紧凑，桌面端舒展） */
     main .text-xl.font-bold.num {
-      font-size: 1.45rem;
-      line-height: 1.9rem;
+      font-size: 1.2rem;
+      line-height: 1.65rem;
       font-weight: 600;
       letter-spacing: -0.02em;
     }
     main .text-lg.font-bold.num {
-      font-size: 1.25rem;
-      line-height: 1.7rem;
+      font-size: 1.1rem;
+      line-height: 1.5rem;
       font-weight: 600;
       letter-spacing: -0.015em;
+    }
+    @media (min-width: 640px) {
+      main .text-xl.font-bold.num { font-size: 1.45rem; line-height: 1.9rem; }
+      main .text-lg.font-bold.num { font-size: 1.25rem; line-height: 1.7rem; }
     }
 
     /* 表格减噪设计 */
@@ -182,36 +189,59 @@
     }
 
     @media print {
-      #sidebar, #mobileHeader, #mobileBackdrop, #cat-filters, #mx-rev-filters, .sb-preset,
-      #addItemBtn, #mx-reset-btn, #sb-sync-btn, #lv-delta-reset, #lv-add-day, #lv-add-zero,
-      #lv-load-sample, #lv-clear-month, #exp-add-btn, #exp-clear-month, #exp-cat-filters,
-      #exp-scope-m, #exp-scope-y { display: none !important; }
+      #sidebar, #mobileHeader, #mobileBackdrop, #moreMenuPanel, #moreMenuBtnDesktop, #moreMenuBtnMobile,
+      #cat-filters, #mx-rev-filters, .sb-preset, #addItemBtn, #addFixedBtn, #mx-reset-btn, #sb-sync-btn,
+      #sb-goto-fixed-btn, #lv-delta-reset, #lv-add-day, #lv-add-zero, #lv-load-sample, #lv-clear-month,
+      #exp-add-btn, #exp-clear-month, #exp-cat-filters, #exp-scope-m, #exp-scope-y, #cost-sub-nav { display: none !important; }
       body { background: #ffffff !important; }
       main { padding: 0 !important; max-width: 100% !important; }
       main > div { max-width: 100% !important; }
-      section.hidden { display: block !important; page-break-before: always; }
+      section.hidden, #cost-sub-var.hidden, #cost-sub-fix.hidden { display: block !important; page-break-before: always; }
     }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 overflow-x-hidden">
   <!-- 移动端顶部栏 (< lg) -->
-  <header id="mobileHeader" class="lg:hidden sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)] px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2.5 min-w-0">
+  <header id="mobileHeader" class="lg:hidden sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)] px-3.5 py-2.5 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2 min-w-0">
       <div class="w-7 h-7 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-xs font-bold shrink-0">海</div>
       <div class="min-w-0">
         <div class="text-sm font-semibold tracking-tight truncate">海春暖院</div>
         <div id="mobileTabName" class="text-[11px] text-[var(--muted-foreground)] truncate">每日经营与调价</div>
       </div>
     </div>
-    <button id="mobileMenuBtn" type="button" aria-label="展开导航菜单" class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-    </button>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="moreMenuBtnMobile" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+        更多 ▾
+      </button>
+      <button id="mobileMenuBtn" type="button" aria-label="展开导航菜单" class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
   </header>
+
+  <!-- 全局共享右上角「更多」下拉菜单 -->
+  <div id="moreMenuPanel" class="hidden fixed top-14 right-3.5 lg:top-16 lg:right-8 z-50 w-44 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg py-1.5 text-xs">
+    <button id="exportBtn" type="button" class="w-full px-3.5 py-2 text-left hover:bg-[var(--secondary)] text-[var(--foreground)] flex items-center justify-between cursor-pointer">
+      <span>导出配置 (JSON)</span>
+    </button>
+    <label class="w-full px-3.5 py-2 text-left hover:bg-[var(--secondary)] text-[var(--foreground)] flex items-center justify-between cursor-pointer">
+      <span>导入配置 (JSON)</span>
+      <input id="importInp" type="file" accept=".json" class="hidden" />
+    </label>
+    <button id="printMenuBtn" type="button" class="w-full px-3.5 py-2 text-left hover:bg-[var(--secondary)] text-[var(--foreground)] flex items-center justify-between cursor-pointer">
+      <span>打印 / 存为 PDF</span>
+    </button>
+    <div class="my-1 border-t border-[var(--border)]"></div>
+    <button id="resetBtn" type="button" class="w-full px-3.5 py-2 text-left hover:bg-[var(--error)]/10 text-[var(--error)] flex items-center justify-between cursor-pointer">
+      <span>重置默认数据</span>
+    </button>
+  </div>
 
   <!-- 移动端抽屉遮罩 -->
   <div id="mobileBackdrop" class="hidden fixed inset-0 z-30 bg-black/30 backdrop-blur-[1px] lg:hidden"></div>
 
-  <div class="w-full flex flex-col lg:flex-row">
+  <div class="w-full flex flex-col lg:flex-row overflow-x-hidden">
     <!-- 左侧固定侧边栏 -->
     <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-60 -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:self-start lg:h-screen bg-[var(--card)] border-r border-[var(--border)] flex flex-col justify-between transition-transform duration-200 shrink-0">
       <div class="overflow-y-auto flex-1">
@@ -247,7 +277,7 @@
             <div class="px-3 pb-1 text-[11px] font-medium tracking-wider text-[var(--muted-foreground)] uppercase">底盘与历史</div>
             <button data-tab="cost" class="tab-btn">
               <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-              <span>变动成本测算</span>
+              <span>成本底盘（变动+固定）</span>
             </button>
             <button data-tab="sandbox" class="tab-btn">
               <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
@@ -273,41 +303,44 @@
         </nav>
       </div>
 
-      <!-- 侧边栏底部低频工具区 -->
-      <div class="p-3 border-t border-[var(--border)] bg-[var(--card)] space-y-1.5">
-        <div class="grid grid-cols-2 gap-1.5">
-          <button id="exportBtn" type="button" class="px-2 py-1.5 text-[11px] font-medium rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer text-center">
-            导出配置
-          </button>
-          <label class="px-2 py-1.5 text-[11px] font-medium rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer text-center">
-            导入配置
-            <input id="importInp" type="file" accept=".json" class="hidden" />
-          </label>
-          <button onclick="window.print()" type="button" class="px-2 py-1.5 text-[11px] font-medium rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer text-center">
-            打印 / PDF
-          </button>
-          <button id="resetBtn" type="button" class="px-2 py-1.5 text-[11px] font-medium rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--error)]/10 text-[var(--muted-foreground)] hover:text-[var(--error)] transition cursor-pointer text-center">
-            重置默认
-          </button>
-        </div>
-        <div class="text-[11px] text-[var(--muted-foreground)] text-center pt-0.5">数据自动保存至本机浏览器</div>
+      <!-- 侧边栏底部精简状态提示 -->
+      <div class="px-4 py-3 border-t border-[var(--border)] bg-[var(--card)]">
+        <div class="text-[11px] text-[var(--muted-foreground)]">东极岛 · 庙子湖 · 6 间客房</div>
+        <div class="text-[11px] text-[var(--muted-foreground)]/80 mt-0.5">所有修改自动保存至本机</div>
       </div>
     </aside>
 
     <!-- 右侧主画布 -->
-    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
-      <div class="max-w-5xl mx-auto space-y-6">
-        <!-- 主画布精简页头 -->
-        <div class="flex flex-wrap items-end justify-between gap-2 pb-1">
-          <div>
-            <h1 id="pageTitle" class="text-xl font-semibold tracking-tight">每日经营与调价</h1>
+    <main class="flex-1 min-w-0 p-3.5 sm:p-6 lg:p-8">
+      <div class="max-w-5xl mx-auto space-y-5 sm:space-y-6">
+        <!-- 主画布精简页头（右上角含「更多 ▾」菜单） -->
+        <div class="flex items-start justify-between gap-3 pb-1">
+          <div class="min-w-0">
+            <h1 id="pageTitle" class="text-lg sm:text-xl font-semibold tracking-tight">每日经营与调价</h1>
             <p id="pageSubtitle" class="text-xs text-[var(--muted-foreground)] mt-1">逐日录入营收与售出间数，自动触发智能预警与动态调价测算</p>
           </div>
-          <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">东极岛 · 庙子湖 · 6 间客房</span>
+          <div class="hidden lg:flex items-center gap-3 shrink-0">
+            <span class="text-xs text-[var(--muted-foreground)]">东极岛 · 庙子湖 · 6 间客房</span>
+            <button id="moreMenuBtnDesktop" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] cursor-pointer">
+              更多 ▾
+            </button>
+          </div>
         </div>
 
-    <!-- ==================== TAB 1: 变动成本测算 ==================== -->
+    <!-- ==================== TAB 3: 成本底盘（变动+固定） ==================== -->
     <section id="tab-cost" class="space-y-5">
+      <!-- 二级切换：变动成本 / 固定成本 -->
+      <div id="cost-sub-nav" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs">
+        <button id="cost-subbtn-var" type="button" class="px-3.5 py-1.5 rounded-lg font-semibold transition cursor-pointer">
+          变动成本明细 <span id="cost-subtag-var" class="num ml-1 opacity-80">¥132.89/间夜</span>
+        </button>
+        <button id="cost-subbtn-fix" type="button" class="px-3.5 py-1.5 rounded-lg font-medium transition cursor-pointer">
+          固定成本明细（月/年） <span id="cost-subtag-fix" class="num ml-1 opacity-80">¥20.2万/年</span>
+        </button>
+      </div>
+
+      <!-- 子视图 A：变动成本 -->
+      <div id="cost-sub-var" class="space-y-5">
       <!-- KPI 卡片 -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5">
@@ -445,6 +478,76 @@
           <button id="addItemBtn" type="button" class="px-3 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">添加</button>
         </div>
       </div>
+      </div>
+
+      <!-- 子视图 B：固定成本明细（支持月均/全年双向换算与增删） -->
+      <div id="cost-sub-fix" class="hidden space-y-5">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl">
+            <div class="text-xs text-[var(--muted-foreground)]">全年固定与运营成本合计</div>
+            <div id="fix-kpi-yr" class="text-xl font-bold num mt-1 text-[var(--primary)]">¥202,000</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">实时同步至预算、保本沙盘与收支红线</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl">
+            <div class="text-xs text-[var(--muted-foreground)]">月均固定成本</div>
+            <div id="fix-kpi-mo" class="text-xl font-bold num mt-1">¥16,833</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">按 12 个月平均分摊（含淡季底耗）</div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl col-span-2 sm:col-span-1">
+            <div class="text-xs text-[var(--muted-foreground)]">占 2027 目标营收比例</div>
+            <div id="fix-kpi-ratio" class="text-xl font-bold num mt-1 text-[var(--warning)]">40.4%</div>
+            <div id="fix-kpi-rev" class="text-xs text-[var(--muted-foreground)] mt-0.5">对应目标营收 ¥500,000</div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl space-y-3.5">
+          <div>
+            <h2 class="text-sm font-semibold">固定与运营成本明细（月均 / 全年双向自动换算）</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">人工按月填、房租按年填都顺手；修改任一列自动联动全看板，自定义项支持随时删除。</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse min-w-[700px]">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="text-left py-2 pr-2 font-medium">固定成本项目</th>
+                  <th class="text-right py-2 px-2 font-medium">月均(元/月)</th>
+                  <th class="text-right py-2 px-2 font-medium">全年(元/年)</th>
+                  <th class="text-right py-2 px-2 font-medium">占比</th>
+                  <th class="text-right py-2 px-2 font-medium">2026 参考</th>
+                  <th class="text-left py-2 px-2 font-medium">备注</th>
+                  <th class="text-center py-2 pl-2 font-medium">操作</th>
+                </tr>
+              </thead>
+              <tbody id="fixed-detail-body"></tbody>
+              <tfoot id="fixed-detail-foot"></tfoot>
+            </table>
+          </div>
+
+          <!-- 新增自定义固定成本项 -->
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-end gap-2 pt-3 border-t border-[var(--border)] text-xs">
+            <label class="flex flex-col gap-1 col-span-2 sm:w-44">
+              <span class="text-[var(--muted-foreground)]">+ 新增固定成本项</span>
+              <input id="add-fix-name" type="text" placeholder="如：社保 / 保险 / 软件费" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" />
+            </label>
+            <label class="flex flex-col gap-1 sm:w-28">
+              <span class="text-[var(--muted-foreground)]">金额(元)</span>
+              <input id="add-fix-amt" type="number" min="0" step="100" placeholder="如 1000" class="w-full text-right num bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" />
+            </label>
+            <label class="flex flex-col gap-1 sm:w-24">
+              <span class="text-[var(--muted-foreground)]">填报周期</span>
+              <select id="add-fix-unit" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-1.5">
+                <option value="month">按月 (×12)</option>
+                <option value="year">按年</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1 col-span-2 sm:flex-1 sm:min-w-[140px]">
+              <span class="text-[var(--muted-foreground)]">备注（可选）</span>
+              <input id="add-fix-note" type="text" placeholder="如：年付保单 / PMS年费" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" />
+            </label>
+            <button id="addFixedBtn" type="button" class="col-span-2 w-full sm:w-auto px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">添加固定项</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== TAB 2: 出租率·保本与分月沙盘 ==================== -->
@@ -514,9 +617,12 @@
 
             <div class="grid grid-cols-2 gap-2.5 pt-1">
               <div class="flex flex-col gap-1 p-2 rounded bg-[var(--background)] border border-[var(--border)]">
-                <div class="flex items-center justify-between gap-1">
+                <div class="flex flex-wrap items-center justify-between gap-1">
                   <span class="text-[var(--muted-foreground)]">固定与运营费用(元/年)</span>
-                  <button id="sb-sync-btn" type="button" class="text-xs text-[var(--primary)] hover:underline cursor-pointer">同步自2027预算</button>
+                  <div class="flex items-center gap-2">
+                    <button id="sb-sync-btn" type="button" class="text-[11px] text-[var(--primary)] hover:underline cursor-pointer">同步明细</button>
+                    <button id="sb-goto-fixed-btn" type="button" class="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:underline cursor-pointer">去明细编辑 →</button>
+                  </div>
                 </div>
                 <input id="sb-fixed" type="number" step="2000" value="202000" class="num font-medium bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1 text-right" />
               </div>
@@ -990,25 +1096,25 @@
           </div>
         </div>
 
-        <!-- 快速录入栏 -->
-        <div class="flex flex-wrap items-end gap-2 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-xs">
-          <label class="flex flex-col gap-1">
+        <!-- 快速录入栏（手机端两列网格 + 全宽提交按钮） -->
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-end gap-2.5 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs">
+          <label class="flex flex-col gap-1 sm:w-20">
             <span id="lv-in-day-lbl" class="text-[var(--muted-foreground)]">日期 (1~31日)</span>
-            <input id="lv-in-day" type="number" min="1" max="31" value="1" class="w-16 text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+            <input id="lv-in-day" type="number" min="1" max="31" value="1" class="w-full text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" />
           </label>
-          <label class="flex flex-col gap-1">
+          <label class="flex flex-col gap-1 sm:w-24">
             <span class="text-[var(--muted-foreground)]">售出间数 (0~6)</span>
-            <input id="lv-in-rooms" type="number" min="0" max="6" step="1" value="4" class="w-20 text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+            <input id="lv-in-rooms" type="number" min="0" max="6" step="1" value="4" class="w-full text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" />
           </label>
-          <label class="flex flex-col gap-1">
+          <label class="flex flex-col gap-1 col-span-2 sm:col-span-1 sm:w-32">
             <span class="text-[var(--muted-foreground)]">当日到手营收 (元)</span>
-            <input id="lv-in-rev" type="number" min="0" step="10" value="3000" class="w-28 text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+            <input id="lv-in-rev" type="number" min="0" step="10" value="3000" class="w-full text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" />
           </label>
-          <label class="flex flex-col gap-1 flex-1 min-w-[140px]">
+          <label class="flex flex-col gap-1 col-span-2 sm:flex-1 sm:min-w-[140px]">
             <span class="text-[var(--muted-foreground)]">备注（可选）</span>
-            <input id="lv-in-note" type="text" placeholder="如：周末满房 / 台风停航" class="bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+            <input id="lv-in-note" type="text" placeholder="如：周末满房 / 台风停航" class="w-full bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" />
           </label>
-          <button id="lv-add-day" type="button" class="px-3.5 py-1.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">录入 / 更新当天</button>
+          <button id="lv-add-day" type="button" class="col-span-2 w-full sm:w-auto px-4 py-2 sm:py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">录入 / 更新当天</button>
         </div>
 
         <!-- 漏录日期轻提示 -->
@@ -1251,32 +1357,32 @@
           <button id="exp-clear-month" type="button" class="px-2.5 py-1 text-xs rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--error)]/10 text-[var(--error)] cursor-pointer">清空本月费用</button>
         </div>
 
-        <!-- 快捷录入栏 -->
-        <div class="flex flex-wrap items-end gap-2 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-xs">
-          <label class="flex flex-col gap-1">
+        <!-- 快捷录入栏（手机端两列网格 + 全宽提交按钮） -->
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-end gap-2.5 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs">
+          <label class="flex flex-col gap-1 sm:w-20">
             <span id="exp-in-day-lbl" class="text-[var(--muted-foreground)]">日期 (1~31日)</span>
-            <input id="exp-in-day" type="number" min="1" max="31" value="1" class="w-16 text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+            <input id="exp-in-day" type="number" min="1" max="31" value="1" class="w-full text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" />
           </label>
-          <label class="flex flex-col gap-1">
+          <label class="flex flex-col gap-1 sm:w-28">
             <span class="text-[var(--muted-foreground)]">费用性质</span>
-            <select id="exp-in-type" class="font-semibold bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1">
+            <select id="exp-in-type" class="w-full font-semibold bg-[var(--card)] border border-[var(--border)] rounded-lg px-2 py-1.5">
               <option value="变动采购">变动采购</option>
               <option value="固定运营">固定运营</option>
             </select>
           </label>
-          <label class="flex flex-col gap-1">
+          <label class="flex flex-col gap-1 sm:w-36">
             <span class="text-[var(--muted-foreground)]">费用大类</span>
-            <select id="exp-in-cat" class="font-semibold bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1 min-w-[130px]"></select>
+            <select id="exp-in-cat" class="w-full font-semibold bg-[var(--card)] border border-[var(--border)] rounded-lg px-2 py-1.5"></select>
           </label>
-          <label class="flex flex-col gap-1">
+          <label class="flex flex-col gap-1 sm:w-28">
             <span class="text-[var(--muted-foreground)]">金额 (元)</span>
-            <input id="exp-in-amt" type="number" min="0" step="10" placeholder="如 500" class="w-24 text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+            <input id="exp-in-amt" type="number" min="0" step="10" placeholder="如 500" class="w-full text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" />
           </label>
-          <label class="flex flex-col gap-1 flex-1 min-w-[150px]">
+          <label class="flex flex-col gap-1 col-span-2 sm:flex-1 sm:min-w-[150px]">
             <span class="text-[var(--muted-foreground)]">备注</span>
-            <input id="exp-in-note" type="text" placeholder="如：电费缴费 / 采购拖鞋" class="bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+            <input id="exp-in-note" type="text" placeholder="如：电费缴费 / 采购拖鞋" class="w-full bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" />
           </label>
-          <button id="exp-add-btn" type="button" class="px-3.5 py-1.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">+ 记一笔支出</button>
+          <button id="exp-add-btn" type="button" class="col-span-2 w-full sm:w-auto px-4 py-2 sm:py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">+ 记一笔支出</button>
         </div>
 
         <!-- 大类筛选 pills -->
@@ -1505,6 +1611,8 @@
       document.getElementById("kpi-margin").textContent = "¥" + fmtY(margin);
       document.getElementById("kpi-nights").textContent = n26.toFixed(1) + " 间夜";
       document.getElementById("kpi-total").textContent = "¥" + fmt0(totalV * n26);
+      const subVarTag = document.getElementById("cost-subtag-var");
+      if (subVarTag) subVarTag.textContent = `¥${fmtY(totalV)}/间夜`;
 
       // Ctrip share KPI
       const ctripNet = 200607.14;
@@ -1672,10 +1780,103 @@
       });
 
       renderBudget27(catTotals);
+      renderFixedDetail(skipDetailRebuild);
       renderMatrix(catTotals);
       renderSandbox(catTotals);
       renderLive(catTotals);
       renderExpense();
+    }
+
+    let costSubTab = "var";
+    function setCostSubTab(sub) {
+      costSubTab = sub === "fix" ? "fix" : "var";
+      document.getElementById("cost-sub-var").classList.toggle("hidden", costSubTab !== "var");
+      document.getElementById("cost-sub-fix").classList.toggle("hidden", costSubTab !== "fix");
+      const bV = document.getElementById("cost-subbtn-var");
+      const bF = document.getElementById("cost-subbtn-fix");
+      const onCls = "px-3.5 py-1.5 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition cursor-pointer";
+      const offCls = "px-3.5 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] transition cursor-pointer";
+      bV.className = costSubTab === "var" ? onCls : offCls;
+      bF.className = costSubTab === "fix" ? onCls : offCls;
+    }
+
+    function renderFixedDetail(skipRebuild = false) {
+      const fTot = b27Fixed.reduce((s, r) => s + (Number(r.bud) || 0), 0);
+      const fRefTot = b27Fixed.reduce((s, r) => s + (Number(r.ref26) || 0), 0);
+      const rev27 = b27State.rev > 0 ? b27State.rev : 500000;
+      const subFixTag = document.getElementById("cost-subtag-fix");
+      if (subFixTag) subFixTag.textContent = `¥${(fTot / 10000).toFixed(1)}万/年`;
+      document.getElementById("fix-kpi-yr").textContent = "¥" + fmt0(fTot);
+      document.getElementById("fix-kpi-mo").textContent = "¥" + fmt0(fTot / 12);
+      document.getElementById("fix-kpi-ratio").textContent = fmtP(fTot / rev27);
+      document.getElementById("fix-kpi-rev").textContent = `对应目标营收 ¥${fmt0(rev27)}`;
+
+      if (skipRebuild) {
+        b27Fixed.forEach((r, i) => {
+          const pctEl = document.querySelector(`[data-fixpct="${i}"]`);
+          if (pctEl) pctEl.textContent = fTot > 0 ? fmtP((Number(r.bud) || 0) / fTot) : "0.0%";
+        });
+        const fMoEl = document.getElementById("fix-foot-mo");
+        const fYrEl = document.getElementById("fix-foot-yr");
+        if (fMoEl) fMoEl.textContent = "¥" + fmt0(fTot / 12);
+        if (fYrEl) fYrEl.textContent = "¥" + fmt0(fTot);
+        return;
+      }
+
+      document.getElementById("fixed-detail-body").innerHTML = b27Fixed.map((r, i) => {
+        const yr = Number(r.bud) || 0;
+        const mo = Math.round(yr / 12);
+        const pct = fTot > 0 ? fmtP(yr / fTot) : "0.0%";
+        const delHtml = r.custom
+          ? `<button data-fdel="${i}" class="fix-del text-[var(--error)] hover:underline cursor-pointer">删</button>`
+          : `<span class="text-[var(--muted-foreground)]">—</span>`;
+        return `<tr class="border-b border-[var(--border)]/60">
+          <td class="py-2 pr-2 font-medium">${r.name}${r.custom ? ' <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[11px] text-[var(--muted-foreground)]">自定义</span>' : ''}</td>
+          <td class="py-1.5 px-2 text-right"><input data-fi="${i}" data-fmode="mo" type="number" min="0" step="100" value="${mo}" class="fix-inp w-24 text-right num bg-[var(--background)] border border-[var(--border)] rounded px-1.5 py-0.5" /></td>
+          <td class="py-1.5 px-2 text-right"><input data-fi="${i}" data-fmode="yr" type="number" min="0" step="1000" value="${yr}" class="fix-inp w-24 text-right num font-semibold bg-[var(--background)] border border-[var(--border)] rounded px-1.5 py-0.5" /></td>
+          <td data-fixpct="${i}" class="py-2 px-2 text-right num text-[var(--muted-foreground)]">${pct}</td>
+          <td class="py-2 px-2 text-right num text-[var(--muted-foreground)]">${r.ref26 ? "¥" + fmt0(r.ref26) : "—"}</td>
+          <td class="py-1.5 px-2"><input data-fi="${i}" data-fmode="note" type="text" value="${(r.note || "").replace(/"/g, "&quot;")}" placeholder="备注" class="fix-note-inp w-full min-w-[120px] bg-[var(--background)] border border-[var(--border)] rounded px-1.5 py-0.5 text-[var(--muted-foreground)]" /></td>
+          <td class="py-2 pl-2 text-center">${delHtml}</td>
+        </tr>`;
+      }).join("");
+
+      document.getElementById("fixed-detail-foot").innerHTML = `<tr class="font-semibold bg-[var(--secondary)]/60">
+        <td class="py-2.5 pr-2">固定成本合计（共 ${b27Fixed.length} 项）</td>
+        <td id="fix-foot-mo" class="py-2.5 px-2 text-right num">¥${fmt0(fTot / 12)}</td>
+        <td id="fix-foot-yr" class="py-2.5 px-2 text-right num text-[var(--primary)]">¥${fmt0(fTot)}</td>
+        <td class="py-2.5 px-2 text-right num">100.0%</td>
+        <td class="py-2.5 px-2 text-right num text-[var(--muted-foreground)]">¥${fmt0(fRefTot)}</td>
+        <td colspan="2" class="py-2.5 pl-2 font-normal text-[var(--muted-foreground)]">实时联动预算、保本沙盘与收支红线</td>
+      </tr>`;
+
+      document.querySelectorAll(".fix-inp").forEach(inp => {
+        inp.oninput = () => {
+          const i = Number(inp.dataset.fi), mode = inp.dataset.fmode, v = parseFloat(inp.value);
+          if (isNaN(v) || v < 0) return;
+          if (mode === "mo") {
+            b27Fixed[i].bud = Math.round(v * 12);
+            const yrEl = document.querySelector(`.fix-inp[data-fi="${i}"][data-fmode="yr"]`);
+            if (yrEl) yrEl.value = b27Fixed[i].bud;
+          } else {
+            b27Fixed[i].bud = v;
+            const moEl = document.querySelector(`.fix-inp[data-fi="${i}"][data-fmode="mo"]`);
+            if (moEl) moEl.value = Math.round(v / 12);
+          }
+          renderAll(true);
+        };
+        inp.onchange = () => renderAll(false);
+      });
+      document.querySelectorAll(".fix-note-inp").forEach(inp => {
+        inp.oninput = () => { b27Fixed[Number(inp.dataset.fi)].note = inp.value; saveAllState(); };
+      });
+      document.querySelectorAll(".fix-del").forEach(btn => {
+        btn.onclick = () => {
+          b27Fixed.splice(Number(btn.dataset.fdel), 1);
+          syncExpCatOptions();
+          renderAll();
+        };
+      });
     }
 
     function renderSandbox(catTotals) {
@@ -2497,11 +2698,26 @@
       }).join("");
     }
 
+    function getAllFixedExpEntries() {
+      const baseEntries = EXP_CATS["固定运营"].map(cat => {
+        const idx = EXP_FIX_MAP[cat];
+        return { cat, bud: (idx !== undefined && b27Fixed[idx]) ? (Number(b27Fixed[idx].bud) || 0) : 0 };
+      });
+      b27Fixed.forEach(r => {
+        if (r.custom && !baseEntries.some(e => e.cat === r.name)) {
+          baseEntries.push({ cat: r.name, bud: Number(r.bud) || 0 });
+        }
+      });
+      return baseEntries;
+    }
+
     function syncExpCatOptions() {
       const tSel = document.getElementById("exp-in-type");
       const cSel = document.getElementById("exp-in-cat");
       if (!tSel || !cSel) return;
-      const list = EXP_CATS[tSel.value] || [];
+      const list = tSel.value === "固定运营"
+        ? getAllFixedExpEntries().map(e => e.cat)
+        : (EXP_CATS[tSel.value] || []);
       const prev = cSel.value;
       cSel.innerHTML = list.map(c => `<option value="${c}">${c}</option>`).join("");
       if (list.includes(prev)) cSel.value = prev;
@@ -2593,10 +2809,8 @@
       const yrFixBudTot = b27Fixed.reduce((a, r) => a + (Number(r.bud) || 0), 0);
       document.getElementById("exp-fix-tot-badge").textContent = `全年已花 ¥${fmt0(yrFixSpentTot)} / 预算 ¥${fmt0(yrFixBudTot)}（${yrFixBudTot > 0 ? fmtP(yrFixSpentTot / yrFixBudTot) : "0%"}）`;
 
-      document.getElementById("exp-budget-bars").innerHTML = EXP_CATS["固定运营"].map(cat => {
+      document.getElementById("exp-budget-bars").innerHTML = getAllFixedExpEntries().map(({ cat, bud }) => {
         const spent = yrFixSums[cat] || 0;
-        const bIdx = EXP_FIX_MAP[cat];
-        const bud = (bIdx !== undefined && b27Fixed[bIdx]) ? (Number(b27Fixed[bIdx].bud) || 0) : 0;
         const ratio = bud > 0 ? spent / bud : (spent > 0 ? 1.01 : 0);
         const over = ratio > 1;
         const w = Math.min(100, Math.max(spent > 0 ? 2 : 0, ratio * 100));
@@ -2813,6 +3027,7 @@
           document.getElementById("b27-adr").value = b27State.adr;
           document.getElementById("sb-fixed").value = sbFixed;
           document.getElementById("sb-depr").value = sbDepr;
+          syncExpCatOptions();
           renderAll();
         } catch (err) { alert("配置文件格式有误"); }
       };
@@ -2849,6 +3064,44 @@
       document.getElementById("sb-fixed").value = sbFixed;
       renderAll();
     };
+    document.getElementById("sb-goto-fixed-btn").onclick = () => {
+      setTab("cost");
+      setCostSubTab("fix");
+    };
+    document.getElementById("cost-subbtn-var").onclick = () => setCostSubTab("var");
+    document.getElementById("cost-subbtn-fix").onclick = () => setCostSubTab("fix");
+    document.getElementById("addFixedBtn").onclick = () => {
+      const name = document.getElementById("add-fix-name").value.trim();
+      const amt = parseFloat(document.getElementById("add-fix-amt").value);
+      const unit = document.getElementById("add-fix-unit").value;
+      const note = document.getElementById("add-fix-note").value.trim();
+      if (!name || isNaN(amt) || amt < 0) return;
+      const bud = unit === "month" ? Math.round(amt * 12) : amt;
+      b27Fixed.push({ name, bud, ref26: 0, note: note || (unit === "month" ? `按月 ¥${amt}/月` : "按年计"), custom: true });
+      document.getElementById("add-fix-name").value = "";
+      document.getElementById("add-fix-amt").value = "";
+      document.getElementById("add-fix-note").value = "";
+      syncExpCatOptions();
+      renderAll();
+    };
+
+    // 右上角「更多 ▾」下拉菜单（桌面 + 移动端共享）
+    const morePanel = document.getElementById("moreMenuPanel");
+    function closeMoreMenu() { morePanel.classList.add("hidden"); }
+    function toggleMoreMenu(ev) {
+      ev.stopPropagation();
+      morePanel.classList.toggle("hidden");
+    }
+    document.getElementById("moreMenuBtnDesktop").onclick = toggleMoreMenu;
+    document.getElementById("moreMenuBtnMobile").onclick = toggleMoreMenu;
+    document.getElementById("printMenuBtn").onclick = () => { closeMoreMenu(); window.print(); };
+    document.addEventListener("click", e => {
+      if (!morePanel.classList.contains("hidden") && !morePanel.contains(e.target)) closeMoreMenu();
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeMoreMenu(); });
+    ["exportBtn", "importInp", "resetBtn"].forEach(id => {
+      document.getElementById(id).addEventListener("click", closeMoreMenu);
+    });
     document.getElementById("sb-depr").oninput = e => { const v = parseFloat(e.target.value); if (!isNaN(v) && v >= 0) { sbDepr = v; renderAll(); } };
 
     // Tab 7 绑定（每日台账 + 调价滑块）
@@ -2975,6 +3228,7 @@
       document.getElementById("sb-adr-delta").value = 0;
       activeCat = "全部";
       syncInputs();
+      syncExpCatOptions();
       renderAll();
     };
 
@@ -2983,7 +3237,7 @@
     const TAB_META = {
       live:     ["每日经营与调价", "逐日录入营收与售出间数，自动触发智能预警、预算追赶与动态调价测算"],
       expense:  ["日常费用与收支", "实时联动每日营收与日常费用流水，监控当月与全年现金结余及预算红线"],
-      cost:     ["变动成本测算", "全明细单间夜变动成本核算，支持直接修改单价、数量、计费口径与新增项目"],
+      cost:     ["成本底盘（变动+固定）", "一站式维护单间夜变动成本与月/年固定成本明细，修改自动联动预算、保本与收支红线"],
       sandbox:  ["保本与分月沙盘", "调节全年出租率、均价、固定费用与装修折旧，实时查看保本点与 1–12 月目标"],
       season:   ["淡旺季对比", "基于 7/8 月旺季、5/6/9/10 月平季、4/11 月淡季真实到手价与连住晚数对比毛利"],
       budget27: ["2027年度预算", "50 万到手营收年度预算编制，区分变动成本单间夜红线与固定费用年度上限"],
@@ -3069,6 +3323,8 @@
     };
 
     syncInputs();
+    syncExpCatOptions();
+    setCostSubTab("var");
     setTab(activeTab);
     renderAll();
     renderCtrip();
