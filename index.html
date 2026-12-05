@@ -6,7 +6,7 @@
   <title>海春暖院｜经营财务看板</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
-    :root {
+        :root {
       --background: #F7F5F0;
       --card: #FFFFFF;
       --sidebar-bg: #FCFBF9;
@@ -1907,24 +1907,24 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
 
               <!-- 4 格最优核心指标 -->
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]/70">
-                  <div class="text-[11px] text-[var(--muted-foreground)]">最优均价 ADR</div>
-                  <div id="opt-k-adr" class="text-base font-bold num mt-0.5 text-[var(--primary)]">¥0</div>
+                <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]/70 min-w-0">
+                  <div class="text-[11px] text-[var(--muted-foreground)] whitespace-nowrap">最优均价 ADR</div>
+                  <div id="opt-k-adr" class="text-[15px] font-bold num mt-0.5 text-[var(--primary)] whitespace-nowrap">¥0</div>
                   <div id="opt-k-adr-sub" class="text-[10.5px] text-[var(--muted-foreground)] num mt-0.5">保本底价 ¥0</div>
                 </div>
-                <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]/70">
-                  <div class="text-[11px] text-[var(--muted-foreground)]">最优出租率 / 间夜</div>
-                  <div id="opt-k-occ" class="text-base font-bold num mt-0.5 text-[var(--foreground)]">0.0%</div>
+                <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]/70 min-w-0">
+                  <div class="text-[11px] text-[var(--muted-foreground)] whitespace-nowrap">最优出租率 / 间夜</div>
+                  <div id="opt-k-occ" class="text-[15px] font-bold num mt-0.5 text-[var(--foreground)] whitespace-nowrap">0.0%</div>
                   <div id="opt-k-nights" class="text-[10.5px] text-[var(--muted-foreground)] num mt-0.5">0 间夜 · 日均 0 间</div>
                 </div>
-                <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]/70">
-                  <div class="text-[11px] text-[var(--muted-foreground)]">对应年营收 / 保本</div>
-                  <div id="opt-k-rev" class="text-base font-bold num mt-0.5 text-[var(--foreground)]">¥0</div>
+                <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]/70 min-w-0">
+                  <div class="text-[11px] text-[var(--muted-foreground)] whitespace-nowrap">对应年营收 / 保本</div>
+                  <div id="opt-k-rev" class="text-[15px] font-bold num mt-0.5 text-[var(--foreground)] whitespace-nowrap">¥0</div>
                   <div id="opt-k-be" class="text-[10.5px] text-[var(--muted-foreground)] num mt-0.5">保本 0 间夜</div>
                 </div>
-                <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]/70">
-                  <div class="text-[11px] text-[var(--muted-foreground)]">预计年度净利</div>
-                  <div id="opt-k-profit" class="text-base font-bold num mt-0.5 text-[var(--success)]">+¥0</div>
+                <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]/70 min-w-0">
+                  <div class="text-[11px] text-[var(--muted-foreground)] whitespace-nowrap">预计年度净利</div>
+                  <div id="opt-k-profit" class="text-[15px] font-bold num mt-0.5 text-[var(--success)] whitespace-nowrap">+¥0</div>
                   <div id="opt-k-margin" class="text-[10.5px] text-[var(--muted-foreground)] num mt-0.5">净利率 0.0%</div>
                 </div>
               </div>
@@ -5690,7 +5690,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       document.getElementById("opt-k-be").textContent = isFinite(res.beNights) ? `保本 ${Math.round(res.beNights)} 间夜 (${fmtP(res.beNights / ctx.totAvail)})` : "无法保本";
       const pEl = document.getElementById("opt-k-profit");
       pEl.textContent = (res.profit >= 0 ? "+¥" : "-¥") + fmt0(Math.abs(res.profit));
-      pEl.className = "text-base font-bold num mt-0.5 " + (res.profit >= 0 ? "text-[var(--success)]" : "text-[var(--error)]");
+      pEl.className = "text-[15px] font-bold num mt-0.5 whitespace-nowrap " + (res.profit >= 0 ? "text-[var(--success)]" : "text-[var(--error)]");
       document.getElementById("opt-k-margin").textContent = `净利率 ${fmtP(res.marginRate)}`;
       document.getElementById("opt-res-note").textContent = res.note;
       document.getElementById("opt-res-formula").textContent = `单夜变动 ¥${ctx.marginalV.toFixed(1)} · 年固定+折旧 ¥${fmt0(ctx.fixedTotal)} · 6间可售 2,190 间夜`;
