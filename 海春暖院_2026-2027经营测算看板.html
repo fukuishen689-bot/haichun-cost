@@ -6,7 +6,7 @@
   <title>海春暖院｜经营财务看板</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
-:root {
+    :root {
       --background: #F7F5F0;
       --card: #FFFFFF;
       --sidebar-bg: #FCFBF9;
@@ -1782,6 +1782,163 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
               <div class="text-[11px] text-[var(--muted-foreground)]">所选点预计盈亏</div>
               <div id="be-out-profit" class="text-sm font-bold num mt-0.5 text-[var(--success)]">+¥0</div>
               <div id="be-out-margin" class="text-[10.5px] text-[var(--muted-foreground)] num mt-0.5">净利率 0.0%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 最优解求算器（锁 1 项参数 + 自定义现实约束，求最优 ADR / 出租率 / 间夜数，支持一键图上预览或同步沙盘） -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm font-semibold tracking-tight">最优解求算器</h2>
+              <span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[10.5px] font-medium text-[var(--muted-foreground)]">联动成本底盘 · 全参数可自定</span>
+            </div>
+            <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5">锁定任意 1 个已知条件并自设现实约束，自动反推最优的均价 ADR、出租率与间夜数</p>
+          </div>
+          <!-- 4 模式切换胶囊 -->
+          <div id="opt-mode-tabs" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[var(--background)] border border-[var(--border)]/80 text-xs">
+            <button type="button" data-opt-mode="rev" class="opt-mbtn px-3 py-1 rounded-full font-medium cursor-pointer transition">锁目标营收</button>
+            <button type="button" data-opt-mode="occ" class="opt-mbtn px-3 py-1 rounded-full font-medium cursor-pointer transition">锁出租率/间夜</button>
+            <button type="button" data-opt-mode="adr" class="opt-mbtn px-3 py-1 rounded-full font-medium cursor-pointer transition">锁均价 ADR</button>
+            <button type="button" data-opt-mode="elastic" class="opt-mbtn px-3 py-1 rounded-full font-medium cursor-pointer transition">全局利润最大</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+          <!-- 左：可自由设定的输入参数区 -->
+          <div class="lg:col-span-5 p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]/80 space-y-3 text-xs">
+            <!-- 模式 1：锁目标营收 -->
+            <div id="opt-in-rev" class="space-y-2.5">
+              <label class="flex flex-col gap-1">
+                <span class="text-[11px] text-[var(--muted-foreground)]">锁定全年目标营收 (元)</span>
+                <input id="opt-rev-val" type="number" min="10000" step="10000" value="500000" class="h-9 text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded-xl px-3" />
+              </label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex flex-col gap-1">
+                  <span class="text-[11px] text-[var(--muted-foreground)]">市场最高可卖 ADR (元)</span>
+                  <input id="opt-rev-maxadr" type="number" min="200" max="5000" step="10" value="760" class="h-8 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5" />
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="text-[11px] text-[var(--muted-foreground)]">舒适出租率上限 (%)</span>
+                  <input id="opt-rev-maxocc" type="number" min="5" max="100" step="1" value="38" class="h-8 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5" />
+                </label>
+              </div>
+              <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">原理：同营收下，在市场能卖动的价格上限内尽量提价减量，可最大化节省变动成本与接待精力。</p>
+            </div>
+
+            <!-- 模式 2：锁出租率 / 间夜数 -->
+            <div id="opt-in-occ" class="hidden space-y-2.5">
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex flex-col gap-1">
+                  <span class="text-[11px] text-[var(--muted-foreground)]">锁定全年出租率 (%)</span>
+                  <input id="opt-occ-pct" type="number" min="1" max="100" step="0.5" value="30" class="h-9 text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded-xl px-2.5" />
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="text-[11px] text-[var(--muted-foreground)]">或锁定全年间夜数 (双向)</span>
+                  <input id="opt-occ-nights" type="number" min="10" max="2190" step="10" value="657" class="h-9 text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded-xl px-2.5" />
+                </label>
+              </div>
+              <label class="flex flex-col gap-1">
+                <span class="text-[11px] text-[var(--muted-foreground)]">期望经营净利率目标 (%)（精品民宿参考 35%–45%）</span>
+                <input id="opt-occ-margin" type="number" min="0" max="80" step="1" value="40" class="h-8 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5" />
+              </label>
+              <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">原理：按锁定间夜反推保本底价，并按期望净利率反算最优目标均价 ADR。</p>
+            </div>
+
+            <!-- 模式 3：锁均价 ADR -->
+            <div id="opt-in-adr" class="hidden space-y-2.5">
+              <label class="flex flex-col gap-1">
+                <span class="text-[11px] text-[var(--muted-foreground)]">锁定全年加权到手 ADR (元/间夜)</span>
+                <input id="opt-adr-val" type="number" min="150" max="5000" step="10" value="720" class="h-9 text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded-xl px-3" />
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="text-[11px] text-[var(--muted-foreground)]">期望安全边际 (%)（高于保本线的抗风险缓冲，建议 40%–55%）</span>
+                <input id="opt-adr-safety" type="number" min="0" max="80" step="5" value="48" class="h-8 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5" />
+              </label>
+              <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">原理：固定均价后，按公式「目标间夜 = 保本间夜 ÷ (1 − 安全边际)」给出稳健盈利间夜与出租率目标。</p>
+            </div>
+
+            <!-- 模式 4：全局利润最大（弹性模型） -->
+            <div id="opt-in-elastic" class="hidden space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="text-[11px] text-[var(--muted-foreground)]">涨价 10% 预计掉客比例 (%)</span>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-opt-drop="8" class="opt-drop-btn px-2 py-0.5 rounded-full text-[10.5px] border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] cursor-pointer">旺季稀缺 8%</button>
+                  <button type="button" data-opt-drop="10" class="opt-drop-btn px-2 py-0.5 rounded-full text-[10.5px] border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] cursor-pointer">正常 10%</button>
+                  <button type="button" data-opt-drop="15" class="opt-drop-btn px-2 py-0.5 rounded-full text-[10.5px] border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] cursor-pointer">淡季敏感 15%</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex flex-col gap-1">
+                  <span class="text-[11px] text-[var(--muted-foreground)]">涨 10% 掉客 (%)</span>
+                  <input id="opt-el-drop" type="number" min="3" max="40" step="0.5" value="10" class="h-8 text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5" />
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="text-[11px] text-[var(--muted-foreground)]">市场价格上限 (元)</span>
+                  <input id="opt-el-maxadr" type="number" min="300" max="5000" step="10" value="900" class="h-8 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5" />
+                </label>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex flex-col gap-1">
+                  <span class="text-[11px] text-[var(--muted-foreground)]">基准 ADR (默认取沙盘)</span>
+                  <input id="opt-el-badr" type="number" min="200" max="5000" step="10" value="710" class="h-8 text-right num bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5" />
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="text-[11px] text-[var(--muted-foreground)]">基准出租率 (%)</span>
+                  <input id="opt-el-bocc" type="number" min="1" max="100" step="0.5" value="32.1" class="h-8 text-right num bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5" />
+                </label>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-[var(--muted-foreground)]">
+                <span>以基准点构建价格-需求抛物线，求唯一最大利润点</span>
+                <button id="opt-el-syncbase" type="button" class="text-[var(--primary)] hover:underline cursor-pointer shrink-0 ml-2">取当前沙盘基准</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右：计算出的最优解结论卡片 + 一键预览/应用 -->
+          <div class="lg:col-span-7 flex flex-col justify-between p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]/80 space-y-3 text-xs">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="opt-res-title" class="font-semibold text-[var(--foreground)]">推荐最优组合</span>
+                <span id="opt-res-status" class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[var(--success)]/12 text-[var(--success)]">可行 · 舒适区间</span>
+              </div>
+
+              <!-- 4 格最优核心指标 -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]/70">
+                  <div class="text-[11px] text-[var(--muted-foreground)]">最优均价 ADR</div>
+                  <div id="opt-k-adr" class="text-base font-bold num mt-0.5 text-[var(--primary)]">¥0</div>
+                  <div id="opt-k-adr-sub" class="text-[10.5px] text-[var(--muted-foreground)] num mt-0.5">保本底价 ¥0</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]/70">
+                  <div class="text-[11px] text-[var(--muted-foreground)]">最优出租率 / 间夜</div>
+                  <div id="opt-k-occ" class="text-base font-bold num mt-0.5 text-[var(--foreground)]">0.0%</div>
+                  <div id="opt-k-nights" class="text-[10.5px] text-[var(--muted-foreground)] num mt-0.5">0 间夜 · 日均 0 间</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]/70">
+                  <div class="text-[11px] text-[var(--muted-foreground)]">对应年营收 / 保本</div>
+                  <div id="opt-k-rev" class="text-base font-bold num mt-0.5 text-[var(--foreground)]">¥0</div>
+                  <div id="opt-k-be" class="text-[10.5px] text-[var(--muted-foreground)] num mt-0.5">保本 0 间夜</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]/70">
+                  <div class="text-[11px] text-[var(--muted-foreground)]">预计年度净利</div>
+                  <div id="opt-k-profit" class="text-base font-bold num mt-0.5 text-[var(--success)]">+¥0</div>
+                  <div id="opt-k-margin" class="text-[10.5px] text-[var(--muted-foreground)] num mt-0.5">净利率 0.0%</div>
+                </div>
+              </div>
+
+              <!-- 结论大白话说明 + 弹性模式下抛物线对比条 -->
+              <div id="opt-res-note" class="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]/60 text-[11.5px] text-[var(--muted-foreground)] leading-relaxed"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--border)]/60">
+              <span id="opt-res-formula" class="text-[11px] text-[var(--muted-foreground)] num">变动 ¥133/间夜 · 年固定 ¥202,000</span>
+              <div class="flex items-center gap-2">
+                <button id="opt-preview-be" type="button" class="px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-medium hover:bg-[var(--secondary)] cursor-pointer">在盈亏图上预览</button>
+                <button id="opt-apply-sb" type="button" class="px-3.5 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">应用到沙盘</button>
+              </div>
             </div>
           </div>
         </div>
@@ -5346,6 +5503,199 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       }
     }
 
+    // ==================== 最优解求算器（4 模式自定义参数 · 与成本底盘/固定费用/盈亏平衡图严格勾稽） ====================
+    let optMode = "rev"; // "rev" | "occ" | "adr" | "elastic"
+    let optElasticBaseCustom = false;
+    let optLastResult = { valid: false, adr: 710, occ: 0.321, nights: 704, rev: 500000, profit: 200000 };
+
+    function computeOptimalSolution(mode, params, ctx) {
+      const { marginalV, fixedTotal, totAvail } = ctx;
+      let adr = 0, occ = 0, nights = 0, title = "", statusTxt = "可行 · 舒适区间", statusLvl = "ok", note = "";
+
+      if (mode === "rev") {
+        const targetRev = Math.max(0, Number(params.targetRev) || 0);
+        const maxAdr = Math.max(marginalV + 10, Number(params.maxAdr) || 760);
+        const maxOcc = Math.min(1, Math.max(0.01, (Number(params.maxOccPct) || 38) / 100));
+        // 同营收下：ADR 越高变动成本越省、人越轻松 -> 最优解取市场价格上限 maxAdr
+        adr = maxAdr;
+        nights = adr > 0 ? targetRev / adr : 0;
+        occ = nights / totAvail;
+        title = `锁定年营收 ¥${fmt0(targetRev)} 的最省力高利组合`;
+        const lowRefAdr = Math.max(marginalV + 50, maxAdr - 120);
+        const lowRefNights = targetRev / lowRefAdr;
+        const lowRefProfit = targetRev - lowRefNights * marginalV - fixedTotal;
+        const curProfit = targetRev - nights * marginalV - fixedTotal;
+        const saveNights = Math.max(0, Math.round(lowRefNights - nights));
+        const extraProfit = curProfit - lowRefProfit;
+        if (occ > 1) {
+          occ = 1; nights = totAvail;
+          adr = targetRev / totAvail;
+          statusTxt = "超 6 间房上限"; statusLvl = "err";
+          note = `按最高均价 ¥${fmt0(maxAdr)} 满房（2,190 间夜）最多做 ¥${fmt0(totAvail * maxAdr)}；要达成 ¥${fmt0(targetRev)} 需将均价提至 ¥${fmt0(adr)} 或下调营收目标。`;
+        } else if (occ > maxOcc) {
+          const needAdrForComfort = targetRev / (totAvail * maxOcc);
+          statusTxt = "略超舒适负载"; statusLvl = "warn";
+          note = `按最高均价 ¥${fmt0(adr)} 需售 ${Math.round(nights)} 间夜（全年 ${fmtP(occ)}），略超你设定的 ${fmtP(maxOcc)} 舒适上限；若想把出租率压回 ${fmtP(maxOcc)} 以内，需把均价提至 ¥${fmt0(needAdrForComfort)}（或将营收目标调至 ¥${fmt0(totAvail * maxOcc * maxAdr)}）。`;
+        } else {
+          note = `定价取市场上限 ¥${fmt0(adr)} 时只需售 ${Math.round(nights)} 间夜（全年 ${fmtP(occ)}，日均 ${(nights / 365).toFixed(2)} 间）；相比低价 ¥${fmt0(lowRefAdr)} 方案可少接待约 ${saveNights} 间夜，并多赚 ¥${fmt0(extraProfit)} 净利。`;
+        }
+      } else if (mode === "occ") {
+        occ = Math.min(1, Math.max(0.005, (Number(params.occPct) || 30) / 100));
+        nights = totAvail * occ;
+        const targetMargin = Math.min(0.85, Math.max(0, (Number(params.marginPct) || 40) / 100));
+        const unitFullCost = fixedTotal / nights + marginalV;
+        adr = targetMargin < 0.99 ? unitFullCost / (1 - targetMargin) : unitFullCost * 2;
+        title = `锁定全年 ${fmtP(occ)}（${Math.round(nights)} 间夜）的最优定价`;
+        if (adr > 950) {
+          statusTxt = "所需均价偏高"; statusLvl = "warn";
+          note = `在 ${Math.round(nights)} 间夜下，保本底价为 ¥${fmt0(unitFullCost)}；要达到 ${fmtP(targetMargin)} 净利率需均价 ¥${fmt0(adr)}（高于常规海岛价带），建议适当提高目标间夜或调低净利率预期至 30%–35%。`;
+        } else {
+          note = `固定全年售 ${Math.round(nights)} 间夜（日均 ${(nights / 365).toFixed(2)} 间/6间）：低于 ¥${fmt0(unitFullCost)} 会亏损，定在 ¥${fmt0(adr)} 可稳拿 ${fmtP(targetMargin)} 净利率（携程挂牌卖价约 ¥${fmt0(adr / 0.937)}）。`;
+        }
+      } else if (mode === "adr") {
+        adr = Math.max(100, Number(params.adrVal) || 720);
+        const safetyTarget = Math.min(0.85, Math.max(0, (Number(params.safetyPct) || 48) / 100));
+        title = `锁定均价 ¥${fmt0(adr)} 的稳健盈利间夜目标`;
+        if (adr <= marginalV) {
+          nights = 0; occ = 0;
+          statusTxt = "低于变动成本"; statusLvl = "err";
+          note = `所选均价 ¥${fmt0(adr)} 低于单间夜变动成本 ¥${marginalV.toFixed(1)}，卖一间亏一间，无法盈利，请提高均价。`;
+        } else {
+          const beN = fixedTotal / (adr - marginalV);
+          nights = safetyTarget < 0.99 ? beN / (1 - safetyTarget) : beN * 2;
+          occ = nights / totAvail;
+          if (occ > 1) {
+            occ = 1; nights = totAvail;
+            statusTxt = "超出满房上限"; statusLvl = "err";
+            note = `在 ¥${fmt0(adr)} 均价下，保本需 ${Math.round(beN)} 间夜，达成 ${fmtP(safetyTarget)} 安全边际所需间夜已超 6 间房满房上限（2,190 间夜），建议提价或调低安全边际。`;
+          } else if (occ > 0.42) {
+            statusTxt = "旺季偏满载"; statusLvl = "warn";
+            note = `在 ¥${fmt0(adr)} 下保本线为 ${Math.round(beN)} 间夜（${fmtP(beN / totAvail)}）；要留出 ${fmtP(safetyTarget)} 安全边际需售 ${Math.round(nights)} 间夜（全年 ${fmtP(occ)}），旺季接待负荷较高，可考虑同步小幅提价。`;
+          } else {
+            note = `在 ¥${fmt0(adr)} 均价下，保本仅需 ${Math.round(beN)} 间夜（${fmtP(beN / totAvail)}）；目标售出 ${Math.round(nights)} 间夜（全年 ${fmtP(occ)}，日均 ${(nights / 365).toFixed(2)} 间）即可拥有 ${fmtP(safetyTarget)} 抗风险安全边际。`;
+          }
+        }
+      } else {
+        // 全局利润最大（线性价格弹性解析最优解）
+        const dropPct = Math.min(45, Math.max(2, Number(params.dropPct) || 10));
+        const eps = dropPct / 10; // 涨 10% 掉 dropPct% => 弹性系数 = dropPct / 10
+        const maxAdr = Math.max(marginalV + 50, Number(params.maxAdr) || 900);
+        const baseAdr = Math.max(marginalV + 20, Number(params.baseAdr) || 710);
+        const baseOcc = Math.min(1, Math.max(0.01, (Number(params.baseOccPct) || 32.1) / 100));
+        const baseNights = totAvail * baseOcc;
+        const baseProfit = baseNights * (baseAdr - marginalV) - fixedTotal;
+
+        // 解析解 P* = 0.5 * (P0 * (1 + eps) / eps + V)
+        const rawOptAdr = 0.5 * (baseAdr * ((1 + eps) / eps) + marginalV);
+        const minAdr = Math.max(marginalV + 30, 200);
+        adr = Math.min(maxAdr, Math.max(minAdr, Math.round(rawOptAdr)));
+        const rawN = baseNights * (1 - eps * ((adr - baseAdr) / baseAdr));
+        nights = Math.min(totAvail, Math.max(0, rawN));
+        occ = nights / totAvail;
+
+        // 若因触及满房上限 2190，适当回提 ADR 到刚好满房处使利润更高
+        if (rawN > totAvail && eps > 0) {
+          const fullAdr = baseAdr * (1 + (1 - totAvail / baseNights) / eps);
+          adr = Math.min(maxAdr, Math.max(adr, Math.round(fullAdr)));
+          nights = totAvail; occ = 1;
+        }
+        const optProfit = nights * (adr - marginalV) - fixedTotal;
+        const diffP = optProfit - baseProfit;
+        const diffN = Math.round(nights - baseNights);
+        const hitCeil = rawOptAdr > maxAdr;
+        title = `弹性模型唯一利润最大点（涨 10% 掉 ${dropPct}% 客）`;
+        if (optProfit < 0) {
+          statusTxt = "仍处亏损区"; statusLvl = "err";
+        } else if (hitCeil) {
+          statusTxt = "触及市场价上限"; statusLvl = "warn";
+        } else {
+          statusTxt = "数学全局最优"; statusLvl = "ok";
+        }
+        note = `基于基准点（¥${fmt0(baseAdr)} · ${fmtP(baseOcc)}）与价格弹性 ε=${eps.toFixed(2)}，利润倒 U 形曲线最高点在 ADR ¥${fmt0(adr)}${hitCeil ? `（理论点 ¥${fmt0(rawOptAdr)}，已按上限 ¥${fmt0(maxAdr)} 约束）` : ""}、出租率 ${fmtP(occ)}（${Math.round(nights)} 间夜）：相比基准点净利${diffP >= 0 ? `多赚 +¥${fmt0(diffP)}` : `变化 -¥${fmt0(Math.abs(diffP))}`}，间夜变化 ${diffN >= 0 ? "+" : ""}${diffN} 间夜。`;
+      }
+
+      const rev = nights * adr;
+      const totCost = fixedTotal + nights * marginalV;
+      const profit = rev - totCost;
+      const marginRate = rev > 0 ? profit / rev : 0;
+      const beNights = adr > marginalV ? fixedTotal / (adr - marginalV) : Infinity;
+      const beAdrAtN = nights > 0 ? fixedTotal / nights + marginalV : Infinity;
+      const valid = adr > 0 && nights > 0;
+      return { valid, adr, occ, nights, rev, totCost, profit, marginRate, beNights, beAdrAtN, title, statusTxt, statusLvl, note };
+    }
+
+    function renderOptimizer() {
+      const ctx = sbLastCtx;
+      // 切换 4 个模式胶囊与输入面板
+      document.querySelectorAll(".opt-mbtn").forEach(btn => {
+        const on = btn.dataset.optMode === optMode;
+        btn.className = "opt-mbtn px-3 py-1 rounded-full font-medium cursor-pointer transition " + (
+          on ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+             : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+        );
+      });
+      ["rev", "occ", "adr", "elastic"].forEach(m => {
+        const el = document.getElementById("opt-in-" + m);
+        if (el) el.classList.toggle("hidden", m !== optMode);
+      });
+
+      // 若弹性模型基准点未手动覆盖，自动跟随当前沙盘
+      if (!optElasticBaseCustom) {
+        const bAdrEl = document.getElementById("opt-el-badr");
+        const bOccEl = document.getElementById("opt-el-bocc");
+        if (bAdrEl && document.activeElement !== bAdrEl) bAdrEl.value = Math.round(ctx.wAdr || 710);
+        if (bOccEl && document.activeElement !== bOccEl) bOccEl.value = (ctx.occ12 * 100).toFixed(1);
+      }
+
+      const params = {
+        targetRev: parseFloat(document.getElementById("opt-rev-val").value),
+        maxAdr: optMode === "rev"
+          ? parseFloat(document.getElementById("opt-rev-maxadr").value)
+          : parseFloat(document.getElementById("opt-el-maxadr").value),
+        maxOccPct: parseFloat(document.getElementById("opt-rev-maxocc").value),
+        occPct: parseFloat(document.getElementById("opt-occ-pct").value),
+        marginPct: parseFloat(document.getElementById("opt-occ-margin").value),
+        adrVal: parseFloat(document.getElementById("opt-adr-val").value),
+        safetyPct: parseFloat(document.getElementById("opt-adr-safety").value),
+        dropPct: parseFloat(document.getElementById("opt-el-drop").value),
+        baseAdr: parseFloat(document.getElementById("opt-el-badr").value),
+        baseOccPct: parseFloat(document.getElementById("opt-el-bocc").value),
+      };
+
+      // 高亮弹性快捷胶囊
+      document.querySelectorAll(".opt-drop-btn").forEach(btn => {
+        const on = Math.abs(Number(btn.dataset.optDrop) - params.dropPct) < 0.05;
+        btn.className = "opt-drop-btn px-2 py-0.5 rounded-full text-[10.5px] border cursor-pointer " + (
+          on ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium"
+             : "border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+        );
+      });
+
+      const res = computeOptimalSolution(optMode, params, ctx);
+      optLastResult = res;
+
+      document.getElementById("opt-res-title").textContent = res.title;
+      const stEl = document.getElementById("opt-res-status");
+      stEl.textContent = res.statusTxt;
+      stEl.className = "px-2 py-0.5 rounded-full text-[11px] font-medium " + (
+        res.statusLvl === "err" ? "bg-[var(--error)]/12 text-[var(--error)]"
+          : (res.statusLvl === "warn" ? "bg-[var(--warning)]/14 text-[var(--warning)]" : "bg-[var(--success)]/12 text-[var(--success)]")
+      );
+
+      document.getElementById("opt-k-adr").textContent = res.adr > 0 ? "¥" + fmt0(res.adr) : "—";
+      document.getElementById("opt-k-adr-sub").textContent = isFinite(res.beAdrAtN) ? `该量保本底价 ¥${fmt0(res.beAdrAtN)}` : "—";
+      document.getElementById("opt-k-occ").textContent = fmtP(res.occ);
+      document.getElementById("opt-k-nights").textContent = `${Math.round(res.nights)} 间夜 · 日均 ${(res.nights / 365).toFixed(2)} 间`;
+      document.getElementById("opt-k-rev").textContent = "¥" + fmt0(res.rev);
+      document.getElementById("opt-k-be").textContent = isFinite(res.beNights) ? `保本 ${Math.round(res.beNights)} 间夜 (${fmtP(res.beNights / ctx.totAvail)})` : "无法保本";
+      const pEl = document.getElementById("opt-k-profit");
+      pEl.textContent = (res.profit >= 0 ? "+¥" : "-¥") + fmt0(Math.abs(res.profit));
+      pEl.className = "text-base font-bold num mt-0.5 " + (res.profit >= 0 ? "text-[var(--success)]" : "text-[var(--error)]");
+      document.getElementById("opt-k-margin").textContent = `净利率 ${fmtP(res.marginRate)}`;
+      document.getElementById("opt-res-note").textContent = res.note;
+      document.getElementById("opt-res-formula").textContent = `单夜变动 ¥${ctx.marginalV.toFixed(1)} · 年固定+折旧 ¥${fmt0(ctx.fixedTotal)} · 6间可售 2,190 间夜`;
+    }
+
     function renderSandbox(catTotals) {
       const marginalV = calcTotalVarUnit(catTotals); // 单间夜全变动成本（含水电，直接联动「成本底盘」）
       const fixedTotal = sbFixed + sbDepr;
@@ -5441,6 +5791,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
         beProbeOcc = occ12;
       }
       renderBreakEvenInteractive();
+      renderOptimizer();
     }
 
     let mxRevsW = [40, 45, 50];
@@ -6826,6 +7177,53 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       renderBreakEvenInteractive();
     };
     document.getElementById("be-apply-btn").onclick = applyBeProbeToSandbox;
+
+    // 最优解求算器事件绑定
+    document.querySelectorAll(".opt-mbtn").forEach(btn => {
+      btn.onclick = () => { optMode = btn.dataset.optMode; renderOptimizer(); };
+    });
+    ["opt-rev-val", "opt-rev-maxadr", "opt-rev-maxocc", "opt-occ-margin", "opt-adr-val", "opt-adr-safety", "opt-el-drop", "opt-el-maxadr"].forEach(id => {
+      document.getElementById(id).oninput = () => renderOptimizer();
+    });
+    document.getElementById("opt-occ-pct").oninput = e => {
+      const pct = parseFloat(e.target.value);
+      if (!isNaN(pct) && pct >= 0) {
+        document.getElementById("opt-occ-nights").value = Math.round(2190 * Math.min(100, pct) / 100);
+        renderOptimizer();
+      }
+    };
+    document.getElementById("opt-occ-nights").oninput = e => {
+      const n = parseFloat(e.target.value);
+      if (!isNaN(n) && n >= 0) {
+        document.getElementById("opt-occ-pct").value = ((Math.min(2190, n) / 2190) * 100).toFixed(1);
+        renderOptimizer();
+      }
+    };
+    document.getElementById("opt-el-badr").oninput = () => { optElasticBaseCustom = true; renderOptimizer(); };
+    document.getElementById("opt-el-bocc").oninput = () => { optElasticBaseCustom = true; renderOptimizer(); };
+    document.getElementById("opt-el-syncbase").onclick = () => { optElasticBaseCustom = false; renderOptimizer(); };
+    document.querySelectorAll(".opt-drop-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.getElementById("opt-el-drop").value = btn.dataset.optDrop;
+        renderOptimizer();
+      };
+    });
+    document.getElementById("opt-preview-be").onclick = () => {
+      if (!optLastResult || !optLastResult.valid) return;
+      beProbeCustom = true;
+      beProbeAdr = Math.round(optLastResult.adr);
+      beProbeOcc = optLastResult.occ;
+      renderBreakEvenInteractive();
+      const chartEl = document.getElementById("sb-be-chart");
+      if (chartEl) chartEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+    document.getElementById("opt-apply-sb").onclick = () => {
+      if (!optLastResult || !optLastResult.valid) return;
+      beProbeCustom = true;
+      beProbeAdr = Math.round(optLastResult.adr);
+      beProbeOcc = optLastResult.occ;
+      applyBeProbeToSandbox();
+    };
 
     function resetSbTargetHint() {
       const hintEl = document.getElementById("sb-target-hint");
