@@ -594,74 +594,46 @@
 
       <!-- 子视图 A：变动成本 -->
       <div id="cost-sub-var" class="space-y-5">
-      <!-- KPI 卡片（通栏纯白细竖线风格，与首页统一） -->
+      <!-- KPI 卡片（通栏纯白细竖线风格，4 项核心指标） -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl">
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-[var(--border)]/60">
+        <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border)]/60">
           <div class="py-2.5 lg:py-1 pr-4">
             <div class="text-xs text-[var(--muted-foreground)]">每间夜变动成本</div>
-            <div id="kpi-unit" class="kpi-num num mt-1.5 text-[var(--foreground)]">¥128.68</div>
+            <div id="kpi-unit" class="kpi-num num mt-1.5 text-[var(--foreground)]">¥131.66</div>
           </div>
-          <div class="py-2.5 lg:py-1 pl-4 sm:px-4">
+          <div class="py-2.5 lg:py-1 pl-4 lg:px-5">
             <div class="text-xs text-[var(--muted-foreground)]">占均价比例</div>
-            <div id="kpi-ratio" class="kpi-num num mt-1.5 text-[var(--warning)]">18.4%</div>
+            <div id="kpi-ratio" class="kpi-num num mt-1.5 text-[var(--warning)]">18.8%</div>
           </div>
-          <div class="py-2.5 lg:py-1 pr-4 sm:px-4">
+          <div class="py-2.5 lg:py-1 pr-4 lg:px-5">
             <div class="text-xs text-[var(--muted-foreground)]">每间夜边际贡献</div>
-            <div id="kpi-margin" class="kpi-num num mt-1.5 text-[var(--success)]">¥571.32</div>
+            <div id="kpi-margin" class="kpi-num num mt-1.5 text-[var(--success)]">¥568.34</div>
           </div>
-          <div class="py-2.5 lg:py-1 pl-4 sm:px-4">
-            <div class="text-xs text-[var(--muted-foreground)]">2026 推算间夜数</div>
-            <div id="kpi-nights" class="kpi-num num mt-1.5 text-[var(--foreground)]">444.8 间夜</div>
-          </div>
-          <div class="py-2.5 lg:py-1 lg:pl-4 col-span-2 sm:col-span-1">
-            <div class="text-xs text-[var(--muted-foreground)]">2026 变动成本总额</div>
-            <div id="kpi-total" class="kpi-num num mt-1.5 text-[var(--foreground)]">¥57,240</div>
+          <div class="py-2.5 lg:py-1 pl-4 lg:pl-5">
+            <div class="text-xs text-[var(--muted-foreground)]">边际贡献率</div>
+            <div id="kpi-mrate" class="kpi-num num mt-1.5 text-[var(--success)]">81.2%</div>
           </div>
         </div>
       </div>
 
-      <!-- 基础参数面板 -->
+      <!-- 基础经营参数（精简为 3 个核心经营假设，横向 3 列） -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm font-semibold tracking-tight">基础经营参数</h2>
-          <span class="text-xs text-[var(--muted-foreground)]">推算间夜 = 总收入 ÷ 平均房价</span>
+          <span class="text-xs text-[var(--muted-foreground)]/80">用于换算“每次入住 / 每人”类变动成本及参考毛利率</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <label class="flex items-center justify-between gap-2 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
-            <span class="text-[var(--muted-foreground)]">2026 年总收入（元）</span>
-            <input id="p-rev26" type="number" step="0.01" class="w-28 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
-          </label>
-          <label class="flex items-center justify-between gap-2 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
-            <span class="text-[var(--muted-foreground)]">平均房价（元/间夜）</span>
-            <input id="p-adr" type="number" step="10" class="w-28 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
-          </label>
-          <label class="flex items-center justify-between gap-2 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
-            <span class="text-[var(--muted-foreground)]">开业累计营收（洗护用）</span>
-            <input id="p-revcum" type="number" step="1000" class="w-28 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+            <span class="text-[var(--muted-foreground)]">参考平均房价 ADR（元/间夜）</span>
+            <input id="p-adr" type="number" step="10" class="w-24 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
           </label>
           <label class="flex items-center justify-between gap-2 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
             <span class="text-[var(--muted-foreground)]">平均每间入住人数</span>
-            <input id="p-ppl" type="number" step="0.1" class="w-28 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+            <input id="p-ppl" type="number" step="0.1" class="w-24 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
           </label>
           <label class="flex items-center justify-between gap-2 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
             <span class="text-[var(--muted-foreground)]">平均连住晚数</span>
-            <input id="p-stay" type="number" step="0.1" class="w-28 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
-          </label>
-          <label class="flex items-center justify-between gap-2 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
-            <span class="text-[var(--muted-foreground)]">2026 电费合计（元）</span>
-            <input id="p-elec" type="number" step="1" class="w-28 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
-          </label>
-          <label class="flex items-center justify-between gap-2 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
-            <span class="text-[var(--muted-foreground)]">2026 水费合计（元）</span>
-            <input id="p-water" type="number" step="1" class="w-28 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
-          </label>
-          <label class="flex items-center justify-between gap-2 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
-            <span class="text-[var(--muted-foreground)]">布草每趟运费（元）</span>
-            <input id="p-ship" type="number" step="1" class="w-28 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
-          </label>
-          <label class="flex items-center justify-between gap-2 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
-            <span class="text-[var(--muted-foreground)]">每趟运送布草套数</span>
-            <input id="p-sets" type="number" step="1" class="w-28 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+            <input id="p-stay" type="number" step="0.1" class="w-24 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
           </label>
         </div>
       </div>
@@ -677,8 +649,7 @@
                   <th class="text-left py-2 pr-2 font-medium">成本大类</th>
                   <th class="text-right py-2 px-2 font-medium">每间夜(元)</th>
                   <th class="text-right py-2 px-2 font-medium">占变动成本</th>
-                  <th class="text-right py-2 px-2 font-medium">占均价</th>
-                  <th class="text-right py-2 pl-2 font-medium">2026估算(元)</th>
+                  <th class="text-right py-2 pl-2 font-medium">占均价</th>
                 </tr>
               </thead>
               <tbody id="cat-summary-body"></tbody>
@@ -2146,17 +2117,36 @@
   </div>
 
   <script>
+    const REV_2026_REF = 311372.81;
     const DEFAULTS = {
-      rev26: 311372.81,
       adr: 700,
-      revcum: 540000,
       ppl: 2.0,
       stay: 1.2,
-      elec: 15070.73,
-      water: 3744.94,
-      ship: 40,
-      sets: 9,
     };
+
+    const DYN_FALLBACK_PRICE = {
+      acca: 4.68,
+      child: 5.19,
+      ship: 4.44,
+      elec: 33.88,
+      water: 8.42,
+    };
+    function normalizeCostItem(it) {
+      if (!it || typeof it !== "object") return null;
+      const out = { ...it };
+      if (out.dyn) {
+        if (typeof out.manualPrice === "number") out.price = out.manualPrice;
+        else if (typeof out.price !== "number" || isNaN(out.price)) out.price = DYN_FALLBACK_PRICE[out.dyn] || 0;
+        delete out.dyn;
+        delete out.manualPrice;
+      } else if (typeof out.manualPrice === "number") {
+        out.price = out.manualPrice;
+        delete out.manualPrice;
+      }
+      out.price = Number(out.price) || 0;
+      out.qty = Number(out.qty) || 0;
+      return out;
+    }
 
     const CATS = ["水电", "早餐", "观光车票", "布草洗涤+运费", "一次性耗材", "洗护用品", "迷你吧", "矿泉水", "伴手礼"];
     const CAT_COLORS = [
@@ -2165,8 +2155,8 @@
     ];
 
     const DEFAULT_ITEMS = [
-      { cat: "洗护用品", name: "ACCA KAPPA 洗护（沐浴/洗发/护发/洗手液）", src: "实采", dyn: "acca", qty: 1, basis: "每间夜", note: "已用 172 瓶 × 21 元 ÷ 累计推算间夜" },
-      { cat: "洗护用品", name: "儿童洗护（戴可思）", src: "实采", dyn: "child", qty: 1, basis: "每间夜", note: "共采购 4,000 元已用完 ÷ 累计推算间夜" },
+      { cat: "洗护用品", name: "ACCA KAPPA 洗护（沐浴/洗发/护发/洗手液）", src: "实采", price: 4.68, qty: 1, basis: "每间夜", note: "按实测固化单价，可直接修改" },
+      { cat: "洗护用品", name: "儿童洗护（戴可思）", src: "实采", price: 5.19, qty: 1, basis: "每间夜", note: "按实测固化单价，可直接修改" },
       { cat: "一次性耗材", name: "牙具（亚朵火焰毛 + SUNSTAR 牙膏）", src: "实采", price: 1.10, qty: 2, basis: "每次入住", note: "采购单 1.10 元/套，每间 2 套" },
       { cat: "一次性耗材", name: "拖鞋（珊瑚绒，印 logo）", src: "实采", price: 2.70, qty: 2, basis: "每次入住", note: "采购单 2.70 元/双，灰白共 2 双" },
       { cat: "一次性耗材", name: "梳子", src: "实采", price: 0.43, qty: 1, basis: "每次入住", note: "采购单 0.43 元/个" },
@@ -2184,12 +2174,12 @@
       { cat: "布草洗涤+运费", name: "床单洗涤", src: "实采", price: 3.20, qty: 1, basis: "每次入住", note: "洗涤厂 2026-11 账单 3.20 元/条" },
       { cat: "布草洗涤+运费", name: "被套洗涤", src: "实采", price: 3.80, qty: 1, basis: "每次入住", note: "洗涤厂账单 3.80 元/条" },
       { cat: "布草洗涤+运费", name: "枕套洗涤", src: "实采", price: 2.00, qty: 2.35, basis: "每次入住", note: "2.00 元/个；113 个÷48 套 ≈ 2.35" },
-      { cat: "布草洗涤+运费", name: "布草运费（摊到每套）", src: "实采", dyn: "ship", qty: 1, basis: "每次入住", note: "一趟 40 元÷9 套；毛巾/浴巾/地巾自洗" },
+      { cat: "布草洗涤+运费", name: "布草运费（摊到每套）", src: "实采", price: 4.44, qty: 1, basis: "每次入住", note: "按 40 元/趟 ÷ 9 套固化；毛巾/浴巾/地巾自洗" },
       { cat: "观光车票", name: "码头观光车票", src: "实采", price: 10.00, qty: 1, basis: "每人每次", note: "10 元/人（2 人一间即 20 元）" },
       { cat: "伴手礼", name: "离店伴手礼（小鱼干、月饼等）", src: "实采", price: 6.00, qty: 1, basis: "每次入住", note: "6.00 元/间" },
       { cat: "早餐", name: "早餐食材", src: "实采", price: 10.00, qty: 1, basis: "每人每晚", note: "10 元/人（只算食材）" },
-      { cat: "水电", name: "电费（2026 年分摊）", src: "实采", dyn: "elec", qty: 1, basis: "每间夜", note: "2026 年电费 ÷ 推算间夜数" },
-      { cat: "水电", name: "水费（2026 年分摊）", src: "实采", dyn: "water", qty: 1, basis: "每间夜", note: "2026 年水费 ÷ 推算间夜数" },
+      { cat: "水电", name: "电费", src: "实采", price: 33.88, qty: 1, basis: "每间夜", note: "单间夜电费固化，可直接修改" },
+      { cat: "水电", name: "水费", src: "实采", price: 8.42, qty: 1, basis: "每间夜", note: "单间夜水费固化，可直接修改" },
     ];
 
     const CTRIP_ROWS = [
@@ -2358,15 +2348,11 @@
     const fmtP = v => (v * 100).toFixed(1) + "%";
 
     function itemUnitPrice(it) {
-      if (typeof it.manualPrice === "number") return it.manualPrice;
-      const n26 = state.adr > 0 ? state.rev26 / state.adr : 1;
-      const ncum = state.adr > 0 ? state.revcum / state.adr : 1;
-      if (it.dyn === "acca") return (172 * 21) / ncum;
-      if (it.dyn === "child") return 4000 / ncum;
-      if (it.dyn === "ship") return state.sets > 0 ? state.ship / state.sets : 0;
-      if (it.dyn === "elec") return state.elec / n26;
-      if (it.dyn === "water") return state.water / n26;
-      return it.price;
+      return Number(it && it.price) || 0;
+    }
+
+    function calcTotalVarUnit(catTotals) {
+      return Object.values(catTotals || {}).reduce((s, v) => s + (Number(v) || 0), 0);
     }
 
     function coef(basis, ppl, stay) {
@@ -2378,7 +2364,6 @@
     }
 
     function renderAll(skipDetailRebuild = false) {
-      const n26 = state.adr > 0 ? state.rev26 / state.adr : 0;
       const catTotals = {};
       CATS.forEach(c => (catTotals[c] = 0));
       const basisSums = { "每间夜": 0, "每次入住": 0, "每人每晚": 0, "每人每次": 0 };
@@ -2396,23 +2381,23 @@
       const totalV = Object.values(catTotals).reduce((a, b) => a + b, 0);
       const ratio = state.adr > 0 ? totalV / state.adr : 0;
       const margin = state.adr - totalV;
+      const mRate = state.adr > 0 ? margin / state.adr : 0;
 
-      // KPIs
+      // KPIs（4 项实用核心指标）
       document.getElementById("kpi-unit").textContent = "¥" + fmtY(totalV);
       document.getElementById("kpi-ratio").textContent = fmtP(ratio);
       document.getElementById("kpi-margin").textContent = "¥" + fmtY(margin);
-      document.getElementById("kpi-nights").textContent = n26.toFixed(1) + " 间夜";
-      document.getElementById("kpi-total").textContent = "¥" + fmt0(totalV * n26);
+      document.getElementById("kpi-mrate").textContent = fmtP(mRate);
       const subVarTag = document.getElementById("cost-subtag-var");
       if (subVarTag) subVarTag.textContent = `¥${fmtY(totalV)}/间夜`;
 
-      // Ctrip share KPI
+      // Ctrip share KPI（直接基于 2026 实测总营收常量 311,372.81）
       const ctripNet = 200607.14;
-      const share = state.rev26 > 0 ? ctripNet / state.rev26 : 0;
+      const share = REV_2026_REF > 0 ? ctripNet / REV_2026_REF : 0;
       document.getElementById("ctrip-share-kpi").textContent = fmtP(share);
-      document.getElementById("ctrip-other-kpi").textContent = "非携程渠道约 ¥" + fmt0(Math.max(0, state.rev26 - ctripNet));
+      document.getElementById("ctrip-other-kpi").textContent = "非携程渠道约 ¥" + fmt0(Math.max(0, REV_2026_REF - ctripNet));
 
-      // Category summary table
+      // Category summary table（4 列清爽版）
       const sortedCats = [...CATS].sort((a, b) => catTotals[b] - catTotals[a]);
       document.getElementById("cat-summary-body").innerHTML = sortedCats.map(c => {
         const v = catTotals[c];
@@ -2420,16 +2405,14 @@
           <td class="py-2 pr-2 font-medium">${c}</td>
           <td class="py-2 px-2 text-right num font-semibold">${fmtY(v)}</td>
           <td class="py-2 px-2 text-right num text-[var(--muted-foreground)]">${totalV > 0 ? fmtP(v / totalV) : "0.0%"}</td>
-          <td class="py-2 px-2 text-right num text-[var(--muted-foreground)]">${state.adr > 0 ? fmtP(v / state.adr) : "0.0%"}</td>
-          <td class="py-2 pl-2 text-right num">${fmt0(v * n26)}</td>
+          <td class="py-2 pl-2 text-right num text-[var(--muted-foreground)]">${state.adr > 0 ? fmtP(v / state.adr) : "0.0%"}</td>
         </tr>`;
       }).join("");
       document.getElementById("cat-summary-foot").innerHTML = `<tr class="font-semibold bg-[var(--secondary)]/60">
         <td class="py-2 pr-2">合计</td>
         <td class="py-2 px-2 text-right num">${fmtY(totalV)}</td>
         <td class="py-2 px-2 text-right num">100.0%</td>
-        <td class="py-2 px-2 text-right num">${fmtP(ratio)}</td>
-        <td class="py-2 pl-2 text-right num">${fmt0(totalV * n26)}</td>
+        <td class="py-2 pl-2 text-right num">${fmtP(ratio)}</td>
       </tr>`;
 
       // Horizontal bars
@@ -2478,11 +2461,8 @@
           const tagCls = it.src === "实采"
             ? "bg-[var(--success)]/15 text-[var(--success)]"
             : "bg-[var(--warning)]/15 text-[var(--warning)]";
-          const pVal = it.dyn ? (typeof it.manualPrice === "number" ? it.manualPrice : Number(it.up.toFixed(2))) : it.price;
-          const autoReset = (it.dyn && typeof it.manualPrice === "number")
-            ? `<button data-autorest="${origIdx}" title="恢复按上方参数自动计算" class="item-autoreset ml-1 text-xs text-[var(--primary)] hover:underline cursor-pointer">↺</button>`
-            : "";
-          const priceCell = `<div class="inline-flex items-center justify-end"><input data-idx="${origIdx}" data-field="price" type="number" step="0.01" value="${pVal}" class="item-inp w-16 text-right num bg-[var(--background)] border border-[var(--border)] rounded px-1.5 py-0.5" />${autoReset}</div>`;
+          const pVal = Number(it.price) || 0;
+          const priceCell = `<input data-idx="${origIdx}" data-field="price" type="number" step="0.01" value="${pVal}" class="item-inp w-16 text-right num bg-[var(--background)] border border-[var(--border)] rounded px-1.5 py-0.5" />`;
           const qtyCell = `<input data-idx="${origIdx}" data-field="qty" type="number" step="0.1" value="${it.qty}" class="item-inp w-14 text-right num bg-[var(--background)] border border-[var(--border)] rounded px-1.5 py-0.5" />`;
           const basisCell = `<select data-idx="${origIdx}" class="item-basis bg-[var(--background)] border border-[var(--border)] rounded px-1.5 py-0.5 text-xs">
                 ${["每间夜","每次入住","每人每晚","每人每次"].map(b => `<option ${it.basis===b?"selected":""}>${b}</option>`).join("")}
@@ -2507,15 +2487,11 @@
             const f = inp.dataset.field;
             const v = parseFloat(inp.value);
             if (!isNaN(v) && v >= 0) {
-              if (f === "price" && items[idx].dyn) items[idx].manualPrice = v;
-              else items[idx][f] = v;
+              items[idx][f] = v;
               renderAll(true);
             }
           };
           inp.onchange = () => renderAll(false);
-        });
-        document.querySelectorAll(".item-autoreset").forEach(btn => {
-          btn.onclick = () => { delete items[Number(btn.dataset.autorest)].manualPrice; renderAll(); };
         });
         document.querySelectorAll(".item-basis").forEach(sel => {
           sel.onchange = () => { items[Number(sel.dataset.idx)].basis = sel.value; renderAll(); };
@@ -2673,12 +2649,8 @@
     }
 
     function renderSandbox(catTotals) {
-      const pureV = ["早餐", "观光车票", "布草洗涤+运费", "一次性耗材", "洗护用品", "迷你吧", "矿泉水", "伴手礼"]
-        .reduce((s, k) => s + (catTotals[k] || 0), 0);
-      const n26 = state.adr > 0 ? state.rev26 / state.adr : 444.82;
-      const utilInc = Math.max(0, (catTotals["水电"] || 0) - 6000 / n26);
-      const marginalV = pureV + utilInc; // 每新增 1 间夜的边际变动成本（随「变动成本测算」明细同步）
-      const fixedTotal = sbFixed + sbDepr + 6000; // 含水电底耗 6000
+      const marginalV = calcTotalVarUnit(catTotals); // 单间夜全变动成本（含水电，直接联动「成本底盘」）
+      const fixedTotal = sbFixed + sbDepr;
       const monthlyFix = fixedTotal / 12;
 
       let totAvail = 0, totNights = 0, totRev = 0, totVar = 0;
@@ -2688,9 +2660,9 @@
         const effAdr = m.adr > 0 ? Math.max(0, m.adr + sbAdrDelta) : 0;
         const nights = avail * (effOcc / 100);
         const rev = nights * effAdr;
-        const varCost = 500 + nights * marginalV; // 水电底耗 6000/12 = 500/月 + 增量变动
+        const varCost = nights * marginalV;
         const margin = rev - varCost;
-        const net = rev - (nights * marginalV + monthlyFix);
+        const net = rev - (varCost + monthlyFix);
         totAvail += avail; totNights += nights; totRev += rev; totVar += varCost;
         return { m: i + 1, days: MONTH_DAYS[i], avail, effOcc, effAdr, nights, rev, varCost, margin, net };
       });
@@ -2803,10 +2775,7 @@
     let mxAdrs = [600, 650, 700, 750];
     let mxRevFilter = "全部";
     function renderMatrix(catTotals) {
-      const pureV = ["早餐", "观光车票", "布草洗涤+运费", "一次性耗材", "洗护用品", "迷你吧", "矿泉水", "伴手礼"]
-        .reduce((s, k) => s + (catTotals[k] || 0), 0);
-      const n26 = state.adr > 0 ? state.rev26 / state.adr : 444.82;
-      const utilInc = Math.max(0, (catTotals["水电"] || 0) - 6000 / n26);
+      const unitV = calcTotalVarUnit(catTotals);
       const fixTot = b27Fixed.reduce((s, r) => s + r.bud, 0);
       const revs = [...mxRevsW].filter(x => x > 0).sort((a, b) => a - b).map(w => w * 10000);
       const adrs = [...mxAdrs].filter(x => x > 0).sort((a, b) => a - b);
@@ -2834,18 +2803,18 @@
       revs.forEach(rev => {
         const baseAdr = adrs[0];
         const baseN = rev / baseAdr;
-        const baseVar = 6000 + (pureV + utilInc) * baseN;
+        const baseVar = unitV * baseN;
         const baseProfit = rev - baseVar - fixTot;
         adrs.forEach(adr => {
           const n = rev / adr;
           const occ12 = n / 2190;
           const peakOcc = (n * 0.78) / 924;
-          const varTot = 6000 + (pureV + utilInc) * n;
+          const varTot = unitV * n;
           const totCost = varTot + fixTot;
           const fullUnit = totCost / n;
           const profit = rev - totCost;
           const pm = profit / rev;
-          const beN = adr > (pureV + utilInc) ? (fixTot + 6000) / (adr - (pureV + utilInc)) : 0;
+          const beN = adr > unitV ? fixTot / (adr - unitV) : 0;
           const beR = beN * adr;
           const diffProfit = profit - baseProfit;
           const diffN = baseN - n;
@@ -2870,8 +2839,8 @@
       const idealAdrLow = Math.max(650, Math.round((topR * 0.78 / (924 * 0.60)) / 10) * 10);
       const idealAdrHigh = Math.max(idealAdrLow + 50, Math.round((topR * 0.78 / (924 * 0.54)) / 10) * 10);
       const recN_low = topR / idealAdrHigh, recN_high = topR / idealAdrLow;
-      const recProfLow = topR - (6000 + (pureV + utilInc) * recN_high + fixTot);
-      const recProfHigh = topR - (6000 + (pureV + utilInc) * recN_low + fixTot);
+      const recProfLow = topR - (unitV * recN_high + fixTot);
+      const recProfHigh = topR - (unitV * recN_low + fixTot);
       document.getElementById("mx-rec-target-lbl").textContent = `按目标 ${topR/10000} 万到手 · 6 间房舒适负载(旺季出租率 54%–60%)测算`;
       document.getElementById("mx-rec-adr").textContent = `¥${idealAdrLow} ~ ¥${idealAdrHigh}`;
       document.getElementById("mx-rec-ota").textContent = `对应携程挂牌卖价约 ¥${Math.round(idealAdrLow / 0.937)} ~ ¥${Math.round(idealAdrHigh / 0.937)}（按实测 6.3% 差额折算）`;
@@ -2936,21 +2905,17 @@
       const rev = b27State.rev;
       const adr = b27State.adr;
       const nights = adr > 0 ? rev / adr : 0;
-      const n26 = state.adr > 0 ? state.rev26 / state.adr : 444.82;
-      const utilInc = Math.max(0, (catTotals["水电"] || 0) - 6000 / n26);
-      const pureV = ["早餐", "观光车票", "布草洗涤+运费", "一次性耗材", "洗护用品", "迷你吧", "矿泉水", "伴手礼"]
-        .reduce((s, k) => s + (catTotals[k] || 0), 0);
-      const marginalV = pureV + utilInc;
+      const marginalV = calcTotalVarUnit(catTotals);
       const vRows = [
-        { name: `水电费（底耗6千+增量${utilInc.toFixed(1)}）`, amt: 6000 + utilInc * nights },
-        { name: "早餐食材", amt: catTotals["早餐"] * nights },
-        { name: "观光车票", amt: catTotals["观光车票"] * nights },
-        { name: "布草洗涤 + 运费", amt: catTotals["布草洗涤+运费"] * nights },
-        { name: "一次性耗材", amt: catTotals["一次性耗材"] * nights },
-        { name: "洗护用品（ACCA+儿童）", amt: catTotals["洗护用品"] * nights },
-        { name: "迷你吧", amt: catTotals["迷你吧"] * nights },
-        { name: "矿泉水", amt: catTotals["矿泉水"] * nights },
-        { name: "伴手礼", amt: catTotals["伴手礼"] * nights },
+        { name: `水电费（单间夜 ¥${fmtY(catTotals["水电"] || 0)}）`, amt: (catTotals["水电"] || 0) * nights },
+        { name: "早餐食材", amt: (catTotals["早餐"] || 0) * nights },
+        { name: "观光车票", amt: (catTotals["观光车票"] || 0) * nights },
+        { name: "布草洗涤 + 运费", amt: (catTotals["布草洗涤+运费"] || 0) * nights },
+        { name: "一次性耗材", amt: (catTotals["一次性耗材"] || 0) * nights },
+        { name: "洗护用品（ACCA+儿童）", amt: (catTotals["洗护用品"] || 0) * nights },
+        { name: "迷你吧", amt: (catTotals["迷你吧"] || 0) * nights },
+        { name: "矿泉水", amt: (catTotals["矿泉水"] || 0) * nights },
+        { name: "伴手礼", amt: (catTotals["伴手礼"] || 0) * nights },
       ];
       const vTot = vRows.reduce((a, r) => a + r.amt, 0);
       const fTot = b27Fixed.reduce((a, r) => a + r.bud, 0);
@@ -2963,7 +2928,7 @@
       const totCost = vTot + fTot;
       const profit = rev - totCost;
       const vUnit = nights > 0 ? vTot / nights : 0;
-      const beNights = adr > marginalV ? (fTot + 6000) / (adr - marginalV) : 0;
+      const beNights = adr > marginalV ? fTot / (adr - marginalV) : 0;
       const beRev = beNights * adr;
 
       document.getElementById("b27-kpi-rev").textContent = "¥" + fmt0(rev);
@@ -3010,11 +2975,7 @@
     }
 
     function renderLive(catTotals, skipDailyRebuild = false) {
-      const pureV = ["早餐", "观光车票", "布草洗涤+运费", "一次性耗材", "洗护用品", "迷你吧", "矿泉水", "伴手礼"]
-        .reduce((s, k) => s + (catTotals[k] || 0), 0);
-      const n26 = state.adr > 0 ? state.rev26 / state.adr : 444.82;
-      const utilInc = Math.max(0, (catTotals["水电"] || 0) - 6000 / n26);
-      const marginalV = pureV + utilInc;
+      const marginalV = calcTotalVarUnit(catTotals);
 
       if (!liveState.daily || typeof liveState.daily !== "object") liveState.daily = {};
       const m = Math.min(12, Math.max(1, Number(liveState.month) || 7));
@@ -3036,14 +2997,14 @@
         syncLv("lv-in-day", nextD);
       }
 
-      // 读取 Tab 2 对应月份预算 & 当月单房全成本
+      // 读取「保本与分月沙盘」对应月份预算 & 当月单房全成本
       const sbM = sbMonths[m - 1];
       const budOcc = Math.min(100, Math.max(0, sbM.occ * (sbOccScale / 100))) / 100;
       const budAdr = sbM.adr > 0 ? Math.max(0, sbM.adr + sbAdrDelta) : 0;
       const monthAvail = monthDays * 6;
       const budNights = monthAvail * budOcc;
       const budRev = budNights * budAdr;
-      const monthlyFix = (sbFixed + sbDepr + 6000) / 12;
+      const monthlyFix = (sbFixed + sbDepr) / 12;
 
       // 由每日台账汇总 MTD 实绩（出租率分母按实际已录天数计算，避免漏录日被当成空房）
       const hasData = dailyList.length > 0;
@@ -3556,8 +3517,6 @@
       const rev = Math.max(0, Number(b27State.rev) || 0);
       const adr = Number(b27State.adr) || 0;
       const nights = adr > 0 ? rev / adr : 0;
-      const n26 = state.adr > 0 ? state.rev26 / state.adr : 444.82;
-      const utilInc = Math.max(0, (catTotals["水电"] || 0) - 6000 / n26);
 
       const cConsumables = ((catTotals["一次性耗材"] || 0) + (catTotals["洗护用品"] || 0)) * nights;
       const cLinen = (catTotals["布草洗涤+运费"] || 0) * nights;
@@ -3575,7 +3534,7 @@
         + customFix;
       const rent = b27Fixed[1] ? Number(b27Fixed[1].bud) || 0 : 0;
       const sm = b27Fixed[5] ? Number(b27Fixed[5].bud) || 0 : 0;
-      const utilities = 6000 + utilInc * nights;
+      const utilities = (catTotals["水电"] || 0) * nights;
       const pomec = (b27Fixed[2] ? Number(b27Fixed[2].bud) || 0 : 0)
         + (b27Fixed[7] ? Number(b27Fixed[7].bud) || 0 : 0);
       const opexTotal = ag + rent + sm + utilities + pomec;
@@ -4011,14 +3970,17 @@
       document.getElementById("ctrip-chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[540px] h-auto">${grid}${bars}</svg>`;
     }
 
-    // Bind parameter inputs
+    // Bind parameter inputs（精简为 3 个核心经营假设）
     const paramMap = [
-      ["p-rev26", "rev26"], ["p-adr", "adr"], ["p-revcum", "revcum"],
-      ["p-ppl", "ppl"], ["p-stay", "stay"], ["p-elec", "elec"],
-      ["p-water", "water"], ["p-ship", "ship"], ["p-sets", "sets"],
+      ["p-adr", "adr"],
+      ["p-ppl", "ppl"],
+      ["p-stay", "stay"],
     ];
     function syncInputs() {
-      paramMap.forEach(([id, key]) => { document.getElementById(id).value = state[key]; });
+      paramMap.forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = state[key];
+      });
     }
     paramMap.forEach(([id, key]) => {
       document.getElementById(id).oninput = e => {
@@ -4065,8 +4027,8 @@
       r.onload = () => {
         try {
           const d = JSON.parse(r.result);
-          if (d.state) state = { ...state, ...d.state };
-          if (Array.isArray(d.items)) items = d.items;
+          if (d.state) state = { adr: Number(d.state.adr) || DEFAULTS.adr, ppl: Number(d.state.ppl) || DEFAULTS.ppl, stay: Number(d.state.stay) || DEFAULTS.stay };
+          if (Array.isArray(d.items)) items = d.items.map(normalizeCostItem).filter(Boolean);
           if (d.b27State) b27State = { ...b27State, ...d.b27State };
           if (Array.isArray(d.b27Fixed)) b27Fixed = d.b27Fixed;
           if (Array.isArray(d.seasons)) seasons = d.seasons;
@@ -4353,8 +4315,8 @@
 
     function applyStatePayload(saved) {
       if (!saved || typeof saved !== "object") return false;
-      if (saved.state) state = { ...state, ...saved.state };
-      if (Array.isArray(saved.items)) items = saved.items;
+      if (saved.state) state = { adr: Number(saved.state.adr) || DEFAULTS.adr, ppl: Number(saved.state.ppl) || DEFAULTS.ppl, stay: Number(saved.state.stay) || DEFAULTS.stay };
+      if (Array.isArray(saved.items)) items = saved.items.map(normalizeCostItem).filter(Boolean);
       if (saved.b27State) b27State = { ...b27State, ...saved.b27State };
       if (Array.isArray(saved.b27Fixed)) b27Fixed = saved.b27Fixed;
       if (Array.isArray(saved.seasons)) seasons = saved.seasons;
