@@ -28,11 +28,11 @@
     .num { font-variant-numeric: tabular-nums; }
     input[type="number"]::-webkit-inner-spin-button { opacity: 0.35; }
 
-    /* Stripe / Linear 风格主卡片（纯白大圆角 + 极淡外框 + 充足留白；排除紧凑分段切换条） */
+    /* 温润金融 App + 专业 SaaS 融合主卡片（20px 大圆角 + 轻弥散投影 + 极淡边框） */
     main div.bg-\[var\(--card\)\]:not(#cost-sub-nav) {
-      border-radius: 1rem;
-      border-color: color-mix(in srgb, var(--border) 72%, transparent);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      border-radius: 1.25rem;
+      border-color: color-mix(in srgb, var(--border) 65%, transparent);
+      box-shadow: 0 2px 12px -2px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
       padding: 1.25rem;
     }
     @media (min-width: 640px) {
@@ -41,11 +41,81 @@
     main section { row-gap: 1.5rem; }
     main section > .space-y-5 > * + * { margin-top: 1.5rem; }
 
+    /* 深午夜蓝 Hero 视觉主卡（明账风格，自带亮语义色变量作用域） */
+    .hero-card {
+      background: linear-gradient(140deg, #0f172a 0%, #172038 58%, #1a2642 100%);
+      border-radius: 1.25rem;
+      padding: 1.25rem;
+      color: #f8fafc;
+      box-shadow: 0 14px 32px -14px rgba(15, 23, 42, 0.38), 0 2px 6px rgba(15, 23, 42, 0.14);
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --primary: #ffffff;
+      --primary-foreground: #0f172a;
+      --secondary: rgba(255, 255, 255, 0.11);
+      --border: rgba(255, 255, 255, 0.12);
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #fb7185;
+    }
+    @media (min-width: 640px) {
+      .hero-card { padding: 1.5rem; }
+    }
+    .hero-tile {
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 0.9rem;
+      padding: 0.9rem 1rem;
+      transition: background-color 150ms ease;
+    }
+    .hero-tile:hover { background: rgba(255, 255, 255, 0.095); }
+    .hero-ctrl {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 9999px;
+      color: #f8fafc;
+    }
+    .hero-ctrl select option {
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .hero-ctrl input {
+      background: rgba(255, 255, 255, 0.14) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      color: #ffffff !important;
+    }
+
+    /* 柔和马卡龙浅彩语义子块（无边框，亮/暗主题自适应） */
+    .tint-emerald { background: color-mix(in srgb, var(--success) 8%, var(--card)); border-radius: 0.9rem; }
+    .tint-amber   { background: color-mix(in srgb, var(--warning) 9%, var(--card)); border-radius: 0.9rem; }
+    .tint-rose    { background: color-mix(in srgb, var(--error) 8%, var(--card)); border-radius: 0.9rem; }
+    .tint-indigo  { background: color-mix(in srgb, #6366f1 8%, var(--card)); border-radius: 0.9rem; }
+    .tint-slate   { background: var(--background); border-radius: 0.9rem; }
+
+    /* 手机端底部常驻快捷导航栏 */
+    .mobile-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15rem;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--muted-foreground);
+      padding: 0.35rem 0;
+      transition: color 140ms ease;
+      cursor: pointer;
+    }
+    .mobile-nav-btn.is-active {
+      color: #4f46e5;
+      font-weight: 600;
+    }
+
     /* 消灭卡片内部“框套框”：嵌套浅灰子块与参数行去生硬实线边框 */
     main div.bg-\[var\(--card\)\] div.bg-\[var\(--background\)\].border,
     main div.bg-\[var\(--card\)\] label.bg-\[var\(--background\)\].border {
       border-color: transparent !important;
-      border-radius: 0.75rem;
+      border-radius: 0.85rem;
     }
 
     /* 通栏 KPI 与大字排版 */
@@ -254,13 +324,15 @@
     }
 
     @media print {
-      #sidebar, #mobileHeader, #mobileBackdrop, #moreMenuPanel, #moreMenuBtnDesktop, #moreMenuBtnMobile,
+      #sidebar, #mobileHeader, #mobileBottomNav, #mobileBackdrop, #moreMenuPanel, #moreMenuBtnDesktop, #moreMenuBtnMobile,
       #cat-filters, #mx-rev-filters, .sb-preset, #addItemBtn, #addFixedBtn, #mx-reset-btn, #sb-sync-btn,
       #sb-goto-fixed-btn, #lv-delta-reset, #lv-add-day, #lv-add-zero, #lv-load-sample, #lv-clear-month,
       #exp-add-btn, #exp-clear-month, #exp-cat-filters, #exp-scope-m, #exp-scope-y, #cost-sub-nav, .guide-jump { display: none !important; }
       body { background: #ffffff !important; }
       main { padding: 0 !important; max-width: 100% !important; }
       main > div { max-width: 100% !important; }
+      .hero-card { background: #f8fafc !important; color: #0f172a !important; box-shadow: none !important; border: 1px solid #e2e8f0 !important; --foreground: #0f172a; --muted-foreground: #64748b; --success: #059669; --warning: #d97706; --error: #e11d48; }
+      .hero-tile { background: #ffffff !important; border-color: #e2e8f0 !important; }
       section.hidden, #cost-sub-var.hidden, #cost-sub-fix.hidden { display: block !important; page-break-before: always; }
     }
   </style>
@@ -279,11 +351,33 @@
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
-      <button id="moreMenuBtnMobile" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)]/80 bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+      <button id="moreMenuBtnMobile" type="button" class="px-3 py-1.5 text-xs font-medium rounded-full border border-[var(--border)]/80 bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
         更多 ▾
       </button>
     </div>
   </header>
+
+  <!-- 移动端底部常驻高频导航栏 (< lg，参考原生金融 App) -->
+  <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--card)]/95 backdrop-blur border-t border-[var(--border)]/80 px-2 pb-[env(safe-area-inset-bottom)]">
+    <div class="grid grid-cols-4 h-14 max-w-md mx-auto">
+      <button type="button" data-tab="live" class="mobile-nav-btn is-active">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+        <span>每日经营</span>
+      </button>
+      <button type="button" data-tab="expense" class="mobile-nav-btn">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>利润表</span>
+      </button>
+      <button type="button" data-tab="cost" class="mobile-nav-btn">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+        <span>成本底盘</span>
+      </button>
+      <button type="button" data-tab="guide" class="mobile-nav-btn">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span>使用词典</span>
+      </button>
+    </div>
+  </nav>
 
   <!-- 全局共享右上角「更多」下拉菜单 -->
   <div id="moreMenuPanel" class="hidden fixed top-14 right-3.5 lg:top-16 lg:right-8 z-50 w-44 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg py-1.5 text-xs">
@@ -383,7 +477,7 @@
     </aside>
 
     <!-- 右侧主画布 -->
-    <main class="flex-1 min-w-0 p-3.5 sm:p-6 lg:p-8">
+    <main class="flex-1 min-w-0 p-3.5 pb-24 sm:p-6 sm:pb-24 lg:p-8 lg:pb-10">
       <div class="max-w-6xl mx-auto space-y-5 sm:space-y-6">
         <!-- 主画布精简页头（右上角含「更多 ▾」菜单） -->
         <div class="flex items-start justify-between gap-3 pb-1">
@@ -393,7 +487,7 @@
           </div>
           <div class="hidden lg:flex items-center gap-3 shrink-0">
             <span class="text-xs text-[var(--muted-foreground)]/80">东极岛 · 庙子湖 · 6 间客房</span>
-            <button id="moreMenuBtnDesktop" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)]/80 bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)] cursor-pointer">
+            <button id="moreMenuBtnDesktop" type="button" class="px-3.5 py-1.5 text-xs font-medium rounded-full border border-[var(--border)]/80 bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)] cursor-pointer">
               更多 ▾
             </button>
           </div>
@@ -1094,113 +1188,120 @@
 
     <!-- ==================== TAB 7: 每日经营台账与动态调价助手 ==================== -->
     <section id="tab-live" class="hidden space-y-6">
-      <!-- 顶部模块：智能预警与诊断（紧凑降噪版） -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <h2 class="text-sm font-semibold tracking-tight">智能预警与诊断</h2>
-            <span id="lv-alert-status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-[var(--success)]/10 text-[var(--success)]"><span class="status-dot bg-[var(--success)]"></span>经营健康</span>
-          </div>
-          <span id="lv-alert-meta" class="text-[11px] text-[var(--muted-foreground)]/80 num">按每日台账实时重算 · 边际成本 ¥119.4</span>
-        </div>
-
-        <!-- 极简左侧彩条预警列表 -->
-        <div id="lv-alert-list" class="space-y-1.5 text-xs"></div>
-
-        <!-- 精致紧凑的顶部经营摘要条 -->
-        <div id="lv-summary-box" class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2.5 px-3.5 py-2.5 rounded-xl bg-[var(--background)]">
-          <span class="text-[11px] font-semibold text-[var(--foreground)] shrink-0">经营摘要</span>
-          <p id="lv-summary-text" class="text-xs leading-relaxed text-[var(--muted-foreground)]"></p>
-        </div>
-      </div>
-
-      <!-- 月份切换 / 底价红线 + 通栏纯白 4 格 KPI -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-4">
+      <!-- 首屏深午夜蓝 Hero 总览卡（视觉重心，明账同款深色金融质感） -->
+      <div class="hero-card space-y-4">
         <div class="space-y-1.5">
           <div class="flex flex-wrap items-center justify-between gap-2.5">
-            <h2 class="text-sm font-semibold tracking-tight">本月经营概览</h2>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+              <h2 class="text-sm font-semibold tracking-tight text-white">本月经营概览</h2>
+            </div>
             <div class="flex flex-wrap items-center gap-2 text-xs">
-              <label class="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-[var(--background)]">
-                <span class="text-[var(--muted-foreground)]">月份</span>
-                <select id="lv-month" class="num font-semibold bg-transparent outline-none">
+              <label class="hero-ctrl inline-flex items-center gap-1.5 h-8 px-3">
+                <span class="text-slate-300">月份</span>
+                <select id="lv-month" class="num font-semibold bg-transparent text-white outline-none cursor-pointer">
                   <option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option>
                   <option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option>
                   <option value="7">7 月（旺季）</option><option value="8">8 月（旺季）</option><option value="9">9 月</option>
                   <option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月（闭店）</option>
                 </select>
               </label>
-              <label class="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-[var(--background)]">
-                <span class="text-[var(--muted-foreground)]">底价红线</span>
-                <input id="lv-floor" type="number" min="0" step="10" class="w-16 h-6 num font-semibold text-right bg-[var(--card)] border border-[var(--border)]/70 rounded px-1.5" />
+              <label class="hero-ctrl inline-flex items-center gap-1.5 h-8 px-3">
+                <span class="text-slate-300">底价红线</span>
+                <input id="lv-floor" type="number" min="0" step="10" class="w-16 h-6 num font-semibold text-right rounded-full px-2" />
               </label>
-              <span id="lv-marg-badge" class="px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[11px] text-[var(--muted-foreground)] num">全成本 ¥0/间夜</span>
+              <span id="lv-marg-badge" class="px-3 py-1 rounded-full bg-white/10 text-[11px] text-slate-300 num">全成本 ¥0/间夜</span>
             </div>
           </div>
-          <p id="lv-bud-ref" class="text-xs text-[var(--muted-foreground)]/80">读取自「保本与分月沙盘」当月预算</p>
+          <p id="lv-bud-ref" class="text-xs text-slate-400">读取自「保本与分月沙盘」当月预算</p>
         </div>
 
-        <!-- 一行通栏纯白 KPI（细竖线分隔，大字排版 + 胶囊对比） -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border)]/60 pt-1 border-t border-[var(--border)]/50">
-          <div class="py-3 lg:py-1.5 pr-4">
-            <div class="text-xs text-[var(--muted-foreground)]">当前实际均价 ADR</div>
-            <div id="lv-act-adr" class="kpi-num num mt-1.5 text-[var(--foreground)]">—</div>
-            <div id="lv-bud-adr" class="text-xs text-[var(--muted-foreground)] num mt-1.5 flex flex-wrap items-center gap-1.5">预算 ¥0</div>
+        <!-- 4 格半透明磨砂指标块 -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+          <div class="hero-tile">
+            <div class="text-xs text-slate-400">当前实际均价 ADR</div>
+            <div id="lv-act-adr" class="kpi-num num mt-1.5 text-white">—</div>
+            <div id="lv-bud-adr" class="text-xs text-slate-400 num mt-1.5 flex flex-wrap items-center gap-1.5">预算 ¥0</div>
           </div>
-          <div class="py-3 lg:py-1.5 pl-4 lg:px-5">
-            <div class="text-xs text-[var(--muted-foreground)]">当前实际出租率</div>
-            <div id="lv-act-occ" class="kpi-num num mt-1.5 text-[var(--foreground)]">0.0%</div>
-            <div id="lv-bud-occ" class="text-xs text-[var(--muted-foreground)] num mt-1.5 flex flex-wrap items-center gap-1.5">预算 0.0%</div>
+          <div class="hero-tile">
+            <div class="text-xs text-slate-400">当前实际出租率</div>
+            <div id="lv-act-occ" class="kpi-num num mt-1.5 text-white">0.0%</div>
+            <div id="lv-bud-occ" class="text-xs text-slate-400 num mt-1.5 flex flex-wrap items-center gap-1.5">预算 0.0%</div>
           </div>
-          <div class="py-3 lg:py-1.5 pr-4 lg:px-5">
-            <div class="text-xs text-[var(--muted-foreground)]">累计毛利贡献</div>
+          <div class="hero-tile">
+            <div class="text-xs text-slate-400">累计毛利贡献</div>
             <div id="lv-act-margin" class="kpi-num num mt-1.5 text-[var(--success)]">¥0</div>
-            <div id="lv-act-mrate" class="text-xs text-[var(--muted-foreground)] num mt-1.5">毛利率 0.0%</div>
+            <div id="lv-act-mrate" class="text-xs text-slate-400 num mt-1.5">毛利率 0.0%</div>
           </div>
-          <div class="py-3 lg:py-1.5 pl-4 lg:pl-5">
-            <div class="text-xs text-[var(--muted-foreground)]">本月预算目标</div>
-            <div id="lv-bud-rev" class="kpi-num num mt-1.5 text-[var(--foreground)]">¥0</div>
-            <div id="lv-bud-nights" class="text-xs text-[var(--muted-foreground)] num mt-1.5">预算 0 间夜</div>
+          <div class="hero-tile">
+            <div class="text-xs text-slate-400">本月预算目标</div>
+            <div id="lv-bud-rev" class="kpi-num num mt-1.5 text-white">¥0</div>
+            <div id="lv-bud-nights" class="text-xs text-slate-400 num mt-1.5">预算 0 间夜</div>
           </div>
+        </div>
+      </div>
+
+      <!-- 智能预警与诊断（明账风格柔和浅彩底） -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-amber-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <h2 class="text-sm font-semibold tracking-tight">智能预警与诊断</h2>
+            <span id="lv-alert-status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-[var(--success)]/12 text-[var(--success)]"><span class="status-dot bg-[var(--success)]"></span>经营健康</span>
+          </div>
+          <span id="lv-alert-meta" class="text-[11px] text-[var(--muted-foreground)]/80 num">按每日台账实时重算 · 边际成本 ¥119.4</span>
+        </div>
+
+        <!-- 柔和浅彩预警列表 -->
+        <div id="lv-alert-list" class="space-y-2 text-xs"></div>
+
+        <!-- 浅薰衣草底经营摘要条 -->
+        <div id="lv-summary-box" class="tint-indigo flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2.5 px-3.5 py-2.5">
+          <span class="text-[11px] font-semibold text-indigo-600 shrink-0">经营摘要</span>
+          <p id="lv-summary-text" class="text-xs leading-relaxed text-[var(--foreground)]/85"></p>
         </div>
       </div>
 
       <!-- 每日经营台账录入与明细 -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-semibold tracking-tight">每日经营台账</h2>
-            <p id="lv-ledger-hint" class="text-xs text-[var(--muted-foreground)]/80 mt-0.5">共 6 间房，录入每日售出间数与到手营收，表格内数字可直接编辑</p>
+          <div class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            <div>
+              <h2 class="text-sm font-semibold tracking-tight">每日经营台账</h2>
+              <p id="lv-ledger-hint" class="text-xs text-[var(--muted-foreground)]/80 mt-0.5">共 6 间房，录入每日售出间数与到手营收，表格内数字可直接编辑</p>
+            </div>
           </div>
           <div class="flex flex-wrap items-center gap-1 text-xs">
-            <button id="lv-add-zero" type="button" class="btn-ghost">+ 记一天空房</button>
-            <button id="lv-load-sample" type="button" class="btn-ghost">载入示例</button>
-            <button id="lv-clear-month" type="button" class="btn-ghost-danger">清空本月</button>
+            <button id="lv-add-zero" type="button" class="btn-ghost rounded-full">+ 记一天空房</button>
+            <button id="lv-load-sample" type="button" class="btn-ghost rounded-full">载入示例</button>
+            <button id="lv-clear-month" type="button" class="btn-ghost-danger rounded-full">清空本月</button>
           </div>
         </div>
 
-        <!-- 浅灰圆角快捷录入条（无外框，h-9 纯白控件，深炭黑主按钮） -->
-        <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-end gap-2.5 p-3.5 rounded-xl bg-[var(--background)] text-xs">
+        <!-- 浅灰圆角快捷录入条（无外框，h-9 纯白控件，深炭黑胶囊主按钮） -->
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-end gap-2.5 p-3.5 rounded-2xl bg-[var(--background)] text-xs">
           <label class="flex flex-col gap-1 sm:w-24">
             <span id="lv-in-day-lbl" class="text-[11px] text-[var(--muted-foreground)]">日期 (1~31日)</span>
-            <input id="lv-in-day" type="number" min="1" max="31" value="1" class="w-full h-9 text-right num font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-lg px-2.5" />
+            <input id="lv-in-day" type="number" min="1" max="31" value="1" class="w-full h-9 text-right num font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-xl px-2.5" />
           </label>
           <label class="flex flex-col gap-1 sm:w-28">
             <span class="text-[11px] text-[var(--muted-foreground)]">售出间数 (0~6)</span>
-            <input id="lv-in-rooms" type="number" min="0" max="6" step="1" value="4" class="w-full h-9 text-right num font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-lg px-2.5" />
+            <input id="lv-in-rooms" type="number" min="0" max="6" step="1" value="4" class="w-full h-9 text-right num font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-xl px-2.5" />
           </label>
           <label class="flex flex-col gap-1 col-span-2 sm:col-span-1 sm:w-36">
             <span class="text-[11px] text-[var(--muted-foreground)]">当日到手营收 (元)</span>
-            <input id="lv-in-rev" type="number" min="0" step="10" value="3000" class="w-full h-9 text-right num font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-lg px-2.5" />
+            <input id="lv-in-rev" type="number" min="0" step="10" value="3000" class="w-full h-9 text-right num font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-xl px-2.5" />
           </label>
           <label class="flex flex-col gap-1 col-span-2 sm:flex-1 sm:min-w-[140px]">
             <span class="text-[11px] text-[var(--muted-foreground)]">备注（可选）</span>
-            <input id="lv-in-note" type="text" placeholder="如：周末满房 / 台风停航" class="w-full h-9 bg-[var(--card)] border border-[var(--border)]/80 rounded-lg px-2.5" />
+            <input id="lv-in-note" type="text" placeholder="如：周末满房 / 台风停航" class="w-full h-9 bg-[var(--card)] border border-[var(--border)]/80 rounded-xl px-2.5" />
           </label>
-          <button id="lv-add-day" type="button" class="col-span-2 w-full sm:w-auto h-9 px-4 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">录入 / 更新当天</button>
+          <button id="lv-add-day" type="button" class="col-span-2 w-full sm:w-auto h-9 px-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">录入 / 更新当天</button>
         </div>
 
         <!-- 漏录日期轻提示 -->
-        <div id="lv-missing-hint" class="hidden px-3.5 py-2 rounded-r-lg border-l-[3px] border-[var(--warning)] bg-[var(--background)] text-xs text-[var(--muted-foreground)]"></div>
+        <div id="lv-missing-hint" class="hidden tint-amber px-3.5 py-2.5 text-xs text-[var(--warning)] font-medium"></div>
 
         <!-- 每日台账明细表 -->
         <div class="overflow-x-auto">
@@ -1228,7 +1329,10 @@
         <!-- 预算与追赶进度 -->
         <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-sm font-semibold tracking-tight">预算与追赶进度</h2>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              <h2 class="text-sm font-semibold tracking-tight">预算与追赶进度</h2>
+            </div>
             <span id="lv-pace-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-[var(--secondary)]">计算中</span>
           </div>
 
@@ -1239,8 +1343,8 @@
                 <span class="text-[var(--muted-foreground)]">时间进度</span>
                 <span id="lv-time-pct" class="num font-medium">0.0%</span>
               </div>
-              <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
-                <div id="lv-time-bar" class="h-full rounded-full bg-[var(--muted-foreground)]/50 transition-all duration-300" style="width:0%"></div>
+              <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+                <div id="lv-time-bar" class="h-full rounded-full bg-amber-400 transition-all duration-300" style="width:0%"></div>
               </div>
             </div>
             <div class="space-y-1.5">
@@ -1248,44 +1352,47 @@
                 <span class="text-[var(--muted-foreground)]">营收完成进度</span>
                 <span id="lv-rev-pct" class="num font-semibold text-[var(--foreground)]">0.0%</span>
               </div>
-              <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
-                <div id="lv-rev-bar" class="h-full rounded-full bg-[var(--primary)] transition-all duration-300" style="width:0%"></div>
+              <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+                <div id="lv-rev-bar" class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width:0%"></div>
               </div>
             </div>
             <div id="lv-pace-note" class="text-xs text-[var(--muted-foreground)]/90 pt-0.5"></div>
           </div>
 
-          <!-- 剩余天数追赶指标（去边框浅灰块） -->
+          <!-- 剩余天数追赶指标（明账柔和浅彩语义块，无边框） -->
           <div class="grid grid-cols-2 gap-2.5 text-xs pt-1">
-            <div class="p-3 rounded-xl bg-[var(--background)]">
+            <div class="tint-slate p-3.5">
               <div class="text-[var(--muted-foreground)]">剩余可售间夜</div>
               <div id="lv-rem-avail" class="text-base font-semibold num mt-1">0 间夜</div>
               <div id="lv-rem-days" class="text-[11px] text-[var(--muted-foreground)]/80 mt-0.5">剩余 0 天 × 6 间</div>
             </div>
-            <div class="p-3 rounded-xl bg-[var(--background)]">
-              <div class="text-[var(--muted-foreground)]">剩余营收缺口</div>
+            <div class="tint-indigo p-3.5">
+              <div class="text-indigo-700/80">剩余营收缺口</div>
               <div id="lv-rem-gap" class="text-base font-semibold num mt-1 text-[var(--foreground)]">¥0</div>
               <div id="lv-rem-needn" class="text-[11px] text-[var(--muted-foreground)]/80 mt-0.5">按当前价需售 0 间夜</div>
             </div>
-            <div class="p-3 rounded-xl bg-[var(--background)]">
-              <div class="text-[var(--muted-foreground)]">需剩余出租率</div>
+            <div class="tint-amber p-3.5">
+              <div class="text-amber-800/80">需剩余出租率</div>
               <div id="lv-req-occ" class="text-base font-semibold num mt-1">0.0%</div>
               <div id="lv-req-daily" class="text-[11px] text-[var(--muted-foreground)]/80 mt-0.5">日均需售 0.0 间/天</div>
             </div>
-            <div class="p-3 rounded-xl bg-[var(--background)]">
-              <div class="text-[var(--muted-foreground)]">不拉量需剩余均价</div>
+            <div class="tint-emerald p-3.5">
+              <div class="text-emerald-800/80">不拉量需剩余均价</div>
               <div id="lv-req-adr" class="text-base font-semibold num mt-1">¥0</div>
-              <div class="text-[11px] text-[var(--muted-foreground)]/80 mt-0.5">按预算出租率测算</div>
+              <div id="lv-req-adr-sub" class="text-[11px] text-[var(--muted-foreground)]/80 mt-0.5">按预算出租率测算</div>
             </div>
           </div>
-          <div id="lv-overload-warn" class="hidden px-3.5 py-2.5 rounded-r-lg border-l-[3px] border-[var(--error)] bg-[var(--background)] text-xs text-[var(--error)] font-medium"></div>
+          <div id="lv-overload-warn" class="hidden tint-rose px-3.5 py-2.5 text-xs text-[var(--error)] font-medium"></div>
         </div>
 
         <!-- 四象限定价诊断 -->
         <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-4">
           <div class="flex items-center justify-between gap-2">
-            <h2 class="text-sm font-semibold tracking-tight">四象限定价诊断</h2>
-            <span id="lv-quad-tag" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-[var(--secondary)] text-[var(--foreground)]">诊断中</span>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-indigo-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+              <h2 class="text-sm font-semibold tracking-tight">四象限定价诊断</h2>
+            </div>
+            <span id="lv-quad-tag" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-indigo-500/10 text-indigo-600">诊断中</span>
           </div>
 
           <!-- 2x2 象限可视化 -->
@@ -1308,9 +1415,9 @@
             </div>
           </div>
 
-          <!-- 诊断结论大白话卡片 -->
-          <div id="lv-diag-box" class="p-3.5 rounded-xl bg-[var(--background)] space-y-1.5">
-            <div id="lv-diag-title" class="text-sm font-semibold">—</div>
+          <!-- 诊断结论大白话卡片（柔和浅薄荷底） -->
+          <div id="lv-diag-box" class="tint-emerald p-4 space-y-1.5">
+            <div id="lv-diag-title" class="text-sm font-semibold text-[var(--foreground)]">—</div>
             <p id="lv-diag-desc" class="text-xs leading-relaxed text-[var(--muted-foreground)]">—</p>
           </div>
         </div>
@@ -1319,11 +1426,14 @@
       <!-- 动态调价试算 -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-semibold tracking-tight">动态调价试算</h2>
-            <p class="text-xs text-[var(--muted-foreground)]/80 mt-0.5">按单间夜边际贡献测算涨降价打平所需的间夜变化</p>
+          <div class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-amber-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+            <div>
+              <h2 class="text-sm font-semibold tracking-tight">动态调价试算</h2>
+              <p class="text-xs text-[var(--muted-foreground)]/80 mt-0.5">按单间夜边际贡献测算涨降价打平所需的间夜变化</p>
+            </div>
           </div>
-          <button id="lv-delta-reset" type="button" class="btn-ghost">滑块归零</button>
+          <button id="lv-delta-reset" type="button" class="btn-ghost rounded-full">滑块归零</button>
         </div>
 
         <!-- 调价滑块 + 实时大白话结论 -->
@@ -1339,8 +1449,8 @@
             </div>
           </div>
           <div class="lg:col-span-7 space-y-2">
-            <div id="lv-sim-verdict" class="p-3.5 rounded-xl bg-[var(--background)] text-xs leading-relaxed"></div>
-            <div id="lv-floor-warn" class="hidden px-3.5 py-2.5 rounded-r-lg border-l-[3px] border-[var(--error)] bg-[var(--background)] text-xs text-[var(--error)] font-medium"></div>
+            <div id="lv-sim-verdict" class="tint-slate p-3.5 text-xs leading-relaxed"></div>
+            <div id="lv-floor-warn" class="hidden tint-rose px-3.5 py-2.5 text-xs text-[var(--error)] font-medium"></div>
           </div>
         </div>
 
@@ -1365,86 +1475,92 @@
 
     <!-- ==================== TAB 2: 财务收支与利润表（民宿精简版 USALI 经营财报） ==================== -->
     <section id="tab-expense" class="hidden space-y-6">
-      <!-- 酒店核心经营指标 + USALI 标准损益表 -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-5">
+      <!-- 首屏深午夜蓝 Hero 经营指标卡（视觉重心，明账同款深色金融质感） -->
+      <div class="hero-card space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div>
-            <h2 class="text-sm font-semibold tracking-tight">核心经营指标</h2>
-            <p class="text-xs text-[var(--muted-foreground)]/80 mt-0.5">联动每日台账、日常流水与年装修折旧，按含房租 USALI 口径核算</p>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <h2 class="text-sm font-semibold tracking-tight text-white">核心经营指标</h2>
+            </div>
+            <p class="text-xs text-slate-400 mt-0.5">联动每日台账、日常流水与年装修折旧，按含房租 USALI 口径核算</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <label class="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-[var(--background)]">
-              <span class="text-[var(--muted-foreground)]">月份</span>
-              <select id="exp-month" class="num font-semibold bg-transparent outline-none">
+            <label class="hero-ctrl inline-flex items-center gap-1.5 h-8 px-3">
+              <span class="text-slate-300">月份</span>
+              <select id="exp-month" class="num font-semibold bg-transparent text-white outline-none cursor-pointer">
                 <option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option>
                 <option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option>
                 <option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option>
                 <option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option>
               </select>
             </label>
-            <div class="inline-flex p-0.5 rounded-lg bg-[var(--background)]">
-              <button id="exp-scope-m" type="button" class="px-2.5 py-1 rounded-md cursor-pointer">本月</button>
-              <button id="exp-scope-y" type="button" class="px-2.5 py-1 rounded-md cursor-pointer">全年累计</button>
+            <div class="hero-ctrl inline-flex p-0.5">
+              <button id="exp-scope-m" type="button" class="px-3 py-1 rounded-full cursor-pointer">本月</button>
+              <button id="exp-scope-y" type="button" class="px-3 py-1 rounded-full cursor-pointer">全年累计</button>
             </div>
           </div>
         </div>
 
-        <!-- 6 大酒店核心经营指标（通栏细竖线分隔，去套娃框） -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 lg:divide-x divide-[var(--border)]/60 pt-1 border-t border-[var(--border)]/50">
-          <div class="py-3 lg:py-1.5 pr-3">
-            <div class="text-xs text-[var(--muted-foreground)]">出租率 (OCC)</div>
-            <div id="usali-occ-val" class="text-xl font-semibold num mt-1.5 tracking-tight text-[var(--foreground)]">0.0%</div>
-            <div id="usali-occ-sub" class="text-[11px] text-[var(--muted-foreground)]/80 mt-1 num">售出 0 / 186 间夜</div>
+        <!-- 6 格半透明磨砂指标块 -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-1">
+          <div class="hero-tile">
+            <div class="text-xs text-slate-400">出租率 (OCC)</div>
+            <div id="usali-occ-val" class="text-xl font-semibold num mt-1.5 tracking-tight text-white">0.0%</div>
+            <div id="usali-occ-sub" class="text-[11px] text-slate-400 mt-1 num">售出 0 / 186 间夜</div>
           </div>
-          <div class="py-3 lg:py-1.5 pl-3 sm:px-3.5">
-            <div class="text-xs text-[var(--muted-foreground)]">平均房价 (ADR)</div>
-            <div id="usali-adr-val" class="text-xl font-semibold num mt-1.5 tracking-tight text-[var(--foreground)]">—</div>
-            <div id="usali-adr-sub" class="text-[11px] text-[var(--muted-foreground)]/80 mt-1 num">客房 ¥0</div>
+          <div class="hero-tile">
+            <div class="text-xs text-slate-400">平均房价 (ADR)</div>
+            <div id="usali-adr-val" class="text-xl font-semibold num mt-1.5 tracking-tight text-white">—</div>
+            <div id="usali-adr-sub" class="text-[11px] text-slate-400 mt-1 num">客房 ¥0</div>
           </div>
-          <div class="py-3 lg:py-1.5 pr-3 sm:px-3.5">
-            <div class="text-xs text-[var(--muted-foreground)]">RevPAR</div>
-            <div id="usali-revpar-val" class="text-xl font-semibold num mt-1.5 tracking-tight text-[var(--foreground)]">¥0</div>
-            <div id="usali-revpar-sub" class="text-[11px] text-[var(--muted-foreground)]/80 mt-1">每间可售房收入</div>
+          <div class="hero-tile">
+            <div class="text-xs text-slate-400">RevPAR</div>
+            <div id="usali-revpar-val" class="text-xl font-semibold num mt-1.5 tracking-tight text-white">¥0</div>
+            <div id="usali-revpar-sub" class="text-[11px] text-slate-400 mt-1">每间可售房收入</div>
           </div>
-          <div class="py-3 lg:py-1.5 pl-3 sm:px-3.5">
-            <div class="text-xs text-[var(--muted-foreground)]">GOPPAR</div>
+          <div class="hero-tile">
+            <div class="text-xs text-slate-400">GOPPAR</div>
             <div id="usali-goppar-val" class="text-xl font-semibold num mt-1.5 tracking-tight text-[var(--success)]">¥0</div>
-            <div id="usali-goppar-sub" class="text-[11px] text-[var(--muted-foreground)]/80 mt-1">单房经营毛利</div>
+            <div id="usali-goppar-sub" class="text-[11px] text-slate-400 mt-1">单房经营毛利</div>
           </div>
-          <div class="py-3 lg:py-1.5 pr-3 sm:px-3.5">
-            <div class="text-xs text-[var(--muted-foreground)]">GOP 率（含房租）</div>
+          <div class="hero-tile">
+            <div class="text-xs text-slate-400">GOP 率（含房租）</div>
             <div id="usali-gopr-val" class="text-xl font-semibold num mt-1.5 tracking-tight text-[var(--success)]">0.0%</div>
-            <div id="usali-gopr-sub" class="text-[11px] text-[var(--muted-foreground)]/80 mt-1">参考 25%–40%</div>
+            <div id="usali-gopr-sub" class="text-[11px] text-slate-400 mt-1">参考 25%–40%</div>
           </div>
-          <div class="py-3 lg:py-1.5 pl-3 lg:pl-3.5">
-            <div class="text-xs text-[var(--muted-foreground)]">实际现金净结余</div>
+          <div class="hero-tile">
+            <div class="text-xs text-slate-400">实际现金净结余</div>
             <div id="usali-cash-val" class="text-xl font-semibold num mt-1.5 tracking-tight text-[var(--success)]">¥0</div>
-            <div id="usali-cash-sub" class="text-[11px] text-[var(--muted-foreground)]/80 mt-1 num">净现率 0.0%</div>
+            <div id="usali-cash-sub" class="text-[11px] text-slate-400 mt-1 num">净现率 0.0%</div>
           </div>
         </div>
+      </div>
 
-        <!-- 海春暖院｜酒店标准损益表（USALI 简版·含房租口径） -->
-        <div class="pt-2 border-t border-[var(--border)]/50">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <h3 class="text-xs font-semibold text-[var(--foreground)]">海春暖院｜酒店标准损益表（USALI 简版）</h3>
-            <span id="pnl-tbl-tag" class="text-[11px] text-[var(--muted-foreground)]/80">单位：元 · 含房租口径 · 利润表与现金流分离</span>
+      <!-- 独立纯白大圆角卡：海春暖院｜酒店标准损益表（保持极简黑白灰专业财报感） -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-indigo-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">海春暖院｜酒店标准损益表（USALI 简版）</h3>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-xs border-collapse min-w-[760px]">
-              <thead>
-                <tr>
-                  <th class="text-left">财报科目</th>
-                  <th id="pnl-th-mo" class="text-right">本月实际</th>
-                  <th class="text-right">占本月营收</th>
-                  <th class="text-right">全年累计</th>
-                  <th class="text-right">2027全年预算</th>
-                  <th class="text-right">预算执行率</th>
-                  <th class="text-right">行业参考</th>
-                </tr>
-              </thead>
-              <tbody id="pnl-table-body"></tbody>
-            </table>
-          </div>
+          <span id="pnl-tbl-tag" class="text-[11px] text-[var(--muted-foreground)]/80">单位：元 · 含房租口径 · 利润表与现金流分离</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse min-w-[760px]">
+            <thead>
+              <tr>
+                <th class="text-left">财报科目</th>
+                <th id="pnl-th-mo" class="text-right">本月实际</th>
+                <th class="text-right">占本月营收</th>
+                <th class="text-right">全年累计</th>
+                <th class="text-right">2027全年预算</th>
+                <th class="text-right">预算执行率</th>
+                <th class="text-right">行业参考</th>
+              </tr>
+            </thead>
+            <tbody id="pnl-table-body"></tbody>
+          </table>
         </div>
       </div>
 
@@ -1452,7 +1568,10 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-sm font-semibold tracking-tight">支出结构占比</h2>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-amber-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
+              <h2 class="text-sm font-semibold tracking-tight">支出结构占比</h2>
+            </div>
             <span id="exp-struct-tag" class="text-[11px] text-[var(--muted-foreground)]/80">当前视角：本月</span>
           </div>
           <div id="exp-struct-bars" class="space-y-3 pt-1"></div>
@@ -1460,7 +1579,10 @@
 
         <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-sm font-semibold tracking-tight">年度预算红线</h2>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-rose-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <h2 class="text-sm font-semibold tracking-tight">年度预算红线</h2>
+            </div>
             <span id="exp-fix-tot-badge" class="text-[11px] text-[var(--muted-foreground)]/80 num">全年已花 ¥0 / 预算 ¥202,000</span>
           </div>
           <div id="exp-budget-bars" class="space-y-3 pt-1"></div>
@@ -1470,43 +1592,46 @@
       <!-- 日常收支流水录入与明细 -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-semibold tracking-tight">日常收支流水</h2>
-            <p class="text-xs text-[var(--muted-foreground)]/80 mt-0.5">记录各项支出与客房外其他业务收入，表格内金额与备注可直接修改</p>
+          <div class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+            <div>
+              <h2 class="text-sm font-semibold tracking-tight">日常收支流水</h2>
+              <p class="text-xs text-[var(--muted-foreground)]/80 mt-0.5">记录各项支出与客房外其他业务收入，表格内金额与备注可直接修改</p>
+            </div>
           </div>
-          <button id="exp-clear-month" type="button" class="btn-ghost-danger">清空本月流水</button>
+          <button id="exp-clear-month" type="button" class="btn-ghost-danger rounded-full">清空本月流水</button>
         </div>
 
-        <!-- 浅灰圆角快捷录入条（无外框，h-9 纯白控件） -->
-        <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-end gap-2.5 p-3.5 rounded-xl bg-[var(--background)] text-xs">
+        <!-- 浅灰圆角快捷录入条（无外框，h-9 纯白控件，深色胶囊按钮） -->
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-end gap-2.5 p-3.5 rounded-2xl bg-[var(--background)] text-xs">
           <label class="flex flex-col gap-1 sm:w-20">
             <span id="exp-in-day-lbl" class="text-[11px] text-[var(--muted-foreground)]">日期 (1~31日)</span>
-            <input id="exp-in-day" type="number" min="1" max="31" value="1" class="w-full h-9 text-right num font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-lg px-2.5" />
+            <input id="exp-in-day" type="number" min="1" max="31" value="1" class="w-full h-9 text-right num font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-xl px-2.5" />
           </label>
           <label class="flex flex-col gap-1 sm:w-24">
             <span class="text-[11px] text-[var(--muted-foreground)]">收支方向</span>
-            <select id="exp-in-dir" class="w-full h-9 font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-lg px-2">
+            <select id="exp-in-dir" class="w-full h-9 font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-xl px-2">
               <option value="out">支出</option>
               <option value="in">其他收入</option>
             </select>
           </label>
           <label class="flex flex-col gap-1 sm:w-36">
             <span class="text-[11px] text-[var(--muted-foreground)]">一级大类</span>
-            <select id="exp-in-group" class="w-full h-9 font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-lg px-2"></select>
+            <select id="exp-in-group" class="w-full h-9 font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-xl px-2"></select>
           </label>
           <label class="flex flex-col gap-1 sm:w-36">
             <span class="text-[11px] text-[var(--muted-foreground)]">二级科目</span>
-            <select id="exp-in-cat" class="w-full h-9 font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-lg px-2"></select>
+            <select id="exp-in-cat" class="w-full h-9 font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-xl px-2"></select>
           </label>
           <label class="flex flex-col gap-1 sm:w-28">
             <span class="text-[11px] text-[var(--muted-foreground)]">金额 (元)</span>
-            <input id="exp-in-amt" type="number" min="0" step="10" placeholder="如 500" class="w-full h-9 text-right num font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-lg px-2.5" />
+            <input id="exp-in-amt" type="number" min="0" step="10" placeholder="如 500" class="w-full h-9 text-right num font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-xl px-2.5" />
           </label>
           <label class="flex flex-col gap-1 col-span-2 sm:flex-1 sm:min-w-[140px]">
             <span class="text-[11px] text-[var(--muted-foreground)]">备注</span>
-            <input id="exp-in-note" type="text" placeholder="如：电费缴费 / 私房菜收入" class="w-full h-9 bg-[var(--card)] border border-[var(--border)]/80 rounded-lg px-2.5" />
+            <input id="exp-in-note" type="text" placeholder="如：电费缴费 / 私房菜收入" class="w-full h-9 bg-[var(--card)] border border-[var(--border)]/80 rounded-xl px-2.5" />
           </label>
-          <button id="exp-add-btn" type="button" class="col-span-2 w-full sm:w-auto h-9 px-4 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">+ 记一笔流水</button>
+          <button id="exp-add-btn" type="button" class="col-span-2 w-full sm:w-auto h-9 px-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">+ 记一笔流水</button>
         </div>
 
         <!-- 一级大类筛选 pills -->
@@ -3123,7 +3248,7 @@
         if (!alerts.length) {
           alertStatusEl.innerHTML = `<span class="status-dot bg-[var(--success)]"></span>经营状态健康`;
           alertStatusEl.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-[var(--success)]/12 text-[var(--success)]";
-          alertListEl.innerHTML = `<div class="flex items-center gap-2 px-3.5 py-2 rounded-r-lg border-l-[3px] border-[var(--success)] bg-[var(--background)] text-[var(--foreground)]"><span class="status-dot bg-[var(--success)]"></span><span>本月经营状态健康，营收进度与成交均价均在正常区间。</span></div>`;
+          alertListEl.innerHTML = `<div class="tint-emerald flex items-center gap-2 px-3.5 py-2.5 text-[var(--foreground)]"><span class="status-dot bg-[var(--success)]"></span><span>本月经营状态健康，营收进度与成交均价均在正常区间。</span></div>`;
         } else {
           if (errCnt > 0) {
             alertStatusEl.innerHTML = `<span class="status-dot bg-[var(--error)]"></span>${errCnt} 条异常预警${warnCnt ? ` · ${warnCnt} 条关注` : ""}`;
@@ -3136,11 +3261,11 @@
             alertStatusEl.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-[var(--success)]/12 text-[var(--success)]";
           }
           alertListEl.innerHTML = alerts.map(a => {
-            const barCls = a.level === "error" ? "border-[var(--error)]" : (a.level === "warning" ? "border-[var(--warning)]" : "border-[var(--success)]");
+            const tintCls = a.level === "error" ? "tint-rose" : (a.level === "warning" ? "tint-amber" : "tint-emerald");
             const dotCls = a.level === "error" ? "bg-[var(--error)]" : (a.level === "warning" ? "bg-[var(--warning)]" : "bg-[var(--success)]");
             const titCls = a.level === "error" ? "text-[var(--error)]" : (a.level === "warning" ? "text-[var(--warning)]" : "text-[var(--success)]");
-            return `<div class="px-3.5 py-2 rounded-r-lg border-l-[3px] ${barCls} bg-[var(--background)] leading-relaxed">
-              <span class="inline-flex items-center gap-1.5 font-semibold ${titCls} mr-1.5"><span class="status-dot ${dotCls}"></span>${a.title}</span><span class="text-[var(--muted-foreground)]">${a.msg}</span>
+            return `<div class="${tintCls} px-3.5 py-2.5 leading-relaxed">
+              <span class="inline-flex items-center gap-1.5 font-semibold ${titCls} mr-1.5"><span class="status-dot ${dotCls}"></span>${a.title}</span><span class="text-[var(--foreground)]/85">${a.msg}</span>
             </div>`;
           }).join("");
         }
@@ -3467,11 +3592,11 @@
       const mPnl = calcPnL(mRoomRev, mLogs, deprYear / 12);
       const yPnl = calcPnL(yrRoomRev, expenseLogs, deprYear);
 
-      // 视角切换按钮样式
+      // 视角切换按钮样式（深色 Hero 卡内胶囊分段开关）
       const btnM = document.getElementById("exp-scope-m");
       const btnY = document.getElementById("exp-scope-y");
-      const onCls = "px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer";
-      const offCls = "px-2.5 py-1 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer";
+      const onCls = "px-3 py-1 rounded-full bg-white text-slate-900 font-semibold cursor-pointer shadow-sm";
+      const offCls = "px-3 py-1 rounded-full text-slate-300 hover:text-white cursor-pointer";
       btnM.className = expScope === "month" ? onCls : offCls;
       btnY.className = expScope === "year" ? onCls : offCls;
 
@@ -4113,7 +4238,7 @@
       VALID_TABS.forEach(t => {
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== name);
       });
-      document.querySelectorAll(".tab-btn").forEach(btn => {
+      document.querySelectorAll(".tab-btn, .mobile-nav-btn").forEach(btn => {
         btn.classList.toggle("is-active", btn.dataset.tab === name);
       });
       const meta = TAB_META[name] || TAB_META.live;
@@ -4123,7 +4248,7 @@
       closeDrawer();
       try { localStorage.setItem("haichun_last_tab", activeTab); } catch (e) {}
     }
-    document.querySelectorAll(".tab-btn").forEach(b => (b.onclick = () => setTab(b.dataset.tab)));
+    document.querySelectorAll(".tab-btn, .mobile-nav-btn").forEach(b => (b.onclick = () => { setTab(b.dataset.tab); window.scrollTo({ top: 0, behavior: "smooth" }); }));
     document.querySelectorAll(".guide-jump").forEach(b => (b.onclick = () => { setTab(b.dataset.goto); window.scrollTo({ top: 0, behavior: "smooth" }); }));
 
     const STORAGE_KEY = "haichun_dashboard_v7";
