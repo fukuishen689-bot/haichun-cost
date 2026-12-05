@@ -18,16 +18,12 @@
       --success: #15803d;
       --warning: #b45309;
       --error: #be123c;
-      --chart-1: #2563eb;
-      --chart-2: #0f766e;
-      --chart-3: #b45309;
-      --chart-4: #4f46e5;
+      --chart-1: #1e3a5f;
+      --chart-2: #2563eb;
+      --chart-3: #0d9488;
+      --chart-4: #d97706;
       --chart-5: #be123c;
-      --chart-6: #0369a1;
-    }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      font-size: 14px;
+      --chart-6: #6366f1;
     }
     .num { font-variant-numeric: tabular-nums; }
     input[type="number"]::-webkit-inner-spin-button { opacity: 0.35; }
@@ -269,7 +265,7 @@
             </button>
             <button data-tab="expense" class="tab-btn">
               <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              <span>日常费用与收支</span>
+              <span>财务收支与利润表</span>
             </button>
           </div>
 
@@ -1281,80 +1277,111 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 8: 日常费用与收支总览 ==================== -->
+    <!-- ==================== TAB 2: 财务收支与利润表（类金蝶 P&L + 酒店 GOP） ==================== -->
     <section id="tab-expense" class="hidden space-y-5">
-      <!-- 顶部收支总览 KPI 卡片 -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <!-- 一、顶部类金蝶「简版利润表（P&L）+ 现金流」核心看板 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div>
-            <h2 class="text-sm font-semibold">一、月度与全年收支现金流总览</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">进账自动联动「每日经营与调价」台账，出账汇总下方日常费用流水（现金流视角）</p>
+            <h2 class="text-sm font-semibold">一、经营损益（P&amp;L）与现金流阶梯</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">客房收入自动联动「每日经营与调价」台账，叠加其他收入与 4 大标准财务科目核算毛利、GOP 与现金结余</p>
           </div>
-          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)] text-xs">
-            <span class="text-[var(--muted-foreground)]">查看月份</span>
-            <select id="exp-month" class="num font-semibold bg-transparent outline-none">
-              <option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option>
-              <option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option>
-              <option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option>
-              <option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option>
-            </select>
-          </label>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <span class="text-[var(--muted-foreground)]">月份</span>
+              <select id="exp-month" class="num font-semibold bg-transparent outline-none">
+                <option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option>
+                <option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option>
+                <option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option>
+                <option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option>
+              </select>
+            </label>
+            <div class="inline-flex p-0.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <button id="exp-scope-m" type="button" class="px-2.5 py-1 rounded-md cursor-pointer">本月</button>
+              <button id="exp-scope-y" type="button" class="px-2.5 py-1 rounded-md cursor-pointer">全年累计</button>
+            </div>
+          </div>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="p-3.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-xs text-[var(--muted-foreground)]">本月实际总营收</div>
-            <div id="exp-kpi-rev" class="text-xl font-bold num mt-1 text-[var(--primary)]">¥0</div>
-            <div id="exp-kpi-rev-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5 num">来自「每日经营与调价」台账</div>
+        <!-- 5 阶梯核心损益 KPI 卡 -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div id="pnl-k1-lbl" class="text-xs text-[var(--muted-foreground)]">营业总收入</div>
+            <div id="pnl-k1-val" class="text-xl font-bold num mt-1 text-[var(--primary)]">¥0</div>
+            <div id="pnl-k1-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5 num">客房 ¥0 · 其他 ¥0</div>
           </div>
-          <div class="p-3.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-xs text-[var(--muted-foreground)]">本月实际总支出</div>
-            <div id="exp-kpi-cost" class="text-xl font-bold num mt-1">¥0</div>
-            <div id="exp-kpi-cost-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5 num">变动 ¥0 · 固定 ¥0</div>
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">主营业务成本</div>
+            <div id="pnl-k2-val" class="text-xl font-bold num mt-1">¥0</div>
+            <div id="pnl-k2-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5 num">占总营收 0.0%</div>
           </div>
-          <div class="p-3.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-xs text-[var(--muted-foreground)]">本月实时现金结余</div>
-            <div id="exp-kpi-net" class="text-xl font-bold num mt-1 text-[var(--success)]">¥0</div>
-            <div id="exp-kpi-net-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5 num">实际现金净利率 0.0%</div>
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">毛利润 (Gross)</div>
+            <div id="pnl-k3-val" class="text-xl font-bold num mt-1 text-[var(--success)]">¥0</div>
+            <div id="pnl-k3-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5 num">毛利率 0.0%</div>
           </div>
-          <div class="p-3.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-xs text-[var(--muted-foreground)]">全年累计收支结余</div>
-            <div id="exp-kpi-yr" class="text-xl font-bold num mt-1 text-[var(--success)]">¥0</div>
-            <div id="exp-kpi-yr-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5 num">全年进 ¥0 · 出 ¥0</div>
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">营业利润 (GOP)</div>
+            <div id="pnl-k4-val" class="text-xl font-bold num mt-1 text-[var(--success)]">¥0</div>
+            <div id="pnl-k4-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5 num">GOP 率 0.0%</div>
+          </div>
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] col-span-2 sm:col-span-1">
+            <div class="text-xs text-[var(--muted-foreground)]">实际现金净结余</div>
+            <div id="pnl-k5-val" class="text-xl font-bold num mt-1 text-[var(--success)]">¥0</div>
+            <div id="pnl-k5-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5 num">净现率 0.0%（扣CapEx）</div>
+          </div>
+        </div>
+
+        <!-- 类金蝶标准损益表（简版） -->
+        <div class="pt-1">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-semibold text-[var(--foreground)]">类金蝶标准损益表（简版 · 利润流向与现金结余）</h3>
+            <span id="pnl-tbl-tag" class="text-[11px] text-[var(--muted-foreground)]">单位：人民币元 · 支持打印/存PDF</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse min-w-[560px]">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="text-left py-2 pr-2 font-medium">财务损益科目</th>
+                  <th id="pnl-th-mo" class="text-right py-2 px-2 font-medium">本月金额(元)</th>
+                  <th class="text-right py-2 px-2 font-medium">占本月营收</th>
+                  <th class="text-right py-2 px-2 font-medium">全年累计(元)</th>
+                  <th class="text-right py-2 pl-2 font-medium">占全年营收</th>
+                </tr>
+              </thead>
+              <tbody id="pnl-table-body"></tbody>
+            </table>
           </div>
         </div>
       </div>
 
-      <!-- 支出结构与 2027 年度固定预算对比 -->
+      <!-- 二、支出结构 + 2027 年度预算红线对比 -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-sm font-semibold">二、支出大类结构占比</h2>
-            <div class="flex gap-1 text-xs">
-              <button id="exp-scope-m" type="button" class="px-2.5 py-1 rounded border cursor-pointer">本月</button>
-              <button id="exp-scope-y" type="button" class="px-2.5 py-1 rounded border cursor-pointer">全年累计</button>
-            </div>
+            <h2 class="text-sm font-semibold">二、支出结构占比（按一级/二级科目）</h2>
+            <span id="exp-struct-tag" class="text-xs text-[var(--muted-foreground)]">当前视角：本月</span>
           </div>
           <div id="exp-struct-bars" class="space-y-2.5 pt-1"></div>
         </div>
 
-        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-sm font-semibold">三、固定运营费用 vs 2027 年度预算红线</h2>
-            <span id="exp-fix-tot-badge" class="text-xs text-[var(--muted-foreground)] num">已花 ¥0 / 预算 ¥202,000</span>
+            <h2 class="text-sm font-semibold">三、固定与推广费用 vs 2027 年度预算红线</h2>
+            <span id="exp-fix-tot-badge" class="text-xs text-[var(--muted-foreground)] num">全年已花 ¥0 / 预算 ¥202,000</span>
           </div>
           <div id="exp-budget-bars" class="space-y-2.5 pt-1"></div>
         </div>
       </div>
 
-      <!-- 极简费用录入栏 + 费用流水明细表 -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3.5">
+      <!-- 四、极简收支流水录入 + 流水明细表 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-semibold">四、日常费用流水录入与明细</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">表格内金额与备注可直接修改实时重算；年付/半年付大额房租请结合「全年累计收支结余」看真实进度</p>
+            <h2 class="text-sm font-semibold">四、日常收支流水录入与明细</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">支持记录 4 大类支出及客房外其他业务收入；表格内金额与备注可直接修改实时重算</p>
           </div>
-          <button id="exp-clear-month" type="button" class="px-2.5 py-1 text-xs rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--error)]/10 text-[var(--error)] cursor-pointer">清空本月费用</button>
+          <button id="exp-clear-month" type="button" class="px-2.5 py-1 text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--error)]/10 text-[var(--error)] cursor-pointer">清空本月流水</button>
         </div>
 
         <!-- 快捷录入栏（手机端两列网格 + 全宽提交按钮） -->
@@ -1363,39 +1390,43 @@
             <span id="exp-in-day-lbl" class="text-[var(--muted-foreground)]">日期 (1~31日)</span>
             <input id="exp-in-day" type="number" min="1" max="31" value="1" class="w-full text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" />
           </label>
-          <label class="flex flex-col gap-1 sm:w-28">
-            <span class="text-[var(--muted-foreground)]">费用性质</span>
-            <select id="exp-in-type" class="w-full font-semibold bg-[var(--card)] border border-[var(--border)] rounded-lg px-2 py-1.5">
-              <option value="变动采购">变动采购</option>
-              <option value="固定运营">固定运营</option>
+          <label class="flex flex-col gap-1 sm:w-24">
+            <span class="text-[var(--muted-foreground)]">收支方向</span>
+            <select id="exp-in-dir" class="w-full font-semibold bg-[var(--card)] border border-[var(--border)] rounded-lg px-2 py-1.5">
+              <option value="out">支出</option>
+              <option value="in">其他收入</option>
             </select>
           </label>
           <label class="flex flex-col gap-1 sm:w-36">
-            <span class="text-[var(--muted-foreground)]">费用大类</span>
+            <span class="text-[var(--muted-foreground)]">一级大类</span>
+            <select id="exp-in-group" class="w-full font-semibold bg-[var(--card)] border border-[var(--border)] rounded-lg px-2 py-1.5"></select>
+          </label>
+          <label class="flex flex-col gap-1 sm:w-36">
+            <span class="text-[var(--muted-foreground)]">二级科目</span>
             <select id="exp-in-cat" class="w-full font-semibold bg-[var(--card)] border border-[var(--border)] rounded-lg px-2 py-1.5"></select>
           </label>
           <label class="flex flex-col gap-1 sm:w-28">
             <span class="text-[var(--muted-foreground)]">金额 (元)</span>
             <input id="exp-in-amt" type="number" min="0" step="10" placeholder="如 500" class="w-full text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" />
           </label>
-          <label class="flex flex-col gap-1 col-span-2 sm:flex-1 sm:min-w-[150px]">
+          <label class="flex flex-col gap-1 col-span-2 sm:flex-1 sm:min-w-[140px]">
             <span class="text-[var(--muted-foreground)]">备注</span>
-            <input id="exp-in-note" type="text" placeholder="如：电费缴费 / 采购拖鞋" class="w-full bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" />
+            <input id="exp-in-note" type="text" placeholder="如：电费缴费 / 私房菜收入" class="w-full bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5" />
           </label>
-          <button id="exp-add-btn" type="button" class="col-span-2 w-full sm:w-auto px-4 py-2 sm:py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">+ 记一笔支出</button>
+          <button id="exp-add-btn" type="button" class="col-span-2 w-full sm:w-auto px-4 py-2 sm:py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">+ 记一笔流水</button>
         </div>
 
-        <!-- 大类筛选 pills -->
+        <!-- 一级大类筛选 pills -->
         <div id="exp-cat-filters" class="flex flex-wrap gap-1.5"></div>
 
-        <!-- 本月费用流水表 -->
+        <!-- 本月收支流水明细表 -->
         <div class="overflow-x-auto">
-          <table class="w-full text-xs border-collapse min-w-[660px]">
+          <table class="w-full text-xs border-collapse min-w-[680px]">
             <thead>
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                 <th class="text-left py-2 pr-2 font-medium">日期</th>
-                <th class="text-center py-2 px-2 font-medium">性质</th>
-                <th class="text-left py-2 px-2 font-medium">费用大类</th>
+                <th class="text-center py-2 px-2 font-medium">一级大类</th>
+                <th class="text-left py-2 px-2 font-medium">二级科目</th>
                 <th class="text-right py-2 px-2 font-medium">金额(元)</th>
                 <th class="text-left py-2 px-2 font-medium">备注</th>
                 <th class="text-center py-2 pl-2 font-medium">操作</th>
@@ -1541,24 +1572,75 @@
       daily: { 7: SAMPLE_DAILY_7.map(x => ({ ...x })) },
     };
 
-    const EXP_CATS = {
-      "变动采购": ["水电费", "早餐食材", "布草洗涤与运费", "耗材与洗护采购", "观光车票", "伴手礼与迷你吧"],
-      "固定运营": ["人工工资与福利", "房租", "日常维保与消杀", "低值易耗与补货", "家电家具更新", "营销推广", "办公杂费", "突发维修/其他"],
+    const FIN_ACCOUNTS = {
+      out: {
+        "主营业务成本": ["客房耗材与洗护", "布草洗涤与运费", "客用餐饮与伴手礼", "客用接送与车票", "客房水电能耗"],
+        "销售与推广费用": ["OTA推广与佣金", "营销与物料设计"],
+        "管理与固定费用": ["人工工资与福利", "场地房租", "日常维保与消杀", "低值易耗与补货", "办公通讯与杂费"],
+        "资本性支出(CapEx)": ["家电家具购置", "装修与庭院改造"],
+      },
+      in: {
+        "其他业务收入": ["私房菜/餐饮加餐", "伴手礼/特产零售", "包车/体验代订佣金", "其他杂项收入"],
+      },
     };
-    const EXP_FIX_MAP = {
-      "人工工资与福利": 0, "房租": 1, "日常维保与消杀": 2, "低值易耗与补货": 3,
-      "家电家具更新": 4, "营销推广": 5, "办公杂费": 6, "突发维修/其他": 7,
+    const LEGACY_EXP_MAP = {
+      "水电费": { group: "主营业务成本", cat: "客房水电能耗" },
+      "早餐食材": { group: "主营业务成本", cat: "客用餐饮与伴手礼" },
+      "布草洗涤与运费": { group: "主营业务成本", cat: "布草洗涤与运费" },
+      "耗材与洗护采购": { group: "主营业务成本", cat: "客房耗材与洗护" },
+      "观光车票": { group: "主营业务成本", cat: "客用接送与车票" },
+      "伴手礼与迷你吧": { group: "主营业务成本", cat: "客用餐饮与伴手礼" },
+      "人工工资与福利": { group: "管理与固定费用", cat: "人工工资与福利" },
+      "房租": { group: "管理与固定费用", cat: "场地房租" },
+      "日常维保与消杀": { group: "管理与固定费用", cat: "日常维保与消杀" },
+      "低值易耗与补货": { group: "管理与固定费用", cat: "低值易耗与补货" },
+      "家电家具更新": { group: "资本性支出(CapEx)", cat: "家电家具购置" },
+      "营销推广": { group: "销售与推广费用", cat: "OTA推广与佣金" },
+      "办公杂费": { group: "管理与固定费用", cat: "办公通讯与杂费" },
+      "突发维修/其他": { group: "管理与固定费用", cat: "日常维保与消杀" },
     };
+    function normalizeExpenseLog(r, fallbackId) {
+      if (!r || typeof r !== "object") return null;
+      const dir = r.dir === "in" ? "in" : "out";
+      let group = r.group;
+      let cat = r.cat || "";
+      if (!group) {
+        if (dir === "in") {
+          group = "其他业务收入";
+          cat = cat || "其他杂项收入";
+        } else if (LEGACY_EXP_MAP[cat]) {
+          group = LEGACY_EXP_MAP[cat].group;
+          cat = LEGACY_EXP_MAP[cat].cat;
+        } else if (r.type === "变动采购") {
+          group = "主营业务成本";
+          cat = cat || "客房耗材与洗护";
+        } else {
+          group = "管理与固定费用";
+          cat = cat || "办公通讯与杂费";
+        }
+      }
+      return {
+        id: Number(r.id) || fallbackId || Date.now(),
+        month: Math.min(12, Math.max(1, Number(r.month) || 7)),
+        day: Math.min(31, Math.max(1, Number(r.day) || 1)),
+        dir,
+        group,
+        cat,
+        amount: Math.max(0, Number(r.amount) || 0),
+        note: r.note || "",
+      };
+    }
     const SAMPLE_EXPENSES = [
-      { id: 1, month: 7, day: 1, type: "固定运营", cat: "人工工资与福利", amount: 9500, note: "上月工资与福利发放" },
-      { id: 2, month: 7, day: 3, type: "变动采购", cat: "水电费", amount: 2450, note: "上月电费缴费" },
-      { id: 3, month: 7, day: 5, type: "变动采购", cat: "早餐食材", amount: 680, note: "本周买菜与鲜奶" },
-      { id: 4, month: 7, day: 6, type: "变动采购", cat: "布草洗涤与运费", amount: 520, note: "洗涤厂周结+船运" },
+      { id: 1, month: 7, day: 1, dir: "out", group: "管理与固定费用", cat: "人工工资与福利", amount: 9500, note: "上月工资与福利发放" },
+      { id: 2, month: 7, day: 3, dir: "out", group: "主营业务成本", cat: "客房水电能耗", amount: 2450, note: "上月电费缴费" },
+      { id: 3, month: 7, day: 5, dir: "out", group: "主营业务成本", cat: "客用餐饮与伴手礼", amount: 680, note: "本周早餐食材与鲜奶" },
+      { id: 4, month: 7, day: 6, dir: "out", group: "主营业务成本", cat: "布草洗涤与运费", amount: 520, note: "洗涤厂周结+船运" },
+      { id: 5, month: 7, day: 6, dir: "in", group: "其他业务收入", cat: "私房菜/餐饮加餐", amount: 860, note: "住客预订海鲜晚餐" },
     ];
     let expenseLogs = SAMPLE_EXPENSES.map(x => ({ ...x }));
     let expMonth = 7;
     let expScope = "month";
-    let expCatFilter = "全部";
+    let expGroupFilter = "全部";
     let activeTab = "live";
 
     const fmtY = v => v.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -2698,29 +2780,55 @@
       }).join("");
     }
 
-    function getAllFixedExpEntries() {
-      const baseEntries = EXP_CATS["固定运营"].map(cat => {
-        const idx = EXP_FIX_MAP[cat];
-        return { cat, bud: (idx !== undefined && b27Fixed[idx]) ? (Number(b27Fixed[idx].bud) || 0) : 0 };
-      });
-      b27Fixed.forEach(r => {
-        if (r.custom && !baseEntries.some(e => e.cat === r.name)) {
-          baseEntries.push({ cat: r.name, bud: Number(r.bud) || 0 });
-        }
-      });
-      return baseEntries;
+    function getGroupCats(dir, group) {
+      const base = (FIN_ACCOUNTS[dir] && FIN_ACCOUNTS[dir][group]) ? [...FIN_ACCOUNTS[dir][group]] : [];
+      if (dir === "out" && group === "管理与固定费用") {
+        b27Fixed.forEach(r => { if (r.custom && !base.includes(r.name)) base.push(r.name); });
+      }
+      return base;
     }
 
-    function syncExpCatOptions() {
-      const tSel = document.getElementById("exp-in-type");
+    function syncExpGroupAndCat() {
+      const dSel = document.getElementById("exp-in-dir");
+      const gSel = document.getElementById("exp-in-group");
       const cSel = document.getElementById("exp-in-cat");
-      if (!tSel || !cSel) return;
-      const list = tSel.value === "固定运营"
-        ? getAllFixedExpEntries().map(e => e.cat)
-        : (EXP_CATS[tSel.value] || []);
-      const prev = cSel.value;
-      cSel.innerHTML = list.map(c => `<option value="${c}">${c}</option>`).join("");
-      if (list.includes(prev)) cSel.value = prev;
+      if (!dSel || !gSel || !cSel) return;
+      const dir = dSel.value === "in" ? "in" : "out";
+      const groups = Object.keys(FIN_ACCOUNTS[dir]);
+      const prevG = gSel.value;
+      gSel.innerHTML = groups.map(g => `<option value="${g}">${g}</option>`).join("");
+      if (groups.includes(prevG)) gSel.value = prevG;
+      const cats = getGroupCats(dir, gSel.value);
+      const prevC = cSel.value;
+      cSel.innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join("");
+      if (cats.includes(prevC)) cSel.value = prevC;
+    }
+    function syncExpCatOptions() { syncExpGroupAndCat(); }
+
+    const GROUP_BADGE_CLS = {
+      "其他业务收入": "bg-[var(--success)]/15 text-[var(--success)]",
+      "主营业务成本": "bg-[var(--warning)]/15 text-[var(--warning)]",
+      "销售与推广费用": "bg-[var(--chart-4)]/15 text-[var(--chart-4)]",
+      "管理与固定费用": "bg-[var(--primary)]/15 text-[var(--primary)]",
+      "资本性支出(CapEx)": "bg-[var(--error)]/15 text-[var(--error)]",
+    };
+
+    function calcPnL(roomRev, logs) {
+      let otherRev = 0, cogs = 0, salesExp = 0, mgmtExp = 0, capex = 0;
+      logs.forEach(r => {
+        const amt = Number(r.amount) || 0;
+        if (r.dir === "in" || r.group === "其他业务收入") otherRev += amt;
+        else if (r.group === "主营业务成本") cogs += amt;
+        else if (r.group === "销售与推广费用") salesExp += amt;
+        else if (r.group === "资本性支出(CapEx)") capex += amt;
+        else mgmtExp += amt;
+      });
+      const totalRev = roomRev + otherRev;
+      const grossProfit = totalRev - cogs;
+      const periodExp = salesExp + mgmtExp;
+      const gop = grossProfit - periodExp;
+      const netCash = gop - capex;
+      return { roomRev, otherRev, totalRev, cogs, grossProfit, salesExp, mgmtExp, periodExp, gop, capex, netCash };
     }
 
     function renderExpense(skipTableRebuild = false) {
@@ -2731,139 +2839,188 @@
       document.getElementById("exp-in-day").max = maxD;
       document.getElementById("exp-in-day-lbl").textContent = `日期 (1~${maxD}日)`;
 
-      // 读取 Tab 7 该月 & 全年营收
+      // 读取「每日经营与调价」客房收入（本月 & 全年）
       const dailyObj = (liveState && liveState.daily) ? liveState.daily : {};
       const mDaily = dailyObj[m] || [];
-      const mRev = mDaily.reduce((s, r) => s + (Number(r.rev) || 0), 0);
-      const mNights = mDaily.reduce((s, r) => s + (Number(r.rooms) || 0), 0);
-      let yrRev = 0;
+      const mRoomRev = mDaily.reduce((s, r) => s + (Number(r.rev) || 0), 0);
+      let yrRoomRev = 0;
       Object.values(dailyObj).forEach(arr => {
-        if (Array.isArray(arr)) arr.forEach(r => { yrRev += Number(r.rev) || 0; });
+        if (Array.isArray(arr)) arr.forEach(r => { yrRoomRev += Number(r.rev) || 0; });
       });
 
-      // 汇总本月 & 全年支出
       const mLogs = expenseLogs.filter(x => Number(x.month) === m).sort((a, b) => a.day - b.day || a.id - b.id);
-      const mVarCost = mLogs.filter(x => x.type === "变动采购").reduce((s, x) => s + (Number(x.amount) || 0), 0);
-      const mFixCost = mLogs.filter(x => x.type === "固定运营").reduce((s, x) => s + (Number(x.amount) || 0), 0);
-      const mCost = mVarCost + mFixCost;
-      const mNet = mRev - mCost;
-      const mMargin = mRev > 0 ? mNet / mRev : 0;
+      const mPnl = calcPnL(mRoomRev, mLogs);
+      const yPnl = calcPnL(yrRoomRev, expenseLogs);
 
-      const yrCost = expenseLogs.reduce((s, x) => s + (Number(x.amount) || 0), 0);
-      const yrNet = yrRev - yrCost;
-
-      // 顶部 4 张 KPI 卡
-      document.getElementById("exp-kpi-rev").textContent = "¥" + fmt0(mRev);
-      document.getElementById("exp-kpi-rev-sub").textContent = `${m} 月已售 ${mNights} 间夜（来自「每日经营与调价」）`;
-      document.getElementById("exp-kpi-cost").textContent = "¥" + fmt0(mCost);
-      document.getElementById("exp-kpi-cost-sub").textContent = `变动采购 ¥${fmt0(mVarCost)} · 固定运营 ¥${fmt0(mFixCost)}`;
-
-      const netEl = document.getElementById("exp-kpi-net");
-      netEl.textContent = (mNet >= 0 ? "¥" : "-¥") + fmt0(Math.abs(mNet));
-      netEl.className = "text-xl font-bold num mt-1 " + (mNet >= 0 ? "text-[var(--success)]" : "text-[var(--error)]");
-      document.getElementById("exp-kpi-net-sub").textContent = mRev > 0 ? `实际现金净利率 ${fmtP(mMargin)}` : "本月暂无营收记录";
-
-      const yrEl = document.getElementById("exp-kpi-yr");
-      yrEl.textContent = (yrNet >= 0 ? "¥" : "-¥") + fmt0(Math.abs(yrNet));
-      yrEl.className = "text-xl font-bold num mt-1 " + (yrNet >= 0 ? "text-[var(--success)]" : "text-[var(--error)]");
-      document.getElementById("exp-kpi-yr-sub").textContent = `全年累计进 ¥${fmt0(yrRev)} · 出 ¥${fmt0(yrCost)}`;
-
-      // 模块二左：本月 / 全年支出大类占比条形图
+      // 视角切换按钮样式
       const btnM = document.getElementById("exp-scope-m");
       const btnY = document.getElementById("exp-scope-y");
-      const activeBtnCls = "px-2.5 py-1 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer";
-      const idleBtnCls = "px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer";
-      btnM.className = expScope === "month" ? activeBtnCls : idleBtnCls;
-      btnY.className = expScope === "year" ? activeBtnCls : idleBtnCls;
+      const onCls = "px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer";
+      const offCls = "px-2.5 py-1 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer";
+      btnM.className = expScope === "month" ? onCls : offCls;
+      btnY.className = expScope === "year" ? onCls : offCls;
 
-      const scopeLogs = expScope === "month" ? mLogs : expenseLogs;
-      const scopeTot = scopeLogs.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      // 顶部 5 层损益与现金流 KPI（随 本月 / 全年累计 视角切换）
+      const cur = expScope === "month" ? mPnl : yPnl;
+      const scopeTag = expScope === "month" ? `${m} 月` : "全年累计";
+      const pctOf = (v, base) => base > 0 ? fmtP(v / base) : "0.0%";
+      document.getElementById("pnl-k1-lbl").textContent = `${scopeTag}营业总收入`;
+      document.getElementById("pnl-k1-val").textContent = "¥" + fmt0(cur.totalRev);
+      document.getElementById("pnl-k1-sub").textContent = `客房 ¥${fmt0(cur.roomRev)} · 其他 ¥${fmt0(cur.otherRev)}`;
+
+      document.getElementById("pnl-k2-val").textContent = "¥" + fmt0(cur.cogs);
+      document.getElementById("pnl-k2-sub").textContent = `占总营收 ${pctOf(cur.cogs, cur.totalRev)}`;
+
+      const k3 = document.getElementById("pnl-k3-val");
+      k3.textContent = (cur.grossProfit >= 0 ? "¥" : "-¥") + fmt0(Math.abs(cur.grossProfit));
+      k3.className = "text-xl font-bold num mt-1 " + (cur.grossProfit >= 0 ? "text-[var(--success)]" : "text-[var(--error)]");
+      document.getElementById("pnl-k3-sub").textContent = `毛利率 ${pctOf(cur.grossProfit, cur.totalRev)}`;
+
+      const k4 = document.getElementById("pnl-k4-val");
+      k4.textContent = (cur.gop >= 0 ? "¥" : "-¥") + fmt0(Math.abs(cur.gop));
+      k4.className = "text-xl font-bold num mt-1 " + (cur.gop >= 0 ? "text-[var(--success)]" : "text-[var(--error)]");
+      document.getElementById("pnl-k4-sub").textContent = `GOP 率 ${pctOf(cur.gop, cur.totalRev)}`;
+
+      const k5 = document.getElementById("pnl-k5-val");
+      k5.textContent = (cur.netCash >= 0 ? "¥" : "-¥") + fmt0(Math.abs(cur.netCash));
+      k5.className = "text-xl font-bold num mt-1 " + (cur.netCash >= 0 ? "text-[var(--success)]" : "text-[var(--error)]");
+      document.getElementById("pnl-k5-sub").textContent = `净现率 ${pctOf(cur.netCash, cur.totalRev)}（扣CapEx ¥${fmt0(cur.capex)}）`;
+
+      // 类金蝶标准损益表（简版）
+      document.getElementById("pnl-th-mo").textContent = `${m}月金额(元)`;
+      const pnlRows = [
+        { lbl: "一、营业总收入", mv: mPnl.totalRev, yv: yPnl.totalRev, bold: true },
+        { lbl: "　其中：客房业务收入（联动每日台账）", mv: mPnl.roomRev, yv: yPnl.roomRev, sub: true },
+        { lbl: "　其中：其他业务收入（餐饮/零售等）", mv: mPnl.otherRev, yv: yPnl.otherRev, sub: true },
+        { lbl: "二、减：主营业务成本", mv: -mPnl.cogs, yv: -yPnl.cogs, neg: true },
+        { lbl: "三、毛利润（Gross Profit）", mv: mPnl.grossProfit, yv: yPnl.grossProfit, bold: true, hi: "bg-[var(--secondary)]/55" },
+        { lbl: "四、减：期间费用合计", mv: -mPnl.periodExp, yv: -yPnl.periodExp, neg: true },
+        { lbl: "　其中：销售与推广费用", mv: -mPnl.salesExp, yv: -yPnl.salesExp, sub: true },
+        { lbl: "　其中：管理与固定费用", mv: -mPnl.mgmtExp, yv: -yPnl.mgmtExp, sub: true },
+        { lbl: "五、营业利润 / 酒店 GOP", mv: mPnl.gop, yv: yPnl.gop, bold: true, hi: "bg-[var(--primary)]/8", colorSign: true },
+        { lbl: "六、减：资本性支出（CapEx）", mv: -mPnl.capex, yv: -yPnl.capex, neg: true },
+        { lbl: "七、实际现金净结余（Free Cash Flow）", mv: mPnl.netCash, yv: yPnl.netCash, bold: true, hi: "bg-[var(--success)]/10", colorSign: true },
+      ];
+      const fmtSigned = v => (v < 0 ? "-¥" : "¥") + fmt0(Math.abs(v));
+      document.getElementById("pnl-table-body").innerHTML = pnlRows.map(r => {
+        const mClr = r.colorSign ? (r.mv >= 0 ? "text-[var(--success)]" : "text-[var(--error)]") : (r.sub ? "text-[var(--muted-foreground)]" : "");
+        const yClr = r.colorSign ? (r.yv >= 0 ? "text-[var(--success)]" : "text-[var(--error)]") : (r.sub ? "text-[var(--muted-foreground)]" : "");
+        return `<tr class="border-b border-[var(--border)]/60 ${r.hi || ""} ${r.bold ? "font-semibold" : ""}">
+          <td class="py-2 pr-2 ${r.sub ? "text-[var(--muted-foreground)]" : ""}">${r.lbl}</td>
+          <td class="py-2 px-2 text-right num ${mClr}">${fmtSigned(r.mv)}</td>
+          <td class="py-2 px-2 text-right num text-[var(--muted-foreground)]">${mPnl.totalRev > 0 ? fmtP(Math.abs(r.mv) / mPnl.totalRev) : "—"}</td>
+          <td class="py-2 px-2 text-right num ${yClr}">${fmtSigned(r.yv)}</td>
+          <td class="py-2 pl-2 text-right num text-[var(--muted-foreground)]">${yPnl.totalRev > 0 ? fmtP(Math.abs(r.yv) / yPnl.totalRev) : "—"}</td>
+        </tr>`;
+      }).join("");
+
+      // 模块二左：支出结构占比（仅统计支出，联动本月/全年视角）
+      document.getElementById("exp-struct-tag").textContent = `当前视角：${scopeTag}`;
+      const scopeOutLogs = (expScope === "month" ? mLogs : expenseLogs).filter(x => x.dir !== "in" && x.group !== "其他业务收入");
+      const scopeOutTot = scopeOutLogs.reduce((s, x) => s + (Number(x.amount) || 0), 0);
       const catSums = {};
-      scopeLogs.forEach(x => { catSums[x.cat] = (catSums[x.cat] || 0) + (Number(x.amount) || 0); });
+      scopeOutLogs.forEach(x => {
+        const key = `${x.group} · ${x.cat}`;
+        catSums[key] = (catSums[key] || 0) + (Number(x.amount) || 0);
+      });
       const sortedExpCats = Object.entries(catSums).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
       if (!sortedExpCats.length) {
-        document.getElementById("exp-struct-bars").innerHTML = `<div class="py-6 text-center text-xs text-[var(--muted-foreground)]">${expScope === "month" ? m + " 月" : "全年"}暂无支出记录，请在下方录入日常费用。</div>`;
+        document.getElementById("exp-struct-bars").innerHTML = `<div class="py-6 text-center text-xs text-[var(--muted-foreground)]">${scopeTag}暂无支出记录，请在下方录入日常流水。</div>`;
       } else {
         const maxV = Math.max(...sortedExpCats.map(([, v]) => v), 1);
-        document.getElementById("exp-struct-bars").innerHTML = sortedExpCats.map(([cat, v], idx) => {
+        document.getElementById("exp-struct-bars").innerHTML = sortedExpCats.map(([label, v], idx) => {
           const w = Math.max(3, (v / maxV) * 100);
-          const pct = scopeTot > 0 ? fmtP(v / scopeTot) : "0.0%";
+          const pct = scopeOutTot > 0 ? fmtP(v / scopeOutTot) : "0.0%";
           return `<div class="space-y-1">
-            <div class="flex justify-between text-xs">
-              <span class="font-medium">${cat}</span>
-              <span class="num text-[var(--muted-foreground)]">¥${fmt0(v)} · ${pct}</span>
+            <div class="flex justify-between text-xs gap-2">
+              <span class="font-medium truncate">${label}</span>
+              <span class="num text-[var(--muted-foreground)] shrink-0">¥${fmt0(v)} · ${pct}</span>
             </div>
-            <div class="w-full h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+            <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
               <div class="h-full rounded-full transition-all duration-300" style="width:${w.toFixed(1)}%;background:${CAT_COLORS[idx % CAT_COLORS.length]}"></div>
             </div>
           </div>`;
         }).join("");
       }
 
-      // 模块二右：固定运营大类全年累计实花 vs Tab 4 年度预算上限
-      const yrFixSums = {};
-      expenseLogs.filter(x => x.type === "固定运营").forEach(x => {
-        yrFixSums[x.cat] = (yrFixSums[x.cat] || 0) + (Number(x.amount) || 0);
+      // 模块二右：管理与固定费用 + 销售费用 全年实花 vs 2027 年度预算红线
+      const yrCatSums = {};
+      let yrSalesTot = 0;
+      expenseLogs.filter(x => x.dir !== "in").forEach(x => {
+        yrCatSums[x.cat] = (yrCatSums[x.cat] || 0) + (Number(x.amount) || 0);
+        if (x.group === "销售与推广费用") yrSalesTot += Number(x.amount) || 0;
       });
-      const yrFixSpentTot = Object.values(yrFixSums).reduce((a, b) => a + b, 0);
-      const yrFixBudTot = b27Fixed.reduce((a, r) => a + (Number(r.bud) || 0), 0);
-      document.getElementById("exp-fix-tot-badge").textContent = `全年已花 ¥${fmt0(yrFixSpentTot)} / 预算 ¥${fmt0(yrFixBudTot)}（${yrFixBudTot > 0 ? fmtP(yrFixSpentTot / yrFixBudTot) : "0%"}）`;
+      const budgetItems = [
+        { label: "人工工资与福利", spent: yrCatSums["人工工资与福利"] || 0, bud: b27Fixed[0] ? b27Fixed[0].bud : 0 },
+        { label: "场地房租", spent: yrCatSums["场地房租"] || 0, bud: b27Fixed[1] ? b27Fixed[1].bud : 0 },
+        { label: "日常维保与消杀", spent: yrCatSums["日常维保与消杀"] || 0, bud: (b27Fixed[2] ? b27Fixed[2].bud : 0) + (b27Fixed[7] ? b27Fixed[7].bud : 0) },
+        { label: "低值易耗与补货", spent: yrCatSums["低值易耗与补货"] || 0, bud: b27Fixed[3] ? b27Fixed[3].bud : 0 },
+        { label: "销售与推广费用（合计）", spent: yrSalesTot, bud: b27Fixed[5] ? b27Fixed[5].bud : 0 },
+        { label: "办公通讯与杂费", spent: yrCatSums["办公通讯与杂费"] || 0, bud: b27Fixed[6] ? b27Fixed[6].bud : 0 },
+        { label: "家电家具购置 (CapEx)", spent: yrCatSums["家电家具购置"] || 0, bud: b27Fixed[4] ? b27Fixed[4].bud : 0 },
+      ];
+      b27Fixed.forEach(r => {
+        if (r.custom) budgetItems.push({ label: r.name, spent: yrCatSums[r.name] || 0, bud: Number(r.bud) || 0 });
+      });
+      const yrBudSpent = budgetItems.reduce((a, b) => a + b.spent, 0);
+      const yrBudTotal = b27Fixed.reduce((a, r) => a + (Number(r.bud) || 0), 0);
+      document.getElementById("exp-fix-tot-badge").textContent = `全年已花 ¥${fmt0(yrBudSpent)} / 预算 ¥${fmt0(yrBudTotal)}（${yrBudTotal > 0 ? fmtP(yrBudSpent / yrBudTotal) : "0%"}）`;
 
-      document.getElementById("exp-budget-bars").innerHTML = getAllFixedExpEntries().map(({ cat, bud }) => {
-        const spent = yrFixSums[cat] || 0;
+      document.getElementById("exp-budget-bars").innerHTML = budgetItems.map(({ label, spent, bud }) => {
         const ratio = bud > 0 ? spent / bud : (spent > 0 ? 1.01 : 0);
         const over = ratio > 1;
         const w = Math.min(100, Math.max(spent > 0 ? 2 : 0, ratio * 100));
         return `<div class="space-y-1">
-          <div class="flex justify-between text-xs">
-            <span class="font-medium ${over ? 'text-[var(--error)]' : ''}">${cat}${over ? ' ⚠超支' : ''}</span>
-            <span class="num ${over ? 'text-[var(--error)] font-semibold' : 'text-[var(--muted-foreground)]'}">¥${fmt0(spent)} / ¥${fmt0(bud)}（${bud > 0 ? fmtP(ratio) : "无预算"}）</span>
+          <div class="flex justify-between text-xs gap-2">
+            <span class="font-medium truncate ${over ? "text-[var(--error)]" : ""}">${label}${over ? " ⚠超支" : ""}</span>
+            <span class="num shrink-0 ${over ? "text-[var(--error)] font-semibold" : "text-[var(--muted-foreground)]"}">¥${fmt0(spent)} / ¥${fmt0(bud)}（${bud > 0 ? fmtP(ratio) : "无预算"}）</span>
           </div>
           <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
-            <div class="h-full rounded-full transition-all duration-300" style="width:${w.toFixed(1)}%;background:${over ? 'var(--error)' : 'var(--primary)'}"></div>
+            <div class="h-full rounded-full transition-all duration-300" style="width:${w.toFixed(1)}%;background:${over ? "var(--error)" : "var(--primary)"}"></div>
           </div>
         </div>`;
       }).join("");
 
-      // 模块三：大类筛选 pills + 费用明细表
-      const usedCats = ["全部", ...Array.from(new Set(mLogs.map(x => x.cat)))];
-      if (!usedCats.includes(expCatFilter)) expCatFilter = "全部";
-      document.getElementById("exp-cat-filters").innerHTML = usedCats.map(c => {
-        const on = c === expCatFilter;
-        return `<button data-ecat="${c}" class="exp-fbtn px-2.5 py-1 text-xs rounded-full border transition cursor-pointer ${
+      // 模块三：按一级大类筛选 pills + 流水明细表
+      const allGroups = ["全部", "其他业务收入", "主营业务成本", "销售与推广费用", "管理与固定费用", "资本性支出(CapEx)"];
+      const usedGroups = allGroups.filter(g => g === "全部" || mLogs.some(x => x.group === g));
+      if (!usedGroups.includes(expGroupFilter)) expGroupFilter = "全部";
+      document.getElementById("exp-cat-filters").innerHTML = usedGroups.map(g => {
+        const on = g === expGroupFilter;
+        return `<button data-egrp="${g}" class="exp-fbtn px-2.5 py-1 text-xs rounded-full border transition cursor-pointer ${
           on ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
              : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
-        }">${c}</button>`;
+        }">${g}</button>`;
       }).join("");
       document.querySelectorAll(".exp-fbtn").forEach(btn => {
-        btn.onclick = () => { expCatFilter = btn.dataset.ecat; renderExpense(); };
+        btn.onclick = () => { expGroupFilter = btn.dataset.egrp; renderExpense(); };
       });
 
       if (!skipTableRebuild) {
-        const visLogs = mLogs.filter(x => expCatFilter === "全部" || x.cat === expCatFilter);
+        const visLogs = mLogs.filter(x => expGroupFilter === "全部" || x.group === expGroupFilter);
         if (!visLogs.length) {
-          document.getElementById("exp-body").innerHTML = `<tr><td colspan="6" class="py-5 text-center text-[var(--muted-foreground)]">${m} 月暂无费用流水，请在上方记一笔日常支出。</td></tr>`;
+          document.getElementById("exp-body").innerHTML = `<tr><td colspan="6" class="py-5 text-center text-[var(--muted-foreground)]">${m} 月暂无收支流水，请在上方记一笔支出或其他业务收入。</td></tr>`;
           document.getElementById("exp-foot").innerHTML = "";
         } else {
-          const visSum = visLogs.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+          const visNet = visLogs.reduce((s, x) => s + (x.dir === "in" ? 1 : -1) * (Number(x.amount) || 0), 0);
           document.getElementById("exp-body").innerHTML = visLogs.map(r => {
-            const tCls = r.type === "变动采购"
-              ? "bg-[var(--warning)]/15 text-[var(--warning)]"
-              : "bg-[var(--primary)]/15 text-[var(--primary)]";
-            return `<tr class="border-b border-[var(--border)]/60 hover:bg-[var(--secondary)]/30">
+            const isIn = r.dir === "in" || r.group === "其他业务收入";
+            const bCls = GROUP_BADGE_CLS[r.group] || "bg-[var(--secondary)] text-[var(--foreground)]";
+            const amtCls = isIn ? "text-[var(--success)] font-semibold" : "text-[var(--foreground)] font-medium";
+            return `<tr class="border-b border-[var(--border)]/60">
               <td class="py-1.5 pr-2 font-medium num whitespace-nowrap">${r.month}月${r.day}日</td>
-              <td class="py-1.5 px-2 text-center whitespace-nowrap"><span class="px-1.5 py-0.5 rounded text-xs font-medium ${tCls}">${r.type}</span></td>
+              <td class="py-1.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${bCls}">${r.group}</span></td>
               <td class="py-1.5 px-2 font-medium whitespace-nowrap">${r.cat}</td>
-              <td class="py-1 px-2 text-right"><input data-eid="${r.id}" data-ef="amount" type="number" min="0" step="10" value="${r.amount}" class="exp-inp w-24 text-right num font-medium bg-[var(--background)] border border-[var(--border)] rounded px-1.5 py-0.5" /></td>
-              <td class="py-1 px-2"><input data-eid="${r.id}" data-ef="note" type="text" value="${(r.note || "").replace(/"/g, "&quot;")}" class="exp-inp w-full min-w-[140px] bg-[var(--background)] border border-[var(--border)] rounded px-1.5 py-0.5 text-[var(--muted-foreground)]" /></td>
+              <td class="py-1 px-2 text-right whitespace-nowrap"><span class="text-xs mr-0.5 ${isIn ? "text-[var(--success)]" : "text-[var(--muted-foreground)]"}">${isIn ? "+" : "-"}</span><input data-eid="${r.id}" data-ef="amount" type="number" min="0" step="10" value="${r.amount}" class="exp-inp w-20 text-right num ${amtCls} px-1.5 py-0.5" /></td>
+              <td class="py-1 px-2"><input data-eid="${r.id}" data-ef="note" type="text" value="${(r.note || "").replace(/"/g, "&quot;")}" class="exp-inp w-full min-w-[140px] px-1.5 py-0.5 text-[var(--muted-foreground)]" /></td>
               <td class="py-1.5 pl-2 text-center"><button data-edel="${r.id}" class="exp-del text-[var(--error)] hover:underline cursor-pointer">删</button></td>
             </tr>`;
           }).join("");
 
           document.getElementById("exp-foot").innerHTML = `<tr class="font-semibold bg-[var(--secondary)]/60">
-            <td colspan="3" class="py-2 pr-2">${m} 月${expCatFilter === "全部" ? "合计" : "筛选小计"}（共 ${visLogs.length} 笔）</td>
-            <td class="py-2 px-2 text-right num text-[var(--primary)]">¥${fmt0(visSum)}</td>
-            <td colspan="2" class="py-2 pl-2 font-normal text-[var(--muted-foreground)]">本月变动 ¥${fmt0(mVarCost)} · 固定 ¥${fmt0(mFixCost)}</td>
+            <td colspan="3" class="py-2 pr-2">${m} 月${expGroupFilter === "全部" ? "流水净额" : expGroupFilter + "小计"}（共 ${visLogs.length} 笔）</td>
+            <td class="py-2 px-2 text-right num ${visNet >= 0 ? "text-[var(--success)]" : "text-[var(--foreground)]"}">${visNet >= 0 ? "+¥" : "-¥"}${fmt0(Math.abs(visNet))}</td>
+            <td colspan="2" class="py-2 pl-2 font-normal text-[var(--muted-foreground)]">其他收入 +¥${fmt0(mPnl.otherRev)} · 各项支出 -¥${fmt0(mPnl.cogs + mPnl.periodExp + mPnl.capex)}</td>
           </tr>`;
 
           document.querySelectorAll(".exp-inp").forEach(inp => {
@@ -3019,7 +3176,7 @@
           if (Array.isArray(d.mxRevsW)) mxRevsW = d.mxRevsW;
           if (Array.isArray(d.mxAdrs)) mxAdrs = d.mxAdrs;
           if (d.liveState) liveState = { ...liveState, ...d.liveState };
-          if (Array.isArray(d.expenseLogs)) expenseLogs = d.expenseLogs;
+          if (Array.isArray(d.expenseLogs)) expenseLogs = d.expenseLogs.map((r, i) => normalizeExpenseLog(r, i + 1)).filter(Boolean);
           if (typeof d.expMonth === "number") expMonth = d.expMonth;
           if (d.activeTab) setTab(d.activeTab);
           syncInputs();
@@ -3175,12 +3332,13 @@
       };
     });
 
-    // Tab 8 绑定（日常费用与收支总览）
-    syncExpCatOptions();
-    document.getElementById("exp-in-type").onchange = () => syncExpCatOptions();
+    // 财务收支与利润表绑定
+    syncExpGroupAndCat();
+    document.getElementById("exp-in-dir").onchange = () => syncExpGroupAndCat();
+    document.getElementById("exp-in-group").onchange = () => syncExpGroupAndCat();
     document.getElementById("exp-month").onchange = e => {
       expMonth = Number(e.target.value);
-      expCatFilter = "全部";
+      expGroupFilter = "全部";
       renderExpense();
       saveAllState();
     };
@@ -3190,13 +3348,14 @@
       const m = expMonth;
       const maxD = MONTH_DAYS[m - 1];
       const day = Math.min(maxD, Math.max(1, parseInt(document.getElementById("exp-in-day").value, 10) || 1));
-      const type = document.getElementById("exp-in-type").value;
+      const dir = document.getElementById("exp-in-dir").value === "in" ? "in" : "out";
+      const group = document.getElementById("exp-in-group").value;
       const cat = document.getElementById("exp-in-cat").value;
       const amount = parseFloat(document.getElementById("exp-in-amt").value);
       const note = document.getElementById("exp-in-note").value.trim();
       if (isNaN(amount) || amount <= 0) return;
       const nextId = expenseLogs.length ? Math.max(...expenseLogs.map(x => Number(x.id) || 0)) + 1 : 1;
-      expenseLogs.push({ id: nextId, month: m, day, type, cat, amount, note });
+      expenseLogs.push({ id: nextId, month: m, day, dir, group, cat, amount, note });
       document.getElementById("exp-in-amt").value = "";
       document.getElementById("exp-in-note").value = "";
       renderExpense();
@@ -3204,7 +3363,7 @@
     };
     document.getElementById("exp-clear-month").onclick = () => {
       expenseLogs = expenseLogs.filter(x => Number(x.month) !== expMonth);
-      expCatFilter = "全部";
+      expGroupFilter = "全部";
       renderExpense();
       saveAllState();
     };
@@ -3219,7 +3378,7 @@
       mxRevsW = [40, 45, 50]; mxAdrs = [600, 650, 700, 750]; mxRevFilter = "全部";
       liveState = { month: 7, floorPrice: 520, priceDelta: 0, daily: { 7: SAMPLE_DAILY_7.map(x => ({ ...x })) } };
       expenseLogs = SAMPLE_EXPENSES.map(x => ({ ...x }));
-      expMonth = 7; expScope = "month"; expCatFilter = "全部";
+      expMonth = 7; expScope = "month"; expGroupFilter = "全部";
       document.getElementById("b27-rev").value = 500000;
       document.getElementById("b27-adr").value = 700;
       document.getElementById("sb-fixed").value = 202000;
@@ -3236,7 +3395,7 @@
     const VALID_TABS = ["live", "expense", "cost", "sandbox", "season", "budget27", "matrix", "ctrip"];
     const TAB_META = {
       live:     ["每日经营与调价", "逐日录入营收与售出间数，自动触发智能预警、预算追赶与动态调价测算"],
-      expense:  ["日常费用与收支", "实时联动每日营收与日常费用流水，监控当月与全年现金结余及预算红线"],
+      expense:  ["财务收支与利润表", "类金蝶小企业损益表（P&L）+ 酒店 GOP 核算，4 大标准财务科目与现金流闭环"],
       cost:     ["成本底盘（变动+固定）", "一站式维护单间夜变动成本与月/年固定成本明细，修改自动联动预算、保本与收支红线"],
       sandbox:  ["保本与分月沙盘", "调节全年出租率、均价、固定费用与装修折旧，实时查看保本点与 1–12 月目标"],
       season:   ["淡旺季对比", "基于 7/8 月旺季、5/6/9/10 月平季、4/11 月淡季真实到手价与连住晚数对比毛利"],
@@ -3300,7 +3459,7 @@
         if (Array.isArray(saved.mxRevsW)) mxRevsW = saved.mxRevsW;
         if (Array.isArray(saved.mxAdrs)) mxAdrs = saved.mxAdrs;
         if (saved.liveState) liveState = { ...liveState, ...saved.liveState };
-        if (Array.isArray(saved.expenseLogs)) expenseLogs = saved.expenseLogs;
+        if (Array.isArray(saved.expenseLogs)) expenseLogs = saved.expenseLogs.map((r, i) => normalizeExpenseLog(r, i + 1)).filter(Boolean);
         if (typeof saved.expMonth === "number") expMonth = saved.expMonth;
         if (saved.activeTab && VALID_TABS.includes(saved.activeTab)) activeTab = saved.activeTab;
         document.getElementById("b27-rev").value = b27State.rev;
