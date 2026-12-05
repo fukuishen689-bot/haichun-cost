@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-title" content="海春暖院" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
-            :root {
+                :root {
       --background: #F7F5F0;
       --card: #FFFFFF;
       --sidebar-bg: #FCFBF9;
@@ -7601,7 +7601,10 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
     const CLOUD_CFG_KEY = "haichun_cloud_cfg_v1";
     // 建好 Supabase 项目后，将 Project URL 与 Publishable/Anon Key 填入此处，
     // 其他手机打开网址后无需任何配置，只需输入口令即可直接联网同步！
-    const PRESET_CLOUD = { url: "", anonKey: "" };
+    const PRESET_CLOUD = {
+      url: "https://lamadpoomzqkcpqccuit.supabase.co",
+      anonKey: "sb_publishable_T9exVmI6uw6dkZVwDBCLcA_ngjnLQxU",
+    };
 
     function buildStatePayload() {
       return {
