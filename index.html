@@ -1455,10 +1455,165 @@
 
     <!-- ==================== TAB 9: 财务词典与使用说明 ==================== -->
     <section id="tab-guide" class="hidden space-y-5">
+      <!-- 板块 A：第一次使用？4 步快速上手（新手引导卡片） -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">一、第一次使用？4 步快速上手</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">前两步开店/换季设好底盘，平时每天只需花 1 分钟记账，所有财报与预警全自动跑通</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] text-[11px] font-medium">新手引导</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
+                  <span class="w-5 h-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-[11px] font-bold shrink-0">1</span>
+                  先核底盘
+                </span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] text-[10px]">低频</span>
+              </div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">进入「成本底盘（变动+固定）」，核对单房耗材/水电参数，并切换到「固定成本明细」填好房租、人工等月/年固定支出。</p>
+            </div>
+            <button type="button" data-goto="cost" class="guide-jump self-start px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">去核对成本底盘 →</button>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
+                  <span class="w-5 h-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-[11px] font-bold shrink-0">2</span>
+                  定好目标
+                </span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] text-[10px]">年初 / 换季</span>
+              </div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">进入「保本与分月沙盘」，确认 1–12 月的目标出租率与均价；如需核算建店回本进度，填入「年装修折旧」。</p>
+            </div>
+            <button type="button" data-goto="sandbox" class="guide-jump self-start px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">去设分月目标 →</button>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
+                  <span class="w-5 h-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-[11px] font-bold shrink-0">3</span>
+                  每天记账
+                </span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--success)]/12 text-[var(--success)] text-[10px] font-medium">高频 · 1 分钟</span>
+              </div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">在「每日经营与调价」录当天售出间数和到手营收（空房日点「+ 记一天空房」）；有采购、缴费或私房菜入账，在「财务收支与利润表」记一笔流水。</p>
+            </div>
+            <button type="button" data-goto="live" class="guide-jump self-start px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">前往每日经营 →</button>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
+                  <span class="w-5 h-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-[11px] font-bold shrink-0">4</span>
+                  看预警与复盘
+                </span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--warning)]/12 text-[var(--warning)] text-[10px] font-medium">随时 / 月底</span>
+              </div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">平时看「每日经营与调价」顶部红/黄/绿预警和调价滑块；月底在「财务收支与利润表」核对 USALI 损益表，点右上角「更多 ▾」打印 PDF 并<strong>导出 JSON 备份</strong>。</p>
+            </div>
+            <button type="button" data-goto="expense" class="guide-jump self-start px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">查看 USALI 财报 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 板块 B：全看板数据勾稽关系（改哪里 → 联动哪里？） -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">二、全看板数据勾稽关系（改哪里 → 联动哪里？）</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">一处录入、全站联动，4 条主干数据链确保成本、预算、日常台账与 USALI 损益表严丝合缝</p>
+          </div>
+          <span class="text-[11px] text-[var(--muted-foreground)]">数据流向与勾稽对照表</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse min-w-[660px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="text-left py-2 pr-2 font-medium w-[22%]">源头页面（修改这里）</th>
+                <th class="text-left py-2 px-2 font-medium w-[28%]">关键数据项</th>
+                <th class="text-left py-2 pl-2 font-medium">自动联动影响的页面与指标</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]/60">
+              <tr>
+                <td class="py-2.5 pr-2 font-semibold align-top">
+                  <span class="inline-block px-1.5 py-0.5 rounded bg-[var(--primary)]/10 text-[var(--primary)] text-[10px] mr-1">链 1</span>变动成本链
+                  <div class="text-[11px] font-normal text-[var(--muted-foreground)] mt-0.5">成本底盘（变动成本）</div>
+                </td>
+                <td class="py-2.5 px-2 align-top font-medium text-[var(--foreground)]">单间夜边际变动成本（含水电增量）</td>
+                <td class="py-2.5 pl-2 align-top text-[var(--muted-foreground)] leading-relaxed">自动驱动：<strong class="text-[var(--foreground)]">淡旺季对比</strong>（边际贡献）、<strong class="text-[var(--foreground)]">2027年度预算</strong>（变动成本预算）、<strong class="text-[var(--foreground)]">保本与分月沙盘</strong>（保本点）、<strong class="text-[var(--foreground)]">房价×营收情景</strong>（净利与推荐价）、<strong class="text-[var(--foreground)]">每日经营与调价</strong>（累计毛利与调价盈亏平衡点）。</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-semibold align-top">
+                  <span class="inline-block px-1.5 py-0.5 rounded bg-[var(--primary)]/10 text-[var(--primary)] text-[10px] mr-1">链 2</span>固定成本链
+                  <div class="text-[11px] font-normal text-[var(--muted-foreground)] mt-0.5">成本底盘（固定成本）</div>
+                </td>
+                <td class="py-2.5 px-2 align-top font-medium text-[var(--foreground)]">全年固定费用合计（月/年双向换算）</td>
+                <td class="py-2.5 pl-2 align-top text-[var(--muted-foreground)] leading-relaxed">自动同步：<strong class="text-[var(--foreground)]">2027年度预算</strong>（固定费用上限）、<strong class="text-[var(--foreground)]">保本与分月沙盘</strong>（固定费用与保本点）、<strong class="text-[var(--foreground)]">房价×营收情景</strong>（单房全成本与净利）、<strong class="text-[var(--foreground)]">财务收支与利润表</strong>（USALI 全年预算列与超支红线）。</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-semibold align-top">
+                  <span class="inline-block px-1.5 py-0.5 rounded bg-[var(--primary)]/10 text-[var(--primary)] text-[10px] mr-1">链 3</span>预算目标与折旧链
+                  <div class="text-[11px] font-normal text-[var(--muted-foreground)] mt-0.5">保本与分月沙盘</div>
+                </td>
+                <td class="py-2.5 px-2 align-top font-medium text-[var(--foreground)]">1–12 月预算出租率/ADR + 年装修折旧（<code class="text-[11px] px-1 py-0.5 rounded bg-[var(--secondary)]">sbDepr</code>）</td>
+                <td class="py-2.5 pl-2 align-top text-[var(--muted-foreground)] leading-relaxed">自动流入：<strong class="text-[var(--foreground)]">每日经营与调价</strong>（对比当月进度、剩余追赶压力与四象限诊断）、<strong class="text-[var(--foreground)]">财务收支与利润表</strong>（USALI 损益表中的折旧摊销，月报自动按 <code class="text-[11px] px-1 py-0.5 rounded bg-[var(--secondary)]">÷12</code> 摊销）。</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-semibold align-top">
+                  <span class="inline-block px-1.5 py-0.5 rounded bg-[var(--success)]/12 text-[var(--success)] text-[10px] mr-1">链 4</span>日常流水与财报链
+                  <div class="text-[11px] font-normal text-[var(--muted-foreground)] mt-0.5">每日经营 + 财务收支</div>
+                </td>
+                <td class="py-2.5 px-2 align-top font-medium text-[var(--foreground)]">每日售出间夜/客房到手营收 + 其他业务收入 + 各项支出流水</td>
+                <td class="py-2.5 pl-2 align-top text-[var(--muted-foreground)] leading-relaxed">自动汇总生成：<strong class="text-[var(--foreground)]">USALI 酒店标准损益表</strong>（营业收入 → 部门利润 → GOP → 净利润 / 现金结余）以及顶部 6 大酒店指标（OCC / ADR / RevPAR / GOPPAR / GOP 率 / 现金净结余）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[11px] text-[var(--muted-foreground)]">
+          <span class="font-semibold text-[var(--foreground)]">附注：</span>「携程历史数据」为 2025 / 2026 历史实测参考，不直接覆盖实时流水，用于辅助校准淡旺季定价与年度目标。
+        </div>
+      </div>
+
+      <!-- 板块 C：3 条高频答疑与避坑提醒 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl space-y-3.5">
+        <div>
+          <h2 class="text-sm font-semibold">三、3 条高频答疑与避坑提醒</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">日常使用中最容易产生疑问的 3 个口径与备份要点，提前避坑</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-lg bg-[var(--secondary)]/55 border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">1. 为什么月中两页的「出租率」数字不一样？</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">「每日经营与调价」按<strong class="text-[var(--foreground)]">实际已录天数</strong>算（反映截至目前的真实卖房节奏）；「财务收支与利润表」按<strong class="text-[var(--foreground)]">整月总天数</strong>算（财务标准 OCC 口径）。月底录满整月后两边完全一致。</p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--warning)]/8 border border-[var(--warning)]/25 space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">2. 为什么大额房租 / 买空调当月看着像“亏损”？</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">买空调、庭院改造请记入<strong class="text-[var(--foreground)]">「资本性支出 (CapEx)」</strong>，它不会拉低当月 GOP 经营毛利，只在现金结余里扣减；一次性年付房租建议切换到「全年累计」视角看整体盈利。</p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--primary)]/6 border border-[var(--primary)]/20 space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">3. 数据存在哪里？会丢吗？</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">所有修改自动保存在当前浏览器的本机缓存中，<strong class="text-[var(--foreground)]">不上传云端</strong>。更换手机/电脑或清理浏览器缓存前，务必点击右上角「更多 ▾ → 导出配置 (JSON)」留底，在新设备点「导入配置」即可一键恢复。</p>
+          </div>
+        </div>
+      </div>
+
       <!-- 板块 1：酒店财报核心名词解释（大白话 + 对应海春暖院实际支出） -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl space-y-4">
         <div>
-          <h2 class="text-sm font-semibold">一、酒店财报核心名词解释（大白话 + 海春暖院对照）</h2>
+          <h2 class="text-sm font-semibold">四、酒店财报核心名词解释（大白话 + 海春暖院对照）</h2>
           <p class="text-xs text-[var(--muted-foreground)] mt-0.5">对照国际酒店 USALI 财报口径与海春暖院日常记账科目，看懂每一个指标背后的真实含义</p>
         </div>
 
@@ -1565,7 +1720,7 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-semibold">二、精品民宿健康指标红线对照表（6–15 间房到手口径）</h2>
+            <h2 class="text-sm font-semibold">五、精品民宿健康指标红线对照表（6–15 间房到手口径）</h2>
             <p class="text-xs text-[var(--muted-foreground)] mt-0.5">对比「财务收支与利润表」中的占营收比例，快速定位超标项与盈利短板</p>
           </div>
           <span class="text-[11px] text-[var(--muted-foreground)]">基于精品海岛民宿经营基准</span>
@@ -1638,7 +1793,7 @@
       <!-- 板块 3：看板日常使用节奏指南（三步上手） -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl space-y-4">
         <div>
-          <h2 class="text-sm font-semibold">三、看板日常使用节奏指南（三步上手）</h2>
+          <h2 class="text-sm font-semibold">六、看板日常使用节奏指南（按频次速查）</h2>
           <p class="text-xs text-[var(--muted-foreground)] mt-0.5">平时只看前两个「实时经营」页面即可闭环运转，底盘测算页按季微调，不增加日常工作量</p>
         </div>
 
@@ -3842,7 +3997,7 @@
       budget27: ["2027年度预算", "50 万到手营收年度预算编制，区分变动成本单间夜红线与固定费用年度上限"],
       matrix:   ["房价×营收情景", "自定义多档均价与营收目标对比，内置系统智能定价推荐与分季节价格带"],
       ctrip:    ["携程历史数据", "2025 与 2026 年携程 eBooking 分月经营与实际到手结算复盘"],
-      guide:    ["使用说明与词典", "酒店财报核心名词大白话释义、精品民宿健康红线对照与日常三步使用节奏"],
+      guide:    ["使用说明与词典", "4 步快速上手指南、全看板数据勾稽关系、高频避坑答疑、酒店财报词典与精品民宿健康红线"],
     };
     const sidebarEl = document.getElementById("sidebar");
     const backdropEl = document.getElementById("mobileBackdrop");
