@@ -6,52 +6,53 @@
   <title>海春暖院｜经营财务看板</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
-    :root {
-      --background: #f6f7f9;
-      --card: #ffffff;
-      --border: #e5e7eb;
-      --foreground: #111827;
-      --muted-foreground: #64748b;
-      --primary: #111827;
-      --primary-foreground: #ffffff;
-      --secondary: #f3f4f6;
-      --success: #059669;
-      --warning: #d97706;
-      --error: #e11d48;
-      --chart-1: #111827;
-      --chart-2: #2563eb;
-      --chart-3: #059669;
-      --chart-4: #d97706;
-      --chart-5: #e11d48;
-      --chart-6: #6366f1;
+:root {
+      --background: #F7F5F0;
+      --card: #FFFFFF;
+      --sidebar-bg: #FCFBF9;
+      --border: #E8E3DA;
+      --foreground: #1C1917;
+      --muted-foreground: #78716C;
+      --primary: #1C1917;
+      --primary-foreground: #FFFFFF;
+      --secondary: #EFECE5;
+      --success: #2F6F4E;
+      --warning: #B47422;
+      --error: #BE3A3A;
+      --chart-1: #1C1917;
+      --chart-2: #B47422;
+      --chart-3: #2F6F4E;
+      --chart-4: #8B5E3C;
+      --chart-5: #64748B;
+      --chart-6: #BE3A3A;
     }
     .num { font-variant-numeric: tabular-nums; }
     input[type="number"]::-webkit-inner-spin-button { opacity: 0.35; }
 
-    /* 温润金融 App + 专业 SaaS 融合主卡片（20px 大圆角 + 轻弥散投影 + 极淡边框） */
-    main div.bg-\[var\(--card\)\]:not(#cost-sub-nav) {
+    /* 暖调极简精品 SaaS 主卡片（20px 大圆角 + 轻弥散投影 + 极淡暖沙边框） */
+    main div.bg-\[var\(--card\)\]:not(#cost-sub-nav):not(#pricing-sub-nav):not(#plan-sub-nav):not(.no-card-pad) {
       border-radius: 1.25rem;
-      border-color: color-mix(in srgb, var(--border) 65%, transparent);
-      box-shadow: 0 2px 12px -2px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+      border-color: color-mix(in srgb, var(--border) 78%, transparent);
+      box-shadow: 0 2px 12px -2px rgba(28, 25, 23, 0.04), 0 1px 2px rgba(28, 25, 23, 0.03);
       padding: 1.25rem;
     }
     @media (min-width: 640px) {
-      main div.bg-\[var\(--card\)\]:not(#cost-sub-nav) { padding: 1.5rem; }
+      main div.bg-\[var\(--card\)\]:not(#cost-sub-nav):not(#pricing-sub-nav):not(#plan-sub-nav):not(.no-card-pad) { padding: 1.5rem; }
     }
     main section { row-gap: 1.5rem; }
     main section > .space-y-5 > * + * { margin-top: 1.5rem; }
 
-    /* 深午夜蓝 Hero 视觉主卡（明账风格，自带亮语义色变量作用域） */
+    /* 深暖炭黑 Hero 视觉主卡（暖调精品视觉锚点，自带亮语义色变量作用域） */
     .hero-card {
-      background: linear-gradient(140deg, #0f172a 0%, #172038 58%, #1a2642 100%);
+      background: linear-gradient(140deg, #1c1917 0%, #292524 58%, #332e2a 100%);
       border-radius: 1.25rem;
       padding: 1.25rem;
-      color: #f8fafc;
-      box-shadow: 0 14px 32px -14px rgba(15, 23, 42, 0.38), 0 2px 6px rgba(15, 23, 42, 0.14);
-      --foreground: #f8fafc;
-      --muted-foreground: #94a3b8;
+      color: #fafaf9;
+      box-shadow: 0 14px 32px -14px rgba(28, 25, 23, 0.36), 0 2px 6px rgba(28, 25, 23, 0.14);
+      --foreground: #fafaf9;
+      --muted-foreground: #a8a29e;
       --primary: #ffffff;
-      --primary-foreground: #0f172a;
+      --primary-foreground: #1c1917;
       --secondary: rgba(255, 255, 255, 0.11);
       --border: rgba(255, 255, 255, 0.12);
       --success: #34d399;
@@ -63,27 +64,35 @@
     }
     .hero-tile {
       background: rgba(255, 255, 255, 0.065);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 0.9rem;
       padding: 0.9rem 1rem;
       transition: background-color 150ms ease;
     }
-    .hero-tile:hover { background: rgba(255, 255, 255, 0.095); }
+    .hero-tile:hover { background: rgba(255, 255, 255, 0.1); }
     .hero-ctrl {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 9999px;
-      color: #f8fafc;
+      color: #fafaf9;
     }
     .hero-ctrl select option {
       background: #ffffff;
-      color: #0f172a;
+      color: #1c1917;
     }
     .hero-ctrl input {
-      background: rgba(255, 255, 255, 0.14) !important;
-      border-color: rgba(255, 255, 255, 0.14) !important;
+      background: rgba(255, 255, 255, 0.15) !important;
+      border-color: rgba(255, 255, 255, 0.15) !important;
       color: #ffffff !important;
     }
+
+    /* 房态日历紧凑矩阵专用样式 */
+    .cal-grid th, .cal-grid td {
+      padding: 0.3rem 0.25rem !important;
+      border-right: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
+    }
+    .cal-grid tbody tr:hover { background: transparent !important; }
+    .cal-cell-empty:hover { background: color-mix(in srgb, var(--secondary) 75%, transparent); }
 
     /* 柔和马卡龙浅彩语义子块（无边框，亮/暗主题自适应） */
     .tint-emerald { background: color-mix(in srgb, var(--success) 8%, var(--card)); border-radius: 0.9rem; }
@@ -107,7 +116,7 @@
       cursor: pointer;
     }
     .mobile-nav-btn.is-active {
-      color: #4f46e5;
+      color: var(--foreground);
       font-weight: 600;
     }
 
@@ -280,8 +289,6 @@
       transform: scale(1.12);
     }
 
-    main button.bg-\[var\(--primary\)\]:hover { background-color: #1f2937; opacity: 1; }
-
     /* 侧边栏导航项（消除浏览器原生刺眼橙色点击焦点框） */
     .tab-btn {
       width: 100%;
@@ -324,11 +331,12 @@
     }
 
     @media print {
-      #sidebar, #mobileHeader, #mobileBottomNav, #mobileBackdrop, #moreMenuPanel, #moreMenuBtnDesktop, #moreMenuBtnMobile,
+      #sidebar, #mobileHeader, #mobileBottomNav, #mobileSubNav, #mobileBackdrop, #moreMenuPanel, #moreMenuBtnDesktop, #moreMenuBtnMobile,
       #cloudBadgeDesktop, #cloudBadgeMobile, #cloudModal, #cloudConflictModal,
+      #bookingModal, #roomModal, #addBookingBtnDesktop, #addBookingBtnMobile, #pmsBackupBanner,
       #saveNowBtnDesktop, #saveNowBtnMobile, #saveToast,
       #cat-filters, #mx-rev-filters, .sb-preset, #addItemBtn, #addFixedBtn, #mx-reset-btn, #sb-sync-btn,
-      #sb-goto-fixed-btn, #lv-delta-reset, #lv-add-day, #lv-add-zero, #lv-load-sample, #lv-clear-month,
+      #sb-goto-fixed-btn, #lv-delta-reset, #pricing-sub-nav, #plan-sub-nav,
       #exp-add-btn, #exp-clear-month, #exp-cat-filters, #exp-scope-m, #exp-scope-y, #cost-sub-nav, .guide-jump { display: none !important; }
       body { background: #ffffff !important; }
       main { padding: 0 !important; max-width: 100% !important; }
@@ -341,64 +349,61 @@
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 overflow-x-clip">
   <!-- 移动端顶部栏 (< lg) -->
-  <header id="mobileHeader" class="lg:hidden sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)] px-3.5 py-2.5 flex items-center justify-between gap-2">
-    <div class="flex items-center gap-2.5 min-w-0">
+  <header id="mobileHeader" class="lg:hidden sticky top-0 z-30 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)] px-3.5 py-2.5 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2 min-w-0">
       <button id="mobileMenuBtn" type="button" aria-label="展开导航菜单" class="p-2 -ml-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer shrink-0">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
       <div class="w-7 h-7 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-xs font-bold shrink-0">海</div>
       <div class="min-w-0">
         <div class="text-sm font-semibold tracking-tight truncate">海春暖院</div>
-        <div id="mobileTabName" class="text-[11px] text-[var(--muted-foreground)] truncate">每日经营与调价</div>
+        <div id="mobileTabName" class="text-[11px] text-[var(--muted-foreground)] truncate">今日工作台</div>
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
-      <button id="saveNowBtnMobile" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+      <button id="addBookingBtnMobile" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+        <span>+ 新增预订</span>
+      </button>
+      <button id="saveNowBtnMobile" type="button" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium rounded-full border border-[var(--border)]/80 bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
         <span>保存</span>
       </button>
-      <button id="cloudBadgeMobile" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium rounded-full border border-[var(--border)]/80 bg-[var(--card)] text-[var(--muted-foreground)] hover:bg-[var(--secondary)] cursor-pointer">
-        <span class="status-dot bg-slate-400"></span><span>本地模式</span>
-      </button>
-      <button id="moreMenuBtnMobile" type="button" class="px-3 py-1.5 text-xs font-medium rounded-full border border-[var(--border)]/80 bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+      <button id="cloudBadgeMobile" type="button" class="hidden" aria-hidden="true"></button>
+      <button id="moreMenuBtnMobile" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-full border border-[var(--border)]/80 bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
         更多 ▾
       </button>
     </div>
   </header>
 
-  <!-- 移动端底部常驻高频导航栏 (< lg，参考原生金融 App) -->
+  <!-- 移动端底部固定 3 栏主导航 (< lg：住客登记 / 经营看板 / 财务利润) -->
   <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--card)]/95 backdrop-blur border-t border-[var(--border)]/80 px-2 pb-[env(safe-area-inset-bottom)]">
-    <div class="grid grid-cols-4 h-14 max-w-md mx-auto">
-      <button type="button" data-tab="live" class="mobile-nav-btn is-active">
+    <div class="grid grid-cols-3 h-14 max-w-md mx-auto">
+      <button type="button" data-group="pms" class="mobile-nav-btn is-active">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span>住客登记</span>
+      </button>
+      <button type="button" data-group="ops" class="mobile-nav-btn">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-        <span>每日经营</span>
+        <span>经营看板</span>
       </button>
-      <button type="button" data-tab="expense" class="mobile-nav-btn">
+      <button type="button" data-group="fin" class="mobile-nav-btn">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        <span>利润表</span>
-      </button>
-      <button type="button" data-tab="cost" class="mobile-nav-btn">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-        <span>成本底盘</span>
-      </button>
-      <button type="button" data-tab="guide" class="mobile-nav-btn">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-        <span>使用词典</span>
+        <span>财务利润</span>
       </button>
     </div>
   </nav>
 
   <!-- 全局共享右上角「更多」下拉菜单 -->
-  <div id="moreMenuPanel" class="hidden fixed top-14 right-3.5 lg:top-16 lg:right-8 z-50 w-48 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg py-1.5 text-xs">
+  <div id="moreMenuPanel" class="hidden fixed top-14 right-3.5 lg:top-16 lg:right-8 z-50 w-52 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg py-1.5 text-xs">
     <button id="cloudMenuBtn" type="button" class="w-full px-3.5 py-2 text-left hover:bg-[var(--secondary)] text-[var(--foreground)] flex items-center justify-between cursor-pointer">
       <span>云端多端同步设置</span>
       <span class="text-[10px] text-[var(--muted-foreground)]">Supabase</span>
     </button>
     <div class="my-1 border-t border-[var(--border)]"></div>
     <button id="exportBtn" type="button" class="w-full px-3.5 py-2 text-left hover:bg-[var(--secondary)] text-[var(--foreground)] flex items-center justify-between cursor-pointer">
-      <span>导出配置 (JSON)</span>
+      <span>导出全量备份 (JSON)</span>
     </button>
     <label class="w-full px-3.5 py-2 text-left hover:bg-[var(--secondary)] text-[var(--foreground)] flex items-center justify-between cursor-pointer">
-      <span>导入配置 (JSON)</span>
+      <span>导入全量备份 (JSON)</span>
       <input id="importInp" type="file" accept=".json" class="hidden" />
     </label>
     <button id="printMenuBtn" type="button" class="w-full px-3.5 py-2 text-left hover:bg-[var(--secondary)] text-[var(--foreground)] flex items-center justify-between cursor-pointer">
@@ -408,6 +413,121 @@
     <button id="resetBtn" type="button" class="w-full px-3.5 py-2 text-left hover:bg-[var(--error)]/10 text-[var(--error)] flex items-center justify-between cursor-pointer">
       <span>重置默认数据</span>
     </button>
+  </div>
+
+  <!-- 全局「新增 / 编辑预订」弹窗（手机端自适应 + 防撞单校验） -->
+  <div id="bookingModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl p-5 max-h-[92vh] overflow-y-auto space-y-4 text-xs">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 id="bkModalTitle" class="text-sm font-semibold text-[var(--foreground)]">新增住客预订</h3>
+          <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5">录入后自动按入住夜拆分，实时联动经营看板预警与 USALI 损益表</p>
+        </div>
+        <button id="bkModalClose" type="button" class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <input id="bk-id" type="hidden" value="" />
+      <div class="grid grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="text-[11px] text-[var(--muted-foreground)]">客人姓名 *</span>
+          <input id="bk-guest" type="text" placeholder="如：林先生" class="w-full h-9 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[11px] text-[var(--muted-foreground)]">手机号</span>
+          <input id="bk-phone" type="text" placeholder="138xxxx" class="w-full h-9 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] num" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[11px] text-[var(--muted-foreground)]">入住房号 *</span>
+          <select id="bk-room" class="w-full h-9 px-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-medium"></select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[11px] text-[var(--muted-foreground)]">预订渠道</span>
+          <select id="bk-channel" class="w-full h-9 px-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+            <option value="携程">携程</option>
+            <option value="微信直客">微信直客</option>
+            <option value="小红书">小红书</option>
+            <option value="美团/飞猪">美团/飞猪</option>
+            <option value="老客复购">老客复购</option>
+            <option value="其他">其他</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[11px] text-[var(--muted-foreground)]">入住日期 *</span>
+          <input id="bk-in" type="date" class="w-full h-9 px-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] num" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[11px] text-[var(--muted-foreground)]">离店日期 *</span>
+          <input id="bk-out" type="date" class="w-full h-9 px-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] num" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[11px] text-[var(--muted-foreground)]">到手房费合计 (元) *</span>
+          <input id="bk-net" type="number" min="0" step="10" placeholder="如 1520" class="w-full h-9 px-3 text-right rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] num font-semibold" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[11px] text-[var(--muted-foreground)]">附加消费 (私房菜/伴手礼)</span>
+          <input id="bk-extra" type="number" min="0" step="10" value="0" placeholder="0" class="w-full h-9 px-3 text-right rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] num" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[11px] text-[var(--muted-foreground)]">收款状态</span>
+          <select id="bk-pay" class="w-full h-9 px-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+            <option value="待收款">待收款</option>
+            <option value="已收定金">已收定金</option>
+            <option value="已结清">已结清</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[11px] text-[var(--muted-foreground)]">订单状态</span>
+          <select id="bk-status" class="w-full h-9 px-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+            <option value="已预订">已预订</option>
+            <option value="已入住">已入住</option>
+            <option value="已离店">已离店</option>
+            <option value="已取消">已取消</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1 col-span-2">
+          <span class="text-[11px] text-[var(--muted-foreground)]">备注（到店船班、忌口、加床等）</span>
+          <input id="bk-note" type="text" placeholder="如：上午船班到岛，需码头接站" class="w-full h-9 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+        </label>
+      </div>
+
+      <!-- 实时自动计算晚数与日均到手价 -->
+      <div id="bk-calc-bar" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[var(--background)] text-xs">
+        <span class="text-[var(--muted-foreground)]">入住时长：<strong id="bk-nights-lbl" class="text-[var(--foreground)] num">1 晚</strong></span>
+        <span class="text-[var(--muted-foreground)]">折合日均到手：<strong id="bk-adr-lbl" class="text-[var(--success)] num">¥0 / 晚</strong></span>
+      </div>
+
+      <div id="bkModalErr" class="hidden px-3.5 py-2.5 rounded-xl bg-[var(--error)]/10 text-[var(--error)] font-medium leading-relaxed"></div>
+
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button id="bkDeleteBtn" type="button" class="hidden btn-ghost-danger rounded-full">删除此单</button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button id="bkCancelBtn" type="button" class="btn-ghost rounded-full">取消</button>
+          <button id="bkSaveBtn" type="button" class="h-9 px-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">保存预订</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 设置 6 间房名弹窗 -->
+  <div id="roomModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-xl p-5 space-y-4 text-xs">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-semibold text-[var(--foreground)]">自定义 6 间客房名称</h3>
+          <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5">修改后同步更新房态日历、工作台与预订选项</p>
+        </div>
+        <button id="roomModalClose" type="button" class="p-1 rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="roomModalFields" class="space-y-2.5"></div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="roomCancelBtn" type="button" class="btn-ghost rounded-full">取消</button>
+        <button id="roomSaveBtn" type="button" class="h-9 px-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">保存房名</button>
+      </div>
+    </div>
   </div>
 
   <!-- Supabase 云端多端同步 & 口令解锁弹窗 -->
@@ -497,8 +617,8 @@
   <div id="mobileBackdrop" class="hidden fixed inset-0 z-30 bg-black/30 backdrop-blur-[1px] lg:hidden"></div>
 
   <div class="w-full flex flex-col lg:flex-row overflow-x-clip">
-    <!-- 左侧固定侧边栏 -->
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-60 -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:self-start lg:h-screen bg-[var(--card)] border-r border-[var(--border)] flex flex-col justify-between transition-transform duration-200 shrink-0">
+    <!-- 左侧固定侧边栏（3 大核心模块分组 + 暖调背景 #FCFBF9） -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-60 -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:self-start lg:h-screen bg-[var(--sidebar-bg,var(--card))] border-r border-[var(--border)] flex flex-col justify-between transition-transform duration-200 shrink-0">
       <div class="overflow-y-auto flex-1">
         <!-- 品牌区 -->
         <div class="px-5 py-5 border-b border-[var(--border)] flex items-center justify-between">
@@ -506,7 +626,7 @@
             <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-sm font-semibold tracking-tight shrink-0">海</div>
             <div>
               <div class="text-sm font-semibold tracking-tight leading-tight">海春暖院</div>
-              <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">经营财务看板</div>
+              <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">住客 · 经营 · 财务一体</div>
             </div>
           </div>
           <button id="mobileCloseBtn" type="button" aria-label="关闭菜单" class="lg:hidden p-1 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
@@ -514,49 +634,60 @@
           </button>
         </div>
 
-        <!-- 两组导航 -->
-        <nav class="p-3 space-y-5" role="tablist">
-          <div class="space-y-1">
-            <div class="px-3 pb-1 text-[11px] font-medium tracking-wider text-[var(--muted-foreground)] uppercase">实时经营</div>
+        <!-- 3 大模块清晰分组导航 -->
+        <nav class="p-3 space-y-4" role="tablist">
+          <!-- 一、住客登记 -->
+          <div class="space-y-0.5">
+            <div class="px-3 pb-1 text-[11px] font-medium tracking-wider text-[var(--muted-foreground)]">住客登记</div>
+            <button data-tab="pms-desk" class="tab-btn">
+              <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              <span>今日工作台</span>
+            </button>
+            <button data-tab="pms-cal" class="tab-btn">
+              <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <span>房态日历</span>
+            </button>
+            <button data-tab="pms-list" class="tab-btn">
+              <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              <span>预订列表</span>
+            </button>
+          </div>
+
+          <!-- 二、经营看板 -->
+          <div class="border-t border-[var(--border)] pt-3.5 space-y-0.5">
+            <div class="px-3 pb-1 text-[11px] font-medium tracking-wider text-[var(--muted-foreground)]">经营看板</div>
             <button data-tab="live" class="tab-btn">
               <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
               <span>每日经营与调价</span>
             </button>
-            <button data-tab="expense" class="tab-btn">
-              <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              <span>财务收支与利润表</span>
+            <button data-tab="pricing" class="tab-btn">
+              <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+              <span>定价与情景测算</span>
+            </button>
+            <button data-tab="ctrip" class="tab-btn">
+              <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              <span>携程历史复盘</span>
             </button>
           </div>
 
-          <div class="border-t border-[var(--border)] pt-4 space-y-1">
-            <div class="px-3 pb-1 text-[11px] font-medium tracking-wider text-[var(--muted-foreground)] uppercase">底盘与历史</div>
+          <!-- 三、财务收支与利润 -->
+          <div class="border-t border-[var(--border)] pt-3.5 space-y-0.5">
+            <div class="px-3 pb-1 text-[11px] font-medium tracking-wider text-[var(--muted-foreground)]">财务收支与利润</div>
+            <button data-tab="expense" class="tab-btn">
+              <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>财务收支与 USALI</span>
+            </button>
             <button data-tab="cost" class="tab-btn">
               <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
               <span>成本底盘（变动+固定）</span>
             </button>
-            <button data-tab="sandbox" class="tab-btn">
+            <button data-tab="plan" class="tab-btn">
               <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-              <span>保本与分月沙盘</span>
-            </button>
-            <button data-tab="season" class="tab-btn">
-              <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
-              <span>淡旺季对比</span>
-            </button>
-            <button data-tab="budget27" class="tab-btn">
-              <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              <span>2027年度预算</span>
-            </button>
-            <button data-tab="matrix" class="tab-btn">
-              <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-              <span>房价×营收情景</span>
-            </button>
-            <button data-tab="ctrip" class="tab-btn">
-              <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-              <span>携程历史数据</span>
+              <span>预算与保本沙盘</span>
             </button>
           </div>
-          <div class="my-2 border-t border-[var(--border)]"></div>
-          <div class="space-y-0.5">
+
+          <div class="border-t border-[var(--border)] pt-2.5">
             <button data-tab="guide" class="tab-btn">
               <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
               <span>使用说明与词典</span>
@@ -566,7 +697,7 @@
       </div>
 
       <!-- 侧边栏底部精简状态提示 -->
-      <div class="px-4 py-3 border-t border-[var(--border)] bg-[var(--card)]">
+      <div class="px-4 py-3 border-t border-[var(--border)] bg-[var(--sidebar-bg,var(--card))]">
         <div class="text-[11px] text-[var(--muted-foreground)]">东极岛 · 庙子湖 · 6 间客房</div>
         <div id="sidebarSyncHint" class="text-[11px] text-[var(--muted-foreground)]/80 mt-0.5">所有修改自动保存至本机</div>
       </div>
@@ -575,15 +706,18 @@
     <!-- 右侧主画布 -->
     <main class="flex-1 min-w-0 p-3.5 pb-24 sm:p-6 sm:pb-24 lg:p-8 lg:pb-10">
       <div class="max-w-6xl mx-auto space-y-5 sm:space-y-6">
-        <!-- 主画布精简页头（右上角含「更多 ▾」菜单） -->
+        <!-- 主画布精简页头（右上角含 +新增预订 / 保存 / 云同步 / 更多 ▾） -->
         <div class="flex items-start justify-between gap-3 pb-1">
           <div class="min-w-0">
-            <h1 id="pageTitle" class="text-xl sm:text-2xl font-semibold tracking-tight">每日经营与调价</h1>
-            <p id="pageSubtitle" class="text-xs text-[var(--muted-foreground)]/80 mt-1">逐日录入营收与售出间数，自动触发智能预警与动态调价测算</p>
+            <h1 id="pageTitle" class="text-xl sm:text-2xl font-semibold tracking-tight">今日工作台</h1>
+            <p id="pageSubtitle" class="text-xs text-[var(--muted-foreground)]/80 mt-1">前台入住离店一键办理，录单自动驱动经营看板预警与 USALI 损益表</p>
           </div>
           <div class="hidden lg:flex items-center gap-2 shrink-0">
-            <span class="text-xs text-[var(--muted-foreground)]/80 mr-1">东极岛 · 庙子湖 · 6 间客房</span>
-            <button id="saveNowBtnDesktop" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+            <button id="addBookingBtnDesktop" type="button" class="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-medium rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              <span>新增预订</span>
+            </button>
+            <button id="saveNowBtnDesktop" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full border border-[var(--border)]/80 bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
               <span>保存</span>
             </button>
@@ -595,6 +729,219 @@
             </button>
           </div>
         </div>
+
+        <!-- 移动端二级子页面横向胶囊条 (< lg) -->
+        <div id="mobileSubNav" class="lg:hidden flex items-center gap-1.5 overflow-x-auto pb-0.5 -mt-2"></div>
+
+        <!-- 「定价与情景测算」二级胶囊切换条（切换淡旺季对比 / 房价×营收情景） -->
+        <div id="pricing-sub-nav" class="hidden inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs">
+          <button id="pricing-subbtn-season" type="button" class="px-3.5 py-1.5 rounded-full font-medium cursor-pointer transition">淡旺季对比</button>
+          <button id="pricing-subbtn-matrix" type="button" class="px-3.5 py-1.5 rounded-full font-medium cursor-pointer transition">房价×营收情景</button>
+        </div>
+
+        <!-- 「预算与保本沙盘」二级胶囊切换条（切换保本与分月沙盘 / 2027年度预算） -->
+        <div id="plan-sub-nav" class="hidden inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs">
+          <button id="plan-subbtn-sandbox" type="button" class="px-3.5 py-1.5 rounded-full font-medium cursor-pointer transition">保本与分月沙盘</button>
+          <button id="plan-subbtn-budget27" type="button" class="px-3.5 py-1.5 rounded-full font-medium cursor-pointer transition">2027年度预算</button>
+        </div>
+
+    <!-- ==================== MODULE 1-A: 今日工作台（默认首页） ==================== -->
+    <section id="tab-pms-desk" class="space-y-6">
+      <!-- 超过 15 天未导出全量备份的轻量暖灰提醒条 -->
+      <div id="pmsBackupBanner" class="hidden flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-2xl bg-[var(--secondary)] text-xs text-[var(--muted-foreground)]">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="status-dot bg-[var(--warning)]"></span>
+          <span id="pmsBackupText" class="truncate">距上次导出全量备份已超过 15 天，建议导出 JSON 文件留底以防浏览器清理缓存。</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="pmsBackupNowBtn" type="button" class="px-3 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] font-medium hover:bg-[var(--background)] cursor-pointer">立即导出备份</button>
+          <button id="pmsBackupDismissBtn" type="button" class="btn-ghost rounded-full">稍后</button>
+        </div>
+      </div>
+
+      <!-- 首屏深暖炭黑 Hero 概览卡：今日入住 / 今日离店 / 今日在店 / 本月已确认营收 -->
+      <div class="hero-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              <h2 class="text-sm font-semibold tracking-tight text-white">今日前台概览</h2>
+              <span id="pms-today-date" class="px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] text-stone-300 num">—</span>
+            </div>
+            <p class="text-xs text-stone-400 mt-1">海春暖院 · 庙子湖 6 间客房（听风 / 听潮 / 听雨 / 见山 / 见海 / 见云）</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <button id="pmsDeskAddBtn" type="button" class="inline-flex items-center gap-1.5 h-8 px-4 rounded-full bg-amber-300/95 text-stone-950 font-semibold hover:bg-amber-200 cursor-pointer">+ 新增预订</button>
+            <button id="pmsDeskGoCalBtn" type="button" class="hero-ctrl h-8 px-3 text-xs hover:bg-white/15 cursor-pointer">查看房态日历 →</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+          <div class="hero-tile">
+            <div class="text-xs text-stone-400">今日入住</div>
+            <div id="pms-k-in" class="kpi-num num mt-1.5 text-white">0 间</div>
+            <div id="pms-k-in-sub" class="text-[11px] text-stone-400 mt-1">待办理 0 间</div>
+          </div>
+          <div class="hero-tile">
+            <div class="text-xs text-stone-400">今日离店</div>
+            <div id="pms-k-out" class="kpi-num num mt-1.5 text-white">0 间</div>
+            <div id="pms-k-out-sub" class="text-[11px] text-stone-400 mt-1">待退房 0 间</div>
+          </div>
+          <div class="hero-tile">
+            <div class="text-xs text-stone-400">今日在店</div>
+            <div id="pms-k-stay" class="kpi-num num mt-1.5 text-amber-300">0 / 6 间</div>
+            <div id="pms-k-stay-sub" class="text-[11px] text-stone-400 mt-1">今日空房 6 间</div>
+          </div>
+          <div class="hero-tile">
+            <div class="text-xs text-stone-400">本月已确认到手营收</div>
+            <div id="pms-k-mrev" class="kpi-num num mt-1.5 text-[var(--success)]">¥0</div>
+            <div id="pms-k-mnights" class="text-[11px] text-stone-400 mt-1 num">共 0 间夜 · 已同步经营看板</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 今晚 6 间房态速览条 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            <h2 class="text-sm font-semibold tracking-tight">今晚 6 间房态速览</h2>
+          </div>
+          <span class="text-[11px] text-[var(--muted-foreground)]/80">点击空房直接预订，点击已占房查看或编辑</span>
+        </div>
+        <div id="pms-tonight-rooms" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs"></div>
+      </div>
+
+      <!-- 今日入住 + 今日离店 并排卡片 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="status-dot bg-[var(--success)]"></span>
+              <h2 class="text-sm font-semibold tracking-tight">今日入住</h2>
+            </div>
+            <span id="pms-in-badge" class="text-[11px] text-[var(--muted-foreground)] num">0 单</span>
+          </div>
+          <div id="pms-in-list" class="space-y-2.5 text-xs"></div>
+        </div>
+
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="status-dot bg-[var(--warning)]"></span>
+              <h2 class="text-sm font-semibold tracking-tight">今日离店</h2>
+            </div>
+            <span id="pms-out-badge" class="text-[11px] text-[var(--muted-foreground)] num">0 单</span>
+          </div>
+          <div id="pms-out-list" class="space-y-2.5 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- 未来 7 天待入住 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-stone-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <h2 class="text-sm font-semibold tracking-tight">未来 7 天待入住</h2>
+          </div>
+          <span id="pms-up-badge" class="text-[11px] text-[var(--muted-foreground)] num">0 单</span>
+        </div>
+        <div id="pms-up-list" class="space-y-2.5 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 1-B: 房态日历 ==================== -->
+    <section id="tab-pms-cal" class="hidden space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div>
+            <h2 class="text-sm font-semibold tracking-tight">房态排房日历</h2>
+            <p class="text-xs text-[var(--muted-foreground)]/80 mt-0.5">同房号重叠日期自动拦截；点击空白格直接新增预订，点击色块编辑订单</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <div class="inline-flex p-0.5 rounded-full bg-[var(--background)] border border-[var(--border)]/70">
+              <button id="cal-mode-month" type="button" class="px-3 py-1 rounded-full cursor-pointer font-medium">整月</button>
+              <button id="cal-mode-2w" type="button" class="px-3 py-1 rounded-full cursor-pointer font-medium">双周</button>
+            </div>
+            <div class="inline-flex items-center gap-1 bg-[var(--background)] rounded-full px-1 py-0.5">
+              <button id="cal-prev" type="button" class="px-2 py-1 rounded-full hover:bg-[var(--secondary)] cursor-pointer">‹</button>
+              <span id="cal-range-lbl" class="px-2 font-semibold num text-[var(--foreground)] whitespace-nowrap">—</span>
+              <button id="cal-next" type="button" class="px-2 py-1 rounded-full hover:bg-[var(--secondary)] cursor-pointer">›</button>
+            </div>
+            <button id="cal-today" type="button" class="btn-ghost rounded-full">回到今天</button>
+            <button id="cal-room-cfg" type="button" class="px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] font-medium cursor-pointer">设置房名</button>
+          </div>
+        </div>
+
+        <!-- 低饱和图例 -->
+        <div class="flex flex-wrap items-center gap-4 text-[11px] text-[var(--muted-foreground)]">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-100 border border-amber-300/80 inline-block"></span>已预订（待到店）</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-stone-800 inline-block"></span>已入住（在店）</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-stone-200 inline-block"></span>已离店</span>
+          <span class="text-[var(--muted-foreground)]/70">「已取消」不占房 · 左右滑动查看全部日期</span>
+        </div>
+
+        <!-- 6 间房 × 日期矩阵 -->
+        <div class="overflow-x-auto rounded-xl border border-[var(--border)]/70">
+          <table id="cal-table" class="cal-grid w-full text-xs border-collapse"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 1-C: 预订列表 ==================== -->
+    <section id="tab-pms-list" class="hidden space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div>
+            <h2 class="text-sm font-semibold tracking-tight">全部住客预订</h2>
+            <p id="pms-list-summary" class="text-xs text-[var(--muted-foreground)]/80 mt-0.5">按入住日期倒序排列，所有有效订单实时汇总至经营看板与 USALI 损益表</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button id="pmsClearSampleBtn" type="button" class="hidden btn-ghost-danger rounded-full">清空示例订单</button>
+            <button id="pmsListAddBtn" type="button" class="h-8 px-4 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">+ 新增预订</button>
+          </div>
+        </div>
+
+        <!-- 搜索与筛选条 -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 p-3 rounded-2xl bg-[var(--background)] text-xs">
+          <input id="pms-search" type="text" placeholder="搜索客人姓名、手机号或备注..." class="sm:col-span-5 h-9 px-3 rounded-xl bg-[var(--card)] border border-[var(--border)]/80" />
+          <select id="pms-filter-status" class="sm:col-span-3 h-9 px-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]/80 font-medium">
+            <option value="全部">全部状态</option>
+            <option value="已预订">已预订</option>
+            <option value="已入住">已入住</option>
+            <option value="已离店">已离店</option>
+            <option value="已取消">已取消</option>
+          </select>
+          <select id="pms-filter-channel" class="sm:col-span-4 h-9 px-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)]/80 font-medium">
+            <option value="全部">全部渠道</option>
+            <option value="携程">携程</option>
+            <option value="微信直客">微信直客</option>
+            <option value="小红书">小红书</option>
+            <option value="美团/飞猪">美团/飞猪</option>
+            <option value="老客复购">老客复购</option>
+            <option value="其他">其他</option>
+          </select>
+        </div>
+
+        <!-- 预订明细表 -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse min-w-[820px]">
+            <thead>
+              <tr>
+                <th class="text-left">客人 / 房号</th>
+                <th class="text-left">入离日期</th>
+                <th class="text-center">渠道</th>
+                <th class="text-right">到手房费</th>
+                <th class="text-right">附加消费</th>
+                <th class="text-center">收款 / 状态</th>
+                <th class="text-right">快捷操作</th>
+              </tr>
+            </thead>
+            <tbody id="pms-list-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
     <!-- ==================== TAB 3: 成本底盘（变动+固定） ==================== -->
     <section id="tab-cost" class="space-y-5">
@@ -1272,7 +1619,16 @@
             </div>
             <div class="flex flex-wrap items-center gap-2 text-xs">
               <label class="hero-ctrl inline-flex items-center gap-1.5 h-8 px-3">
-                <span class="text-slate-300">月份</span>
+                <span class="text-stone-300">年份</span>
+                <select id="lv-year" class="num font-semibold bg-transparent text-white outline-none cursor-pointer">
+                  <option value="2025">2025年</option>
+                  <option value="2026">2026年</option>
+                  <option value="2027">2027年</option>
+                  <option value="2028">2028年</option>
+                </select>
+              </label>
+              <label class="hero-ctrl inline-flex items-center gap-1.5 h-8 px-3">
+                <span class="text-stone-300">月份</span>
                 <select id="lv-month" class="num font-semibold bg-transparent text-white outline-none cursor-pointer">
                   <option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option>
                   <option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option>
@@ -1281,10 +1637,10 @@
                 </select>
               </label>
               <label class="hero-ctrl inline-flex items-center gap-1.5 h-8 px-3">
-                <span class="text-slate-300">底价红线</span>
+                <span class="text-stone-300">底价红线</span>
                 <input id="lv-floor" type="number" min="0" step="10" class="w-16 h-6 num font-semibold text-right rounded-full px-2" />
               </label>
-              <span id="lv-marg-badge" class="px-3 py-1 rounded-full bg-white/10 text-[11px] text-slate-300 num">全成本 ¥0/间夜</span>
+              <span id="lv-marg-badge" class="px-3 py-1 rounded-full bg-white/10 text-[11px] text-stone-300 num">全成本 ¥0/间夜</span>
             </div>
           </div>
           <p id="lv-bud-ref" class="text-xs text-slate-400">读取自「保本与分月沙盘」当月预算</p>
@@ -1336,48 +1692,26 @@
         </div>
       </div>
 
-      <!-- 每日经营台账录入与明细 -->
+      <!-- 每日经营台账（由「住客登记」按入住夜自动聚合，支持点击查看当日订单） -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-start gap-2">
-            <svg class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
             <div>
-              <h2 class="text-sm font-semibold tracking-tight">每日经营台账</h2>
-              <p id="lv-ledger-hint" class="text-xs text-[var(--muted-foreground)]/80 mt-0.5">共 6 间房，录入每日售出间数与到手营收，表格内数字可直接编辑</p>
+              <h2 class="text-sm font-semibold tracking-tight">每日经营台账（自动聚合）</h2>
+              <p id="lv-ledger-hint" class="text-xs text-[var(--muted-foreground)]/80 mt-0.5">由「住客登记」有效订单按入住夜自动拆分汇总，无需手工重复记营收；点击有单日期可展开明细</p>
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-1 text-xs">
-            <button id="lv-add-zero" type="button" class="btn-ghost rounded-full">+ 记一天空房</button>
-            <button id="lv-load-sample" type="button" class="btn-ghost rounded-full">载入示例</button>
-            <button id="lv-clear-month" type="button" class="btn-ghost-danger rounded-full">清空本月</button>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button id="lv-goto-cal" type="button" class="btn-ghost rounded-full">查看房态日历</button>
+            <button id="lv-quick-book" type="button" class="h-8 px-4 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">+ 新增预订</button>
           </div>
         </div>
 
-        <!-- 浅灰圆角快捷录入条（无外框，h-9 纯白控件，深炭黑胶囊主按钮） -->
-        <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-end gap-2.5 p-3.5 rounded-2xl bg-[var(--background)] text-xs">
-          <label class="flex flex-col gap-1 sm:w-24">
-            <span id="lv-in-day-lbl" class="text-[11px] text-[var(--muted-foreground)]">日期 (1~31日)</span>
-            <input id="lv-in-day" type="number" min="1" max="31" value="1" class="w-full h-9 text-right num font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-xl px-2.5" />
-          </label>
-          <label class="flex flex-col gap-1 sm:w-28">
-            <span class="text-[11px] text-[var(--muted-foreground)]">售出间数 (0~6)</span>
-            <input id="lv-in-rooms" type="number" min="0" max="6" step="1" value="4" class="w-full h-9 text-right num font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-xl px-2.5" />
-          </label>
-          <label class="flex flex-col gap-1 col-span-2 sm:col-span-1 sm:w-36">
-            <span class="text-[11px] text-[var(--muted-foreground)]">当日到手营收 (元)</span>
-            <input id="lv-in-rev" type="number" min="0" step="10" value="3000" class="w-full h-9 text-right num font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-xl px-2.5" />
-          </label>
-          <label class="flex flex-col gap-1 col-span-2 sm:flex-1 sm:min-w-[140px]">
-            <span class="text-[11px] text-[var(--muted-foreground)]">备注（可选）</span>
-            <input id="lv-in-note" type="text" placeholder="如：周末满房 / 台风停航" class="w-full h-9 bg-[var(--card)] border border-[var(--border)]/80 rounded-xl px-2.5" />
-          </label>
-          <button id="lv-add-day" type="button" class="col-span-2 w-full sm:w-auto h-9 px-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">录入 / 更新当天</button>
-        </div>
-
-        <!-- 漏录日期轻提示 -->
+        <!-- 漏录/空房提示 -->
         <div id="lv-missing-hint" class="hidden tint-amber px-3.5 py-2.5 text-xs text-[var(--warning)] font-medium"></div>
 
-        <!-- 每日台账明细表 -->
+        <!-- 每日台账明细表（自动聚合，点击日期展开订单） -->
         <div class="overflow-x-auto">
           <table class="w-full text-xs border-collapse min-w-[660px]">
             <thead>
@@ -1387,9 +1721,9 @@
                 <th class="text-right">当日出租率</th>
                 <th class="text-right">当日到手营收</th>
                 <th class="text-right">当日均价 ADR</th>
+                <th class="text-center">订单笔数</th>
                 <th class="text-center">状态</th>
-                <th class="text-left">备注</th>
-                <th class="text-center">操作</th>
+                <th class="text-right">明细</th>
               </tr>
             </thead>
             <tbody id="lv-daily-body"></tbody>
@@ -1557,11 +1891,20 @@
               <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <h2 class="text-sm font-semibold tracking-tight text-white">核心经营指标</h2>
             </div>
-            <p class="text-xs text-slate-400 mt-0.5">联动每日台账、日常流水与年装修折旧，按含房租 USALI 口径核算</p>
+            <p class="text-xs text-stone-400 mt-0.5">客房房费与订单附加消费自动联动「住客登记」，叠加日常流水与年折旧按 USALI 口径核算</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <label class="hero-ctrl inline-flex items-center gap-1.5 h-8 px-3">
-              <span class="text-slate-300">月份</span>
+              <span class="text-stone-300">年份</span>
+              <select id="exp-year" class="num font-semibold bg-transparent text-white outline-none cursor-pointer">
+                <option value="2025">2025年</option>
+                <option value="2026">2026年</option>
+                <option value="2027">2027年</option>
+                <option value="2028">2028年</option>
+              </select>
+            </label>
+            <label class="hero-ctrl inline-flex items-center gap-1.5 h-8 px-3">
+              <span class="text-stone-300">月份</span>
               <select id="exp-month" class="num font-semibold bg-transparent text-white outline-none cursor-pointer">
                 <option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option>
                 <option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option>
@@ -1734,17 +2077,17 @@
     <!-- ==================== TAB 9: 财务词典与使用说明 ==================== -->
     <section id="tab-guide" class="hidden space-y-5">
       <!-- 板块 A：第一次使用？4 步快速上手（新手引导卡片） -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-semibold tracking-tight">4 步快速上手</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">前两步开店/换季设好底盘，平时每天只需花 1 分钟记账，所有财报与预警全自动跑通</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">前两步开店/换季设好底盘，平时只需在前台录一单，后台预警与 USALI 损益表全自动联动</p>
           </div>
           <span class="px-2 py-0.5 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] text-[11px] font-medium">新手引导</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-3">
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-3">
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
@@ -1753,12 +2096,12 @@
                 </span>
                 <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] text-[10px]">低频</span>
               </div>
-              <p class="text-[var(--muted-foreground)] leading-relaxed">进入「成本底盘（变动+固定）」，核对单房耗材/水电参数，并切换到「固定成本明细」填好房租、人工等月/年固定支出。</p>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">在「财务收支与利润 → 成本底盘」核对单间夜变动成本与房租/人工固定成本，并在「房态日历 → 设置房名」核对 6 间房名称。</p>
             </div>
-            <button type="button" data-goto="cost" class="guide-jump self-start px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">去核对成本底盘 →</button>
+            <button type="button" data-goto="cost" class="guide-jump self-start px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">去核对成本底盘 →</button>
           </div>
 
-          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-3">
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-3">
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
@@ -1767,123 +2110,123 @@
                 </span>
                 <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] text-[10px]">年初 / 换季</span>
               </div>
-              <p class="text-[var(--muted-foreground)] leading-relaxed">进入「保本与分月沙盘」，确认 1–12 月的目标出租率与均价；如需核算建店回本进度，填入「年装修折旧」。</p>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">进入「预算与保本沙盘」，确认 1–12 月的目标出租率、均价与 2027 年度预算；如需核算建店回本，填入「年装修折旧」。</p>
             </div>
-            <button type="button" data-goto="sandbox" class="guide-jump self-start px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">去设分月目标 →</button>
+            <button type="button" data-goto="plan" class="guide-jump self-start px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">去设分月目标 →</button>
           </div>
 
-          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-3">
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-3">
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
                   <span class="w-5 h-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-[11px] font-bold shrink-0">3</span>
-                  每天记账
+                  前台录单 + 记支出
                 </span>
                 <span class="px-1.5 py-0.5 rounded bg-[var(--success)]/12 text-[var(--success)] text-[10px] font-medium">高频 · 1 分钟</span>
               </div>
-              <p class="text-[var(--muted-foreground)] leading-relaxed">在「每日经营与调价」录当天售出间数和到手营收（空房日点「+ 记一天空房」）；有采购、缴费或私房菜入账，在「财务收支与利润表」记一笔流水。</p>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">接单后在「住客登记（工作台/房态日历）」录入住客订单（自动防撞单），客房营收与附加消费自动流向全站；采购、工资与杂费在「财务收支与 USALI」记一笔支出。</p>
             </div>
-            <button type="button" data-goto="live" class="guide-jump self-start px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">前往每日经营 →</button>
+            <button type="button" data-goto="pms-desk" class="guide-jump self-start px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">前往今日工作台 →</button>
           </div>
 
-          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-3">
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-3">
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
                   <span class="w-5 h-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-[11px] font-bold shrink-0">4</span>
-                  看预警与复盘
+                  看预警与 USALI 复盘
                 </span>
                 <span class="px-1.5 py-0.5 rounded bg-[var(--warning)]/12 text-[var(--warning)] text-[10px] font-medium">随时 / 月底</span>
               </div>
-              <p class="text-[var(--muted-foreground)] leading-relaxed">平时看「每日经营与调价」顶部红/黄/绿预警和调价滑块；月底在「财务收支与利润表」核对 USALI 损益表，点右上角「更多 ▾」打印 PDF 并<strong>导出 JSON 备份</strong>。</p>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">平时看「经营看板 → 每日经营与调价」红/黄/绿预警与调价滑块；月底在「财务收支与 USALI」核对损益表，点右上角「更多 ▾」打印 PDF 并<strong>导出全量备份 (JSON)</strong>。</p>
             </div>
-            <button type="button" data-goto="expense" class="guide-jump self-start px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">查看 USALI 财报 →</button>
+            <button type="button" data-goto="expense" class="guide-jump self-start px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">查看 USALI 财报 →</button>
           </div>
         </div>
       </div>
 
       <!-- 板块 B：全看板数据勾稽关系（改哪里 → 联动哪里？） -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl space-y-3.5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-semibold tracking-tight">全看板数据勾稽</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">一处录入、全站联动，4 条主干数据链确保成本、预算、日常台账与 USALI 损益表严丝合缝</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">住客登记是全站唯一客房营收源头，4 条主干数据链让前台排房、经营预警与 USALI 财报严丝合缝</p>
           </div>
-          <span class="text-[11px] text-[var(--muted-foreground)]">数据流向与勾稽对照表</span>
+          <span class="text-[11px] text-[var(--muted-foreground)]">三大核心模块数据流向表</span>
         </div>
 
         <div class="overflow-x-auto">
           <table class="w-full text-xs border-collapse min-w-[660px]">
             <thead>
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                <th class="text-left py-2 pr-2 font-medium w-[22%]">源头页面（修改这里）</th>
+                <th class="text-left py-2 pr-2 font-medium w-[22%]">源头页面（录入/修改这里）</th>
                 <th class="text-left py-2 px-2 font-medium w-[28%]">关键数据项</th>
-                <th class="text-left py-2 pl-2 font-medium">自动联动影响的页面与指标</th>
+                <th class="text-left py-2 pl-2 font-medium">自动联动影响的模块与指标</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[var(--border)]/60">
               <tr>
                 <td class="py-2.5 pr-2 font-semibold align-top">
-                  <span class="inline-block px-1.5 py-0.5 rounded bg-[var(--primary)]/10 text-[var(--primary)] text-[10px] mr-1">链 1</span>变动成本链
-                  <div class="text-[11px] font-normal text-[var(--muted-foreground)] mt-0.5">成本底盘（变动成本）</div>
+                  <span class="inline-block px-1.5 py-0.5 rounded bg-[var(--success)]/12 text-[var(--success)] text-[10px] mr-1">链 1</span>唯一客房营收源
+                  <div class="text-[11px] font-normal text-[var(--muted-foreground)] mt-0.5">模块 1 · 住客登记</div>
                 </td>
-                <td class="py-2.5 px-2 align-top font-medium text-[var(--foreground)]">单间夜边际变动成本（含水电增量）</td>
-                <td class="py-2.5 pl-2 align-top text-[var(--muted-foreground)] leading-relaxed">自动驱动：<strong class="text-[var(--foreground)]">淡旺季对比</strong>（边际贡献）、<strong class="text-[var(--foreground)]">2027年度预算</strong>（变动成本预算）、<strong class="text-[var(--foreground)]">保本与分月沙盘</strong>（保本点）、<strong class="text-[var(--foreground)]">房价×营收情景</strong>（净利与推荐价）、<strong class="text-[var(--foreground)]">每日经营与调价</strong>（累计毛利与调价盈亏平衡点）。</td>
+                <td class="py-2.5 px-2 align-top font-medium text-[var(--foreground)]">有效订单（非取消）按入住夜拆分间夜与到手房费 + 订单附加消费</td>
+                <td class="py-2.5 pl-2 align-top text-[var(--muted-foreground)] leading-relaxed">全自动驱动：<strong class="text-[var(--foreground)]">每日经营与调价</strong>（每日聚合台账、智能预警、四象限诊断、调价滑块）与 <strong class="text-[var(--foreground)]">财务收支与 USALI</strong>（客房业务收入、其他业务收入及顶部 OCC/ADR/RevPAR/GOPPAR 6 大指标）。</td>
               </tr>
               <tr>
                 <td class="py-2.5 pr-2 font-semibold align-top">
-                  <span class="inline-block px-1.5 py-0.5 rounded bg-[var(--primary)]/10 text-[var(--primary)] text-[10px] mr-1">链 2</span>固定成本链
-                  <div class="text-[11px] font-normal text-[var(--muted-foreground)] mt-0.5">成本底盘（固定成本）</div>
+                  <span class="inline-block px-1.5 py-0.5 rounded bg-[var(--primary)]/10 text-[var(--primary)] text-[10px] mr-1">链 2</span>变动成本链
+                  <div class="text-[11px] font-normal text-[var(--muted-foreground)] mt-0.5">模块 3 · 成本底盘（变动）</div>
                 </td>
-                <td class="py-2.5 px-2 align-top font-medium text-[var(--foreground)]">全年固定费用合计（月/年双向换算）</td>
-                <td class="py-2.5 pl-2 align-top text-[var(--muted-foreground)] leading-relaxed">自动同步：<strong class="text-[var(--foreground)]">2027年度预算</strong>（固定费用上限）、<strong class="text-[var(--foreground)]">保本与分月沙盘</strong>（固定费用与保本点）、<strong class="text-[var(--foreground)]">房价×营收情景</strong>（单房全成本与净利）、<strong class="text-[var(--foreground)]">财务收支与利润表</strong>（USALI 全年预算列与超支红线）。</td>
+                <td class="py-2.5 px-2 align-top font-medium text-[var(--foreground)]">单间夜变动成本（客房耗材、布草、早餐、水电单价）</td>
+                <td class="py-2.5 pl-2 align-top text-[var(--muted-foreground)] leading-relaxed">自动驱动：<strong class="text-[var(--foreground)]">定价与情景测算</strong>（淡旺季毛利与多档房价净利）、<strong class="text-[var(--foreground)]">预算与保本沙盘</strong>（保本点与 2027 变动预算）、<strong class="text-[var(--foreground)]">每日经营与调价</strong>（累计毛利贡献与调价盈亏平衡点）。</td>
               </tr>
               <tr>
                 <td class="py-2.5 pr-2 font-semibold align-top">
-                  <span class="inline-block px-1.5 py-0.5 rounded bg-[var(--primary)]/10 text-[var(--primary)] text-[10px] mr-1">链 3</span>预算目标与折旧链
-                  <div class="text-[11px] font-normal text-[var(--muted-foreground)] mt-0.5">保本与分月沙盘</div>
+                  <span class="inline-block px-1.5 py-0.5 rounded bg-[var(--primary)]/10 text-[var(--primary)] text-[10px] mr-1">链 3</span>固定成本与折旧链
+                  <div class="text-[11px] font-normal text-[var(--muted-foreground)] mt-0.5">模块 3 · 成本底盘 + 保本沙盘</div>
                 </td>
-                <td class="py-2.5 px-2 align-top font-medium text-[var(--foreground)]">1–12 月预算出租率/ADR + 年装修折旧（<code class="text-[11px] px-1 py-0.5 rounded bg-[var(--secondary)]">sbDepr</code>）</td>
-                <td class="py-2.5 pl-2 align-top text-[var(--muted-foreground)] leading-relaxed">自动流入：<strong class="text-[var(--foreground)]">每日经营与调价</strong>（对比当月进度、剩余追赶压力与四象限诊断）、<strong class="text-[var(--foreground)]">财务收支与利润表</strong>（USALI 损益表中的折旧摊销，月报自动按 <code class="text-[11px] px-1 py-0.5 rounded bg-[var(--secondary)]">÷12</code> 摊销）。</td>
+                <td class="py-2.5 px-2 align-top font-medium text-[var(--foreground)]">全年固定费用合计 + 1–12 月目标 + 年装修折旧</td>
+                <td class="py-2.5 pl-2 align-top text-[var(--muted-foreground)] leading-relaxed">自动同步：<strong class="text-[var(--foreground)]">每日经营与调价</strong>（当月预算目标与追赶进度）、<strong class="text-[var(--foreground)]">定价与情景测算</strong>（单房全成本与净利）、<strong class="text-[var(--foreground)]">财务收支与 USALI</strong>（2027 全年预算执行率、折旧摊销与超支红线）。</td>
               </tr>
               <tr>
                 <td class="py-2.5 pr-2 font-semibold align-top">
-                  <span class="inline-block px-1.5 py-0.5 rounded bg-[var(--success)]/12 text-[var(--success)] text-[10px] mr-1">链 4</span>日常流水与财报链
-                  <div class="text-[11px] font-normal text-[var(--muted-foreground)] mt-0.5">每日经营 + 财务收支</div>
+                  <span class="inline-block px-1.5 py-0.5 rounded bg-[var(--warning)]/14 text-[var(--warning)] text-[10px] mr-1">链 4</span>日常支出流水链
+                  <div class="text-[11px] font-normal text-[var(--muted-foreground)] mt-0.5">模块 3 · 财务收支与 USALI</div>
                 </td>
-                <td class="py-2.5 px-2 align-top font-medium text-[var(--foreground)]">每日售出间夜/客房到手营收 + 其他业务收入 + 各项支出流水</td>
-                <td class="py-2.5 pl-2 align-top text-[var(--muted-foreground)] leading-relaxed">自动汇总生成：<strong class="text-[var(--foreground)]">USALI 酒店标准损益表</strong>（营业收入 → 部门利润 → GOP → 净利润 / 现金结余）以及顶部 6 大酒店指标（OCC / ADR / RevPAR / GOPPAR / GOP 率 / 现金净结余）。</td>
+                <td class="py-2.5 px-2 align-top font-medium text-[var(--foreground)]">部门直接成本 6 项 + 销售/管理固定费用 + CapEx + 零散其他收入</td>
+                <td class="py-2.5 pl-2 align-top text-[var(--muted-foreground)] leading-relaxed">与链 1 客房收入自动合并生成 <strong class="text-[var(--foreground)]">USALI 酒店标准损益表</strong>（营业收入 → 部门利润 → 含房租 GOP → 净利润 / 实际现金净结余），避免前台与财务两头重复记账。</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div class="px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[11px] text-[var(--muted-foreground)]">
-          <span class="font-semibold text-[var(--foreground)]">附注：</span>「携程历史数据」为 2025 / 2026 历史实测参考，不直接覆盖实时流水，用于辅助校准淡旺季定价与年度目标。
+        <div class="px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[11px] text-[var(--muted-foreground)]">
+          <span class="font-semibold text-[var(--foreground)]">附注：</span>「携程历史复盘」为 2025 / 2026 历史实测参考，不覆盖实时订单与流水，用于辅助校准淡旺季定价与年度目标。
         </div>
       </div>
 
       <!-- 板块 C：3 条高频答疑与避坑提醒 -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl space-y-3.5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-3.5">
         <div>
           <h2 class="text-sm font-semibold tracking-tight">高频答疑与避坑</h2>
           <p class="text-xs text-[var(--muted-foreground)] mt-0.5">日常使用中最容易产生疑问的 3 个口径与备份要点，提前避坑</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-          <div class="p-3.5 rounded-lg bg-[var(--secondary)]/55 border border-[var(--border)] space-y-1.5">
-            <div class="font-semibold text-[var(--foreground)]">1. 为什么月中两页的「出租率」数字不一样？</div>
-            <p class="text-[var(--muted-foreground)] leading-relaxed">「每日经营与调价」按<strong class="text-[var(--foreground)]">实际已录天数</strong>算（反映截至目前的真实卖房节奏）；「财务收支与利润表」按<strong class="text-[var(--foreground)]">整月总天数</strong>算（财务标准 OCC 口径）。月底录满整月后两边完全一致。</p>
+          <div class="p-3.5 rounded-xl bg-[var(--secondary)]/55 border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">1. 为什么跨月连住订单在两页数字很准？</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">系统按<strong class="text-[var(--foreground)]">「入住夜」逐晚拆分</strong>（如 7/31 入住、8/2 离店共 2 晚，7/31 计入 7 月 1 间夜、8/1 计入 8 月 1 间夜，房费均摊到每晚），经营看板与 USALI 损益表严格同源；月中出租率差异仅因经营看板按截至当前跨度算、财报按整月天数算。</p>
           </div>
 
-          <div class="p-3.5 rounded-lg bg-[var(--warning)]/8 border border-[var(--warning)]/25 space-y-1.5">
+          <div class="p-3.5 rounded-xl bg-[var(--warning)]/8 border border-[var(--warning)]/25 space-y-1.5">
             <div class="font-semibold text-[var(--foreground)]">2. 为什么大额房租 / 买空调当月看着像“亏损”？</div>
             <p class="text-[var(--muted-foreground)] leading-relaxed">买空调、庭院改造请记入<strong class="text-[var(--foreground)]">「资本性支出 (CapEx)」</strong>，它不会拉低当月 GOP 经营毛利，只在现金结余里扣减；一次性年付房租建议切换到「全年累计」视角看整体盈利。</p>
           </div>
 
-          <div class="p-3.5 rounded-lg bg-[var(--primary)]/6 border border-[var(--primary)]/20 space-y-1.5">
-            <div class="font-semibold text-[var(--foreground)]">3. 数据存在哪里？会丢吗？</div>
-            <p class="text-[var(--muted-foreground)] leading-relaxed">所有修改自动保存在当前浏览器的本机缓存中，<strong class="text-[var(--foreground)]">不上传云端</strong>。更换手机/电脑或清理浏览器缓存前，务必点击右上角「更多 ▾ → 导出配置 (JSON)」留底，在新设备点「导入配置」即可一键恢复。</p>
+          <div class="p-3.5 rounded-xl bg-[var(--primary)]/6 border border-[var(--primary)]/20 space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">3. 订单与账本存在哪里？如何防止丢失？</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">所有订单、房名、成本底盘与财务流水均自动保存在本机浏览器缓存中（亦可在「更多 ▾ → 云端多端同步」开启 Supabase 跨手机同步）。建议每 15 天在右上角「更多 ▾ → 导出全量备份 (JSON)」留底，换设备一键导入即可无损恢复。</p>
           </div>
         </div>
       </div>
@@ -2260,26 +2603,163 @@
     let sbOccScale = 100;
     let sbAdrDelta = 0;
 
-    const SAMPLE_DAILY_7 = [
-      { day: 1, rooms: 4, rev: 3040, note: "暑期开启" },
-      { day: 2, rooms: 5, rev: 3850, note: "周五小高峰" },
-      { day: 3, rooms: 5, rev: 3900, note: "周六近满房" },
-      { day: 4, rooms: 3, rev: 2280, note: "周日回落" },
-      { day: 5, rooms: 3, rev: 2250, note: "平日稳价" },
-      { day: 6, rooms: 2, rev: 1520, note: "平日" },
+    // ---------- 日期纯本地工具（杜绝 UTC 时区偏移） ----------
+    const TODAY_NOW = new Date();
+    const CUR_YEAR = TODAY_NOW.getFullYear();
+    const CUR_MONTH = TODAY_NOW.getMonth() + 1;
+    function fmtDateYMD(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+    function todayYMD() { return fmtDateYMD(new Date()); }
+    function parseYMD(str) {
+      const m = String(str || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return null;
+      return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    }
+    function addDaysYMD(str, delta) {
+      const d = parseYMD(str);
+      if (!d) return str;
+      d.setDate(d.getDate() + delta);
+      return fmtDateYMD(d);
+    }
+    function diffDaysYMD(a, b) {
+      const da = parseYMD(a), db = parseYMD(b);
+      if (!da || !db) return 0;
+      return Math.round((db.getTime() - da.getTime()) / 86400000);
+    }
+    function getDaysInMonth(y, m) {
+      return new Date(Number(y), Number(m), 0).getDate();
+    }
+    const WEEK_CN = ["日", "一", "二", "三", "四", "五", "六"];
+
+    // ---------- 模块 1：住客登记数据模型（海春暖院真实 6 间客房 + 订单） ----------
+    const DEFAULT_ROOMS = [
+      { id: "r1", name: "听风", desc: "1F · 两张1.5米床" },
+      { id: "r2", name: "听潮", desc: "1F · 两张1.5米床" },
+      { id: "r3", name: "听雨", desc: "1F · 1.8米床" },
+      { id: "r4", name: "见山", desc: "2F · 两张1.2米床" },
+      { id: "r5", name: "见海", desc: "2F · 1.8米床" },
+      { id: "r6", name: "见云", desc: "2F · 2米床·浴缸" },
     ];
+    let rooms = DEFAULT_ROOMS.map(x => ({ ...x }));
+    function getRoomName(roomId) {
+      const r = rooms.find(x => x.id === roomId);
+      return r ? r.name : (roomId || "未分房");
+    }
+    function normalizeBooking(b, fallbackId) {
+      if (!b || typeof b !== "object") return null;
+      const checkIn = String(b.checkIn || todayYMD()).slice(0, 10);
+      let checkOut = String(b.checkOut || addDaysYMD(checkIn, 1)).slice(0, 10);
+      if (diffDaysYMD(checkIn, checkOut) < 1) checkOut = addDaysYMD(checkIn, 1);
+      const validSt = ["已预订", "已入住", "已离店", "已取消"];
+      const validPay = ["待收款", "已收定金", "已结清"];
+      return {
+        id: Number(b.id) || fallbackId || Date.now(),
+        guestName: String(b.guestName || "未命名住客").trim(),
+        phone: String(b.phone || "").trim(),
+        roomId: rooms.some(r => r.id === b.roomId) ? b.roomId : rooms[0].id,
+        checkIn,
+        checkOut,
+        channel: String(b.channel || "携程"),
+        netAmount: Math.max(0, Number(b.netAmount) || 0),
+        extraAmount: Math.max(0, Number(b.extraAmount) || 0),
+        payStatus: validPay.includes(b.payStatus) ? b.payStatus : "待收款",
+        status: validSt.includes(b.status) ? b.status : "已预订",
+        note: String(b.note || "").trim(),
+        isSample: Boolean(b.isSample),
+      };
+    }
+    function buildSampleBookings() {
+      const td = todayYMD();
+      const firstOfMonth = `${CUR_YEAR}-${String(CUR_MONTH).padStart(2, "0")}-01`;
+      const earlyIn = diffDaysYMD(firstOfMonth, td) >= 3 ? firstOfMonth : addDaysYMD(td, -3);
+      return [
+        { id: 1001, guestName: "陈先生", phone: "13805801234", roomId: "r1", checkIn: td, checkOut: addDaysYMD(td, 2), channel: "携程", netAmount: 1560, extraAmount: 0, payStatus: "已收定金", status: "已预订", note: "上午船班到庙子湖，需码头接站", isSample: true },
+        { id: 1002, guestName: "林女士", phone: "13957228816", roomId: "r5", checkIn: addDaysYMD(td, -2), checkOut: td, channel: "微信直客", netAmount: 1480, extraAmount: 480, payStatus: "已结清", status: "已入住", note: "预订两晚海鲜私房菜 + 离店伴手礼", isSample: true },
+        { id: 1003, guestName: "周先生", phone: "18602195530", roomId: "r6", checkIn: addDaysYMD(td, -1), checkOut: addDaysYMD(td, 2), channel: "小红书", netAmount: 2460, extraAmount: 0, payStatus: "已结清", status: "已入住", note: "连住 3 晚浴缸海景房", isSample: true },
+        { id: 1004, guestName: "苏女士", phone: "13738269041", roomId: "r3", checkIn: addDaysYMD(td, 2), checkOut: addDaysYMD(td, 4), channel: "老客复购", netAmount: 1420, extraAmount: 0, payStatus: "已收定金", status: "已预订", note: "老客二刷，偏好安静一楼", isSample: true },
+        { id: 1005, guestName: "吴先生", phone: "15058007721", roomId: "r2", checkIn: earlyIn, checkOut: addDaysYMD(earlyIn, 2), channel: "携程", netAmount: 1360, extraAmount: 180, payStatus: "已结清", status: "已离店", note: "已退房好评", isSample: true },
+      ];
+    }
+    let bookings = buildSampleBookings();
+    let bookingsInited = true;
+    let lastBackupAt = 0;
+    let backupBannerDismissed = false;
+
+    // 房态日历与预订列表视图状态
+    let calMode = "2w"; // "month" | "2w"
+    let calAnchor = todayYMD();
+    let pmsSearch = "";
+    let pmsFilterStatus = "全部";
+    let pmsFilterChannel = "全部";
+    let expandedLiveDay = null;
+
+    // ---------- 核心数据打通：按「入住夜」精准拆分（全站唯一客房营收口径） ----------
+    function getDailyRevenueFromBookings(year, month) {
+      const y = Number(year) || CUR_YEAR;
+      const m = Math.min(12, Math.max(1, Number(month) || CUR_MONTH));
+      const daysInMonth = getDaysInMonth(y, m);
+      const dayMap = {};
+      for (let d = 1; d <= daysInMonth; d++) {
+        dayMap[d] = { day: d, rooms: 0, rev: 0, bookings: [] };
+      }
+      let extraRev = 0;
+      bookings.forEach(b => {
+        if (!b || b.status === "已取消") return;
+        const nights = Math.max(1, diffDaysYMD(b.checkIn, b.checkOut));
+        const perNight = (Number(b.netAmount) || 0) / nights;
+        const ci = parseYMD(b.checkIn);
+        if (ci && ci.getFullYear() === y && (ci.getMonth() + 1) === m) {
+          extraRev += Number(b.extraAmount) || 0;
+        }
+        for (let i = 0; i < nights; i++) {
+          const curStr = addDaysYMD(b.checkIn, i);
+          const cd = parseYMD(curStr);
+          if (cd && cd.getFullYear() === y && (cd.getMonth() + 1) === m) {
+            const dayNum = cd.getDate();
+            if (dayMap[dayNum]) {
+              dayMap[dayNum].rooms += 1;
+              dayMap[dayNum].rev += perNight;
+              dayMap[dayNum].bookings.push({
+                id: b.id,
+                guestName: b.guestName,
+                roomId: b.roomId,
+                roomName: getRoomName(b.roomId),
+                channel: b.channel,
+                status: b.status,
+                perNight,
+                checkIn: b.checkIn,
+                checkOut: b.checkOut,
+              });
+            }
+          }
+        }
+      });
+      const days = Object.values(dayMap);
+      const soldNights = days.reduce((s, r) => s + r.rooms, 0);
+      const roomRev = days.reduce((s, r) => s + r.rev, 0);
+      return { year: y, month: m, daysInMonth, days, soldNights, roomRev, extraRev };
+    }
+
+    function getYearRevenueFromBookings(year) {
+      const y = Number(year) || CUR_YEAR;
+      let soldNights = 0, roomRev = 0, extraRev = 0;
+      for (let m = 1; m <= 12; m++) {
+        const agg = getDailyRevenueFromBookings(y, m);
+        soldNights += agg.soldNights;
+        roomRev += agg.roomRev;
+        extraRev += agg.extraRev;
+      }
+      return { year: y, soldNights, roomRev, extraRev };
+    }
+
     const DEFAULT_LIVE = {
-      month: 7,
+      year: CUR_YEAR,
+      month: CUR_MONTH,
       floorPrice: 520,
       priceDelta: 0,
-      daily: { 7: SAMPLE_DAILY_7.map(x => ({ ...x })) },
     };
-    let liveState = {
-      month: DEFAULT_LIVE.month,
-      floorPrice: DEFAULT_LIVE.floorPrice,
-      priceDelta: DEFAULT_LIVE.priceDelta,
-      daily: { 7: SAMPLE_DAILY_7.map(x => ({ ...x })) },
-    };
+    let liveState = { ...DEFAULT_LIVE };
 
     const FIN_ACCOUNTS = {
       out: {
@@ -2337,7 +2817,8 @@
       }
       return {
         id: Number(r.id) || fallbackId || Date.now(),
-        month: Math.min(12, Math.max(1, Number(r.month) || 7)),
+        year: Number(r.year) || CUR_YEAR,
+        month: Math.min(12, Math.max(1, Number(r.month) || CUR_MONTH)),
         day: Math.min(31, Math.max(1, Number(r.day) || 1)),
         dir,
         group,
@@ -2347,17 +2828,20 @@
       };
     }
     const SAMPLE_EXPENSES = [
-      { id: 1, month: 7, day: 1, dir: "out", group: "管理与固定费用", cat: "人工工资与福利", amount: 9500, note: "上月工资与福利发放" },
-      { id: 2, month: 7, day: 3, dir: "out", group: "主营业务成本", cat: "客房水电能耗", amount: 2450, note: "上月电费缴费" },
-      { id: 3, month: 7, day: 5, dir: "out", group: "主营业务成本", cat: "早餐食材", amount: 680, note: "本周早餐食材与鲜奶" },
-      { id: 4, month: 7, day: 6, dir: "out", group: "主营业务成本", cat: "布草洗涤与运费", amount: 520, note: "洗涤厂周结+船运" },
-      { id: 5, month: 7, day: 6, dir: "in", group: "其他业务收入", cat: "私房菜/餐饮加餐", amount: 860, note: "住客预订海鲜晚餐" },
+      { id: 1, year: CUR_YEAR, month: CUR_MONTH, day: 1, dir: "out", group: "管理与固定费用", cat: "人工工资与福利", amount: 9500, note: "上月工资与福利发放" },
+      { id: 2, year: CUR_YEAR, month: CUR_MONTH, day: 3, dir: "out", group: "主营业务成本", cat: "客房水电能耗", amount: 2450, note: "上月电费缴费" },
+      { id: 3, year: CUR_YEAR, month: CUR_MONTH, day: 5, dir: "out", group: "主营业务成本", cat: "早餐食材", amount: 680, note: "本周早餐食材与鲜奶" },
+      { id: 4, year: CUR_YEAR, month: CUR_MONTH, day: 6, dir: "out", group: "主营业务成本", cat: "布草洗涤与运费", amount: 520, note: "洗涤厂周结+船运" },
+      { id: 5, year: CUR_YEAR, month: CUR_MONTH, day: 6, dir: "in", group: "其他业务收入", cat: "私房菜/餐饮加餐", amount: 360, note: "零散加餐收入" },
     ];
     let expenseLogs = SAMPLE_EXPENSES.map(x => ({ ...x }));
-    let expMonth = 7;
+    let expYear = CUR_YEAR;
+    let expMonth = CUR_MONTH;
     let expScope = "month";
     let expGroupFilter = "全部";
-    let activeTab = "live";
+    let activeTab = "pms-desk";
+    let pricingSubTab = "season";
+    let planSubTab = "sandbox";
 
     const fmtY = v => v.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const fmt0 = v => Math.round(v).toLocaleString("zh-CN");
@@ -2568,8 +3052,462 @@
       renderFixedDetail(skipDetailRebuild);
       renderMatrix(catTotals);
       renderSandbox(catTotals);
+      renderPmsAll();
       renderLive(catTotals);
       renderExpense();
+    }
+
+    // ==================== 模块 1：住客登记完整渲染与弹窗交互 ====================
+    function escHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function syncRoomSelectOptions() {
+      const sel = document.getElementById("bk-room");
+      if (!sel) return;
+      const cur = sel.value;
+      sel.innerHTML = rooms.map(r => `<option value="${r.id}">${escHtml(r.name)}${r.desc ? "（" + escHtml(r.desc) + "）" : ""}</option>`).join("");
+      if (rooms.some(r => r.id === cur)) sel.value = cur;
+    }
+
+    function updateBookingCalcPreview() {
+      const ci = document.getElementById("bk-in").value;
+      const co = document.getElementById("bk-out").value;
+      const net = parseFloat(document.getElementById("bk-net").value) || 0;
+      const n = diffDaysYMD(ci, co);
+      const nEl = document.getElementById("bk-nights-lbl");
+      const aEl = document.getElementById("bk-adr-lbl");
+      if (n < 1) {
+        nEl.textContent = "日期无效（离店须晚于入住）";
+        aEl.textContent = "—";
+      } else {
+        nEl.textContent = `${n} 晚`;
+        aEl.textContent = `¥${fmt0(net / n)} / 晚`;
+      }
+    }
+
+    function openBookingModal(opts = {}) {
+      syncRoomSelectOptions();
+      const errEl = document.getElementById("bkModalErr");
+      errEl.classList.add("hidden");
+      const isEdit = Boolean(opts.booking);
+      const b = opts.booking || {};
+      const defaultIn = opts.checkIn || todayYMD();
+      const defaultOut = opts.checkOut || addDaysYMD(defaultIn, 1);
+
+      document.getElementById("bkModalTitle").textContent = isEdit ? `编辑预订 · ${b.guestName}` : "新增住客预订";
+      document.getElementById("bk-id").value = isEdit ? String(b.id) : "";
+      document.getElementById("bk-guest").value = isEdit ? (b.guestName || "") : "";
+      document.getElementById("bk-phone").value = isEdit ? (b.phone || "") : "";
+      document.getElementById("bk-room").value = isEdit ? b.roomId : (opts.roomId || rooms[0].id);
+      document.getElementById("bk-channel").value = isEdit ? (b.channel || "携程") : "携程";
+      document.getElementById("bk-in").value = isEdit ? b.checkIn : defaultIn;
+      document.getElementById("bk-out").value = isEdit ? b.checkOut : defaultOut;
+      document.getElementById("bk-net").value = isEdit ? b.netAmount : "";
+      document.getElementById("bk-extra").value = isEdit ? (b.extraAmount || 0) : 0;
+      document.getElementById("bk-pay").value = isEdit ? (b.payStatus || "待收款") : "已收定金";
+      document.getElementById("bk-status").value = isEdit ? (b.status || "已预订") : "已预订";
+      document.getElementById("bk-note").value = isEdit ? (b.note || "") : "";
+      document.getElementById("bkDeleteBtn").classList.toggle("hidden", !isEdit);
+      updateBookingCalcPreview();
+      document.getElementById("bookingModal").classList.remove("hidden");
+      setTimeout(() => { const g = document.getElementById("bk-guest"); if (g && !isEdit) g.focus(); }, 30);
+    }
+
+    function closeBookingModal() {
+      document.getElementById("bookingModal").classList.add("hidden");
+    }
+
+    function saveBookingFromModal() {
+      const errEl = document.getElementById("bkModalErr");
+      const idStr = document.getElementById("bk-id").value;
+      const editId = idStr ? Number(idStr) : null;
+      const guestName = document.getElementById("bk-guest").value.trim();
+      const phone = document.getElementById("bk-phone").value.trim();
+      const roomId = document.getElementById("bk-room").value;
+      const channel = document.getElementById("bk-channel").value;
+      const checkIn = document.getElementById("bk-in").value;
+      const checkOut = document.getElementById("bk-out").value;
+      const netAmount = parseFloat(document.getElementById("bk-net").value);
+      const extraAmount = Math.max(0, parseFloat(document.getElementById("bk-extra").value) || 0);
+      const payStatus = document.getElementById("bk-pay").value;
+      const status = document.getElementById("bk-status").value;
+      const note = document.getElementById("bk-note").value.trim();
+
+      const showErr = msg => { errEl.textContent = msg; errEl.classList.remove("hidden"); };
+      if (!guestName) return showErr("请填写客人姓名。");
+      if (!checkIn || !checkOut || diffDaysYMD(checkIn, checkOut) < 1) return showErr("离店日期必须晚于入住日期（至少入住 1 晚）。");
+      if (isNaN(netAmount) || netAmount < 0) return showErr("请填写正确的到手房费金额。");
+
+      // 防撞单校验：同房号非取消订单日期区间不得重叠
+      if (status !== "已取消") {
+        const clash = bookings.find(b =>
+          b.id !== editId &&
+          b.status !== "已取消" &&
+          b.roomId === roomId &&
+          checkIn < b.checkOut &&
+          checkOut > b.checkIn
+        );
+        if (clash) {
+          return showErr(`撞单拦截：「${getRoomName(roomId)}」在 ${clash.checkIn} 至 ${clash.checkOut} 已被 ${clash.guestName}（${clash.status}）占用，请更换房号或调整日期。`);
+        }
+      }
+
+      if (editId) {
+        const idx = bookings.findIndex(b => b.id === editId);
+        if (idx >= 0) {
+          bookings[idx] = { ...bookings[idx], guestName, phone, roomId, channel, checkIn, checkOut, netAmount, extraAmount, payStatus, status, note, isSample: false };
+        }
+      } else {
+        const nextId = bookings.length ? Math.max(...bookings.map(x => Number(x.id) || 0)) + 1 : 1001;
+        bookings.push({ id: nextId, guestName, phone, roomId, channel, checkIn, checkOut, netAmount, extraAmount, payStatus, status, note, isSample: false });
+      }
+      bookingsInited = true;
+      closeBookingModal();
+      renderAll();
+    }
+
+    function openRoomModal() {
+      const box = document.getElementById("roomModalFields");
+      box.innerHTML = rooms.map((r, i) => `
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <span class="col-span-2 text-[11px] text-[var(--muted-foreground)] font-medium">房间 ${i + 1}</span>
+          <input data-ridx="${i}" data-rf="name" type="text" value="${escHtml(r.name)}" placeholder="房名" class="room-inp col-span-5 h-9 px-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] font-medium" />
+          <input data-ridx="${i}" data-rf="desc" type="text" value="${escHtml(r.desc || "")}" placeholder="楼层/床型备注" class="room-inp col-span-5 h-9 px-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]" />
+        </div>
+      `).join("");
+      document.getElementById("roomModal").classList.remove("hidden");
+    }
+
+    function quickUpdateBooking(id, patch) {
+      const target = bookings.find(b => b.id === id);
+      if (!target) return;
+      Object.assign(target, patch);
+      renderAll();
+    }
+
+    function renderPmsAll() {
+      renderPmsDesk();
+      renderPmsCal();
+      renderPmsList();
+    }
+
+    function renderBookingCardRow(b, mode) {
+      const nights = Math.max(1, diffDaysYMD(b.checkIn, b.checkOut));
+      const roomName = getRoomName(b.roomId);
+      const stCls = b.status === "已入住" ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+        : (b.status === "已离店" ? "bg-[var(--secondary)] text-[var(--muted-foreground)]"
+        : (b.status === "已取消" ? "bg-[var(--error)]/12 text-[var(--error)]" : "bg-[var(--warning)]/14 text-[var(--warning)]"));
+      const payCls = b.payStatus === "已结清" ? "bg-[var(--success)]/12 text-[var(--success)]"
+        : (b.payStatus === "已收定金" ? "bg-[var(--warning)]/14 text-[var(--warning)]" : "bg-[var(--error)]/12 text-[var(--error)]");
+
+      const actBtns = [];
+      if (b.status === "已预订") {
+        actBtns.push(`<button data-bkact="checkin" data-bkid="${b.id}" class="bk-act px-2.5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">办理入住</button>`);
+      }
+      if (b.status === "已入住") {
+        actBtns.push(`<button data-bkact="checkout" data-bkid="${b.id}" class="bk-act px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--foreground)] font-medium hover:opacity-85 cursor-pointer">办理离店</button>`);
+      }
+      if (b.payStatus !== "已结清" && b.status !== "已取消") {
+        actBtns.push(`<button data-bkact="paid" data-bkid="${b.id}" class="bk-act px-2.5 py-1 rounded-full bg-[var(--success)]/12 text-[var(--success)] font-medium hover:opacity-85 cursor-pointer">标记结清</button>`);
+      }
+      actBtns.push(`<button data-bkact="edit" data-bkid="${b.id}" class="bk-act btn-ghost rounded-full">编辑</button>`);
+
+      return `<div class="p-3.5 rounded-xl bg-[var(--background)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-md bg-[var(--card)] border border-[var(--border)]/80 font-semibold text-[var(--foreground)]">${escHtml(roomName)}</span>
+            <span class="font-semibold text-[var(--foreground)]">${escHtml(b.guestName)}</span>
+            ${b.phone ? `<span class="text-[11px] text-[var(--muted-foreground)] num">${escHtml(b.phone)}</span>` : ""}
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${stCls}">${b.status}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${payCls}">${b.payStatus}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-[var(--muted-foreground)] num">
+            <span>${b.checkIn.slice(5)} → ${b.checkOut.slice(5)}（${nights} 晚）</span>
+            <span>${escHtml(b.channel)}</span>
+            <span class="font-semibold text-[var(--foreground)]">到手 ¥${fmt0(b.netAmount)}${b.extraAmount > 0 ? ` + 附加 ¥${fmt0(b.extraAmount)}` : ""}</span>
+          </div>
+          ${b.note ? `<div class="text-[11px] text-[var(--muted-foreground)]/90 truncate">备注：${escHtml(b.note)}</div>` : ""}
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">${actBtns.join("")}</div>
+      </div>`;
+    }
+
+    function bindPmsActionButtons(rootEl) {
+      if (!rootEl) return;
+      rootEl.querySelectorAll(".bk-act").forEach(btn => {
+        btn.onclick = () => {
+          const id = Number(btn.dataset.bkid), act = btn.dataset.bkact;
+          if (act === "checkin") quickUpdateBooking(id, { status: "已入住" });
+          else if (act === "checkout") quickUpdateBooking(id, { status: "已离店" });
+          else if (act === "paid") quickUpdateBooking(id, { payStatus: "已结清" });
+          else if (act === "edit") {
+            const target = bookings.find(x => x.id === id);
+            if (target) openBookingModal({ booking: target });
+          } else if (act === "delete") {
+            bookings = bookings.filter(x => x.id !== id);
+            renderAll();
+          }
+        };
+      });
+    }
+
+    function renderPmsDesk() {
+      const td = todayYMD();
+      const tdDate = parseYMD(td);
+      document.getElementById("pms-today-date").textContent = `${td} · 周${WEEK_CN[tdDate.getDay()]}`;
+
+      // 15 天全量备份暖灰提醒条
+      const banner = document.getElementById("pmsBackupBanner");
+      const hasAnyOrder = bookings.length > 0;
+      const daysSince = lastBackupAt > 0 ? Math.floor((Date.now() - lastBackupAt) / 86400000) : null;
+      const needRemind = !backupBannerDismissed && hasAnyOrder && (daysSince === null || daysSince >= 15);
+      banner.classList.toggle("hidden", !needRemind);
+      if (needRemind) {
+        document.getElementById("pmsBackupText").textContent = daysSince === null
+          ? "你尚未导出过全量备份，建议点击右侧按钮导出 JSON 文件留底，防止清理浏览器缓存丢失订单。"
+          : `距上次导出全量备份已过去 ${daysSince} 天，建议及时导出 JSON 文件留底。`;
+      }
+
+      const activeList = bookings.filter(b => b.status !== "已取消");
+      const todayIn = activeList.filter(b => b.checkIn === td);
+      const todayOut = activeList.filter(b => b.checkOut === td);
+      const todayStay = activeList.filter(b => b.checkIn <= td && b.checkOut > td);
+      const upcoming7 = activeList
+        .filter(b => b.checkIn > td && diffDaysYMD(td, b.checkIn) <= 7)
+        .sort((a, b) => a.checkIn.localeCompare(b.checkIn));
+
+      const mAgg = getDailyRevenueFromBookings(CUR_YEAR, CUR_MONTH);
+      const pendingIn = todayIn.filter(b => b.status === "已预订").length;
+      const pendingOut = todayOut.filter(b => b.status === "已入住").length;
+
+      document.getElementById("pms-k-in").textContent = `${todayIn.length} 间`;
+      document.getElementById("pms-k-in-sub").textContent = pendingIn > 0 ? `待办理入住 ${pendingIn} 间` : "今日入住已办齐";
+      document.getElementById("pms-k-out").textContent = `${todayOut.length} 间`;
+      document.getElementById("pms-k-out-sub").textContent = pendingOut > 0 ? `待办理退房 ${pendingOut} 间` : "今日离店已办齐";
+      document.getElementById("pms-k-stay").textContent = `${todayStay.length} / ${rooms.length} 间`;
+      document.getElementById("pms-k-stay-sub").textContent = `今晚空房 ${Math.max(0, rooms.length - todayStay.length)} 间`;
+      document.getElementById("pms-k-mrev").textContent = "¥" + fmt0(mAgg.roomRev);
+      document.getElementById("pms-k-mnights").textContent = `${CUR_MONTH}月共 ${mAgg.soldNights} 间夜 · 已联动经营与财报`;
+
+      // 今晚 6 间房态速览
+      const tonightEl = document.getElementById("pms-tonight-rooms");
+      tonightEl.innerHTML = rooms.map(r => {
+        const occ = todayStay.find(b => b.roomId === r.id);
+        if (occ) {
+          const isIn = occ.status === "已入住";
+          const tileCls = isIn ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "tint-amber text-[var(--foreground)]";
+          const subCls = isIn ? "text-stone-300" : "text-[var(--muted-foreground)]";
+          return `<button type="button" data-tonight-bk="${occ.id}" class="pms-tn-btn text-left p-3 rounded-xl ${tileCls} transition hover:opacity-90 cursor-pointer space-y-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-semibold">${escHtml(r.name)}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded-full ${isIn ? "bg-white/15 text-amber-200" : "bg-[var(--warning)]/20 text-[var(--warning)]"}">${occ.status}</span>
+            </div>
+            <div class="text-xs font-medium truncate">${escHtml(occ.guestName)}</div>
+            <div class="text-[10px] ${subCls} num">${occ.checkOut.slice(5)} 离店</div>
+          </button>`;
+        }
+        return `<button type="button" data-tonight-room="${r.id}" class="pms-tn-btn text-left p-3 rounded-xl bg-[var(--background)] hover:bg-[var(--secondary)] transition cursor-pointer space-y-1">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-semibold text-[var(--foreground)]">${escHtml(r.name)}</span>
+            <span class="text-[10px] text-[var(--muted-foreground)]">空房</span>
+          </div>
+          <div class="text-[11px] text-[var(--muted-foreground)]/80 truncate">${escHtml(r.desc || "可预订")}</div>
+          <div class="text-[10px] text-[var(--muted-foreground)]">+ 点此预订</div>
+        </button>`;
+      }).join("");
+      tonightEl.querySelectorAll(".pms-tn-btn").forEach(btn => {
+        btn.onclick = () => {
+          if (btn.dataset.tonightBk) {
+            const b = bookings.find(x => x.id === Number(btn.dataset.tonightBk));
+            if (b) openBookingModal({ booking: b });
+          } else {
+            openBookingModal({ roomId: btn.dataset.tonightRoom, checkIn: td, checkOut: addDaysYMD(td, 1) });
+          }
+        };
+      });
+
+      document.getElementById("pms-in-badge").textContent = `${todayIn.length} 单`;
+      const inEl = document.getElementById("pms-in-list");
+      inEl.innerHTML = todayIn.length
+        ? todayIn.map(b => renderBookingCardRow(b, "in")).join("")
+        : `<div class="py-6 text-center text-[var(--muted-foreground)] rounded-xl bg-[var(--background)]">今日暂无新入住订单</div>`;
+      bindPmsActionButtons(inEl);
+
+      document.getElementById("pms-out-badge").textContent = `${todayOut.length} 单`;
+      const outEl = document.getElementById("pms-out-list");
+      outEl.innerHTML = todayOut.length
+        ? todayOut.map(b => renderBookingCardRow(b, "out")).join("")
+        : `<div class="py-6 text-center text-[var(--muted-foreground)] rounded-xl bg-[var(--background)]">今日暂无退房订单</div>`;
+      bindPmsActionButtons(outEl);
+
+      document.getElementById("pms-up-badge").textContent = `${upcoming7.length} 单`;
+      const upEl = document.getElementById("pms-up-list");
+      upEl.innerHTML = upcoming7.length
+        ? upcoming7.map(b => renderBookingCardRow(b, "up")).join("")
+        : `<div class="py-6 text-center text-[var(--muted-foreground)] rounded-xl bg-[var(--background)]">未来 7 天暂无待入住订单</div>`;
+      bindPmsActionButtons(upEl);
+    }
+
+    function renderPmsCal() {
+      const td = todayYMD();
+      const onCls = "px-3 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer";
+      const offCls = "px-3 py-1 rounded-full text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer";
+      document.getElementById("cal-mode-month").className = calMode === "month" ? onCls : offCls;
+      document.getElementById("cal-mode-2w").className = calMode === "2w" ? onCls : offCls;
+
+      const anchorDate = parseYMD(calAnchor) || new Date();
+      let dates = [];
+      if (calMode === "month") {
+        const y = anchorDate.getFullYear(), m = anchorDate.getMonth() + 1;
+        const cnt = getDaysInMonth(y, m);
+        for (let d = 1; d <= cnt; d++) {
+          dates.push(`${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`);
+        }
+        document.getElementById("cal-range-lbl").textContent = `${y} 年 ${m} 月`;
+      } else {
+        const startStr = fmtDateYMD(anchorDate);
+        for (let i = 0; i < 14; i++) dates.push(addDaysYMD(startStr, i));
+        document.getElementById("cal-range-lbl").textContent = `${dates[0].slice(5)} 至 ${dates[dates.length - 1].slice(5)}`;
+      }
+
+      const activeBookings = bookings.filter(b => b.status !== "已取消");
+      const headCells = dates.map(ds => {
+        const dObj = parseYMD(ds);
+        const w = dObj.getDay();
+        const isTd = ds === td;
+        const isWknd = w === 0 || w === 6;
+        const thCls = isTd
+          ? "bg-amber-200/80 text-stone-950 font-semibold"
+          : (isWknd ? "bg-[var(--secondary)]/85 text-[var(--foreground)]" : "bg-[var(--background)] text-[var(--muted-foreground)]");
+        return `<th class="min-w-[54px] text-center ${thCls}">
+          <div class="num text-[11px] leading-tight">${dObj.getDate()}日</div>
+          <div class="text-[10px] opacity-80 leading-tight mt-0.5">${isTd ? "今天" : "周" + WEEK_CN[w]}</div>
+        </th>`;
+      }).join("");
+
+      const bodyRows = rooms.map(r => {
+        const roomBooks = activeBookings.filter(b => b.roomId === r.id);
+        let cellsHtml = "";
+        let i = 0;
+        while (i < dates.length) {
+          const ds = dates[i];
+          const hit = roomBooks.find(b => b.checkIn <= ds && b.checkOut > ds);
+          if (hit) {
+            let span = 1;
+            while (i + span < dates.length) {
+              const nd = dates[i + span];
+              if (hit.checkIn <= nd && hit.checkOut > nd) span++;
+              else break;
+            }
+            const pillCls = hit.status === "已入住"
+              ? "bg-stone-800 text-stone-50"
+              : (hit.status === "已离店" ? "bg-stone-200 text-stone-700" : "bg-amber-100 text-amber-950 border border-amber-300/70");
+            const nights = Math.max(1, diffDaysYMD(hit.checkIn, hit.checkOut));
+            cellsHtml += `<td colspan="${span}" class="align-middle">
+              <button type="button" data-cal-bk="${hit.id}" title="${escHtml(hit.guestName)} · ${hit.checkIn}~${hit.checkOut}（${nights}晚）· ¥${fmt0(hit.netAmount)}" class="cal-bk-btn w-full h-9 px-2 rounded-lg text-left text-[11px] font-medium truncate cursor-pointer hover:opacity-90 transition ${pillCls}">
+                ${escHtml(hit.guestName)}<span class="opacity-75 font-normal ml-1 num">¥${fmt0(hit.netAmount)}</span>
+              </button>
+            </td>`;
+            i += span;
+          } else {
+            cellsHtml += `<td class="align-middle">
+              <button type="button" data-cal-room="${r.id}" data-cal-date="${ds}" title="点击新增 ${escHtml(r.name)} ${ds} 入住" class="cal-empty-btn cal-cell-empty w-full h-9 rounded-lg cursor-pointer transition text-[10px] text-transparent hover:text-[var(--muted-foreground)]">+</button>
+            </td>`;
+            i++;
+          }
+        }
+        return `<tr class="border-b border-[var(--border)]/60">
+          <td class="sticky left-0 z-10 bg-[var(--card)] min-w-[96px] border-r border-[var(--border)]">
+            <div class="font-semibold text-[var(--foreground)] px-1.5">${escHtml(r.name)}</div>
+            <div class="text-[10px] text-[var(--muted-foreground)]/80 px-1.5 truncate max-w-[100px]">${escHtml(r.desc || "")}</div>
+          </td>
+          ${cellsHtml}
+        </tr>`;
+      }).join("");
+
+      const tbl = document.getElementById("cal-table");
+      tbl.innerHTML = `<thead><tr><th class="sticky left-0 z-20 bg-[var(--background)] min-w-[96px] text-left border-r border-[var(--border)] px-2">房号</th>${headCells}</tr></thead><tbody>${bodyRows}</tbody>`;
+      tbl.querySelectorAll(".cal-bk-btn").forEach(btn => {
+        btn.onclick = () => {
+          const b = bookings.find(x => x.id === Number(btn.dataset.calBk));
+          if (b) openBookingModal({ booking: b });
+        };
+      });
+      tbl.querySelectorAll(".cal-empty-btn").forEach(btn => {
+        btn.onclick = () => {
+          const ds = btn.dataset.calDate;
+          openBookingModal({ roomId: btn.dataset.calRoom, checkIn: ds, checkOut: addDaysYMD(ds, 1) });
+        };
+      });
+    }
+
+    function renderPmsList() {
+      const hasSample = bookings.some(b => b.isSample);
+      document.getElementById("pmsClearSampleBtn").classList.toggle("hidden", !hasSample);
+
+      const q = pmsSearch.trim().toLowerCase();
+      const filtered = bookings
+        .filter(b => {
+          if (pmsFilterStatus !== "全部" && b.status !== pmsFilterStatus) return false;
+          if (pmsFilterChannel !== "全部" && b.channel !== pmsFilterChannel) return false;
+          if (q) {
+            const hay = `${b.guestName} ${b.phone} ${b.note} ${getRoomName(b.roomId)}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => b.checkIn.localeCompare(a.checkIn) || b.id - a.id);
+
+      const effCnt = filtered.filter(b => b.status !== "已取消").length;
+      const effRev = filtered.filter(b => b.status !== "已取消").reduce((s, b) => s + (Number(b.netAmount) || 0), 0);
+      document.getElementById("pms-list-summary").textContent = `当前筛选共 ${filtered.length} 单（有效 ${effCnt} 单，到手房费合计 ¥${fmt0(effRev)}）`;
+
+      const tbody = document.getElementById("pms-list-body");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-[var(--muted-foreground)]">暂无符合条件的预订记录，点击右上角「+ 新增预订」录入第一单。</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map(b => {
+        const nights = Math.max(1, diffDaysYMD(b.checkIn, b.checkOut));
+        const adr = b.netAmount / nights;
+        const stCls = b.status === "已入住" ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+          : (b.status === "已离店" ? "bg-[var(--secondary)] text-[var(--muted-foreground)]"
+          : (b.status === "已取消" ? "bg-[var(--error)]/12 text-[var(--error)]" : "bg-[var(--warning)]/14 text-[var(--warning)]"));
+        const payCls = b.payStatus === "已结清" ? "text-[var(--success)]"
+          : (b.payStatus === "已收定金" ? "text-[var(--warning)]" : "text-[var(--error)]");
+        const nextBtn = b.status === "已预订"
+          ? `<button data-bkact="checkin" data-bkid="${b.id}" class="bk-act text-[var(--foreground)] font-medium hover:underline cursor-pointer">入住</button>`
+          : (b.status === "已入住"
+            ? `<button data-bkact="checkout" data-bkid="${b.id}" class="bk-act text-[var(--foreground)] font-medium hover:underline cursor-pointer">离店</button>`
+            : "");
+        return `<tr class="${b.status === "已取消" ? "opacity-55" : ""}">
+          <td>
+            <div class="font-semibold text-[var(--foreground)]">${escHtml(b.guestName)} <span class="ml-1 px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[10px] font-medium">${escHtml(getRoomName(b.roomId))}</span></div>
+            <div class="text-[11px] text-[var(--muted-foreground)] num mt-0.5">${escHtml(b.phone || "无手机号")}${b.note ? " · " + escHtml(b.note) : ""}</div>
+          </td>
+          <td class="num whitespace-nowrap">
+            <div class="font-medium">${b.checkIn} → ${b.checkOut.slice(5)}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">${nights} 晚 · 日均 ¥${fmt0(adr)}</div>
+          </td>
+          <td class="text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-[var(--background)] text-[11px]">${escHtml(b.channel)}</span></td>
+          <td class="text-right num font-semibold whitespace-nowrap">¥${fmt0(b.netAmount)}</td>
+          <td class="text-right num text-[var(--muted-foreground)] whitespace-nowrap">${b.extraAmount > 0 ? "¥" + fmt0(b.extraAmount) : "—"}</td>
+          <td class="text-center whitespace-nowrap">
+            <div class="inline-flex flex-col items-center gap-1">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${stCls}">${b.status}</span>
+              <span class="text-[10px] font-medium ${payCls}">${b.payStatus}</span>
+            </div>
+          </td>
+          <td class="text-right whitespace-nowrap space-x-2">
+            ${nextBtn}
+            ${b.payStatus !== "已结清" && b.status !== "已取消" ? `<button data-bkact="paid" data-bkid="${b.id}" class="bk-act text-[var(--success)] hover:underline cursor-pointer">结清</button>` : ""}
+            <button data-bkact="edit" data-bkid="${b.id}" class="bk-act text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:underline cursor-pointer">编辑</button>
+            <button data-bkact="delete" data-bkid="${b.id}" class="bk-act text-[var(--error)] hover:underline cursor-pointer">删</button>
+          </td>
+        </tr>`;
+      }).join("");
+      bindPmsActionButtons(tbody);
     }
 
     let costSubTab = "var";
@@ -2990,28 +3928,34 @@
       });
     }
 
-    function renderLive(catTotals, skipDailyRebuild = false) {
+    function renderLive(catTotals) {
       const marginalV = calcTotalVarUnit(catTotals);
 
-      if (!liveState.daily || typeof liveState.daily !== "object") liveState.daily = {};
-      const m = Math.min(12, Math.max(1, Number(liveState.month) || 7));
-      const monthDays = MONTH_DAYS[m - 1];
+      const y = Number(liveState.year) || CUR_YEAR;
+      const m = Math.min(12, Math.max(1, Number(liveState.month) || CUR_MONTH));
       const floorPrice = Math.max(0, Number(liveState.floorPrice) || 0);
       const priceDelta = Number(liveState.priceDelta) || 0;
-      const dailyList = (liveState.daily[m] || []).slice().sort((a, b) => a.day - b.day);
-      liveState.daily[m] = dailyList;
 
       // 同步基础控件
       const syncLv = (id, val) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = val; };
+      syncLv("lv-year", y);
       syncLv("lv-month", m);
       syncLv("lv-floor", floorPrice);
       syncLv("lv-delta", priceDelta);
-      document.getElementById("lv-in-day").max = monthDays;
-      document.getElementById("lv-in-day-lbl").textContent = `日期 (1~${monthDays}日)`;
-      if (!skipDailyRebuild) {
-        const nextD = dailyList.length ? Math.min(monthDays, dailyList[dailyList.length - 1].day + 1) : 1;
-        syncLv("lv-in-day", nextD);
-      }
+
+      // 由「住客登记」按入住夜自动聚合每日营收与售出间数（全站唯一客房营收口径）
+      const agg = getDailyRevenueFromBookings(y, m);
+      const monthDays = agg.daysInMonth;
+      const allDays = agg.days;
+      const bookedDays = allDays.filter(r => r.rooms > 0);
+      const hasData = agg.soldNights > 0;
+      const maxBookedDay = bookedDays.length ? bookedDays[bookedDays.length - 1].day : 0;
+
+      const isPastMonth = (y < CUR_YEAR) || (y === CUR_YEAR && m < CUR_MONTH);
+      const isCurMonth = (y === CUR_YEAR && m === CUR_MONTH);
+      const todayDay = Math.min(monthDays, new Date().getDate());
+      const elapsedDays = isPastMonth ? monthDays : (isCurMonth ? todayDay : 0);
+      const spanDays = isPastMonth ? monthDays : (isCurMonth ? Math.min(monthDays, Math.max(todayDay, maxBookedDay)) : (hasData ? monthDays : 0));
 
       // 读取「保本与分月沙盘」对应月份预算 & 当月单房全成本
       const sbM = sbMonths[m - 1];
@@ -3022,55 +3966,52 @@
       const budRev = budNights * budAdr;
       const monthlyFix = (sbFixed + sbDepr) / 12;
 
-      // 由每日台账汇总 MTD 实绩（出租率分母按实际已录天数计算，避免漏录日被当成空房）
-      const hasData = dailyList.length > 0;
-      const recordedDays = dailyList.length;
-      const elapsedDays = hasData ? Math.min(monthDays, Math.max(...dailyList.map(r => r.day))) : 0;
-      const soldNights = dailyList.reduce((s, r) => s + (Number(r.rooms) || 0), 0);
-      const actualRev = dailyList.reduce((s, r) => s + (Number(r.rev) || 0), 0);
-      const availRecorded = recordedDays * 6;
+      const soldNights = agg.soldNights;
+      const actualRev = agg.roomRev;
+      const availSpan = spanDays * 6;
       const actualAdr = soldNights > 0 ? actualRev / soldNights : 0;
-      const actualOcc = availRecorded > 0 ? soldNights / availRecorded : 0;
+      const actualOcc = availSpan > 0 ? soldNights / availSpan : 0;
       const actualMargin = actualRev - soldNights * marginalV;
       const actualMRate = actualRev > 0 ? actualMargin / actualRev : 0;
-
-      // 漏录日期轻提示
-      const missEl = document.getElementById("lv-missing-hint");
-      if (hasData && elapsedDays > recordedDays) {
-        missEl.classList.remove("hidden");
-        missEl.textContent = `提示：本月截至 ${elapsedDays} 日共有 ${elapsedDays - recordedDays} 天未录入（出租率按实际已录 ${recordedDays} 天计算，若为空房日可点击「+ 记一天空房」补录）。`;
-      } else {
-        missEl.classList.add("hidden");
-      }
 
       // 当月单房全成本（仅作参考展示，不触发淡季破价红警）
       const denomNights = Math.max(budNights, soldNights, 1);
       const monthlyFullUnitCost = marginalV + monthlyFix / denomNights;
 
-      // 连续空房天数 & 最近一天 ADR & 最近连续 3 天 ≥ 5 间（校验日期严格连续）
+      // 连续空房天数（仅统计已过去的日期 1..elapsedDays，避免未来日期误报）
       let maxZeroStreak = 0, curZero = 0;
-      for (let i = 0; i < dailyList.length; i++) {
-        const r = dailyList[i];
-        const prev = i > 0 ? dailyList[i - 1] : null;
-        if ((Number(r.rooms) || 0) === 0) {
-          curZero = (prev && prev.day === r.day - 1) ? curZero + 1 : 1;
+      const checkEnd = Math.min(monthDays, elapsedDays);
+      for (let d = 1; d <= checkEnd; d++) {
+        const r = allDays[d - 1];
+        if (r && r.rooms === 0) {
+          curZero += 1;
           if (curZero > maxZeroStreak) maxZeroStreak = curZero;
         } else {
           curZero = 0;
         }
       }
-      const lastEntry = dailyList.length ? dailyList[dailyList.length - 1] : null;
+      const lastEntry = bookedDays.length ? bookedDays[bookedDays.length - 1] : null;
       const lastDayAdr = (lastEntry && lastEntry.rooms > 0) ? (lastEntry.rev / lastEntry.rooms) : 0;
       let recent3Ge5 = false;
-      if (dailyList.length >= 3) {
-        const last3 = dailyList.slice(-3);
-        const isConsecutive = (last3[1].day === last3[0].day + 1) && (last3[2].day === last3[1].day + 1);
-        recent3Ge5 = isConsecutive && last3.every(r => (Number(r.rooms) || 0) >= 5);
+      const hotCheckEnd = Math.min(monthDays, Math.max(elapsedDays, maxBookedDay));
+      if (hotCheckEnd >= 3) {
+        const win = allDays.slice(hotCheckEnd - 3, hotCheckEnd);
+        recent3Ge5 = win.length === 3 && win.every(r => r.rooms >= 5);
       }
 
-      document.getElementById("lv-alert-meta").textContent = `按每日台账实时重算 · 边际变动成本 ¥${marginalV.toFixed(1)} · 当月单房全成本参考 ¥${Math.round(monthlyFullUnitCost)}`;
+      // 空房/预售轻提示
+      const missEl = document.getElementById("lv-missing-hint");
+      if (hasData && isCurMonth && maxBookedDay > todayDay) {
+        const futureNights = allDays.filter(r => r.day > todayDay).reduce((s, r) => s + r.rooms, 0);
+        missEl.classList.remove("hidden");
+        missEl.textContent = `联动提示：本月统计包含已确认的未来预售 ${futureNights} 间夜（最远至 ${m}月${maxBookedDay}日），均已在「住客登记」锁定房态。`;
+      } else {
+        missEl.classList.add("hidden");
+      }
+
+      document.getElementById("lv-alert-meta").textContent = `由住客登记实时聚合 · 边际变动成本 ¥${marginalV.toFixed(1)} · 当月单房全成本参考 ¥${Math.round(monthlyFullUnitCost)}`;
       document.getElementById("lv-marg-badge").textContent = `当月单房全成本参考 ¥${Math.round(monthlyFullUnitCost)}/间夜`;
-      document.getElementById("lv-bud-ref").textContent = `${m} 月预算（联动「保本与分月沙盘」）：出租率 ${fmtP(budOcc)} · 均价 ¥${fmt0(budAdr)} · 目标营收 ¥${fmt0(budRev)}（${budNights.toFixed(1)} 间夜）`;
+      document.getElementById("lv-bud-ref").textContent = `${y}年${m}月预算（联动「保本与分月沙盘」）：出租率 ${fmtP(budOcc)} · 均价 ¥${fmt0(budAdr)} · 目标营收 ¥${fmt0(budRev)}（${budNights.toFixed(1)} 间夜）`;
 
       document.getElementById("lv-act-adr").textContent = actualAdr > 0 ? "¥" + fmt0(actualAdr) : "—";
       if (budAdr > 0) {
@@ -3087,67 +4028,95 @@
         const occPill = `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-medium ${diffOcc >= 0 ? "bg-[var(--success)]/12 text-[var(--success)]" : "bg-[var(--warning)]/12 text-[var(--warning)]"}">${diffOcc >= 0 ? "+" : ""}${diffOcc.toFixed(1)}%</span>`;
         document.getElementById("lv-bud-occ").innerHTML = `<span>预算 ${fmtP(budOcc)}</span>${occPill}`;
       } else {
-        document.getElementById("lv-bud-occ").textContent = `预算 ${fmtP(budOcc)} · 已售 ${soldNights}/${availRecorded} 间夜`;
+        document.getElementById("lv-bud-occ").textContent = `预算 ${fmtP(budOcc)} · 已售 ${soldNights}/${availSpan || monthAvail} 间夜`;
       }
       document.getElementById("lv-act-margin").textContent = (actualMargin >= 0 ? "¥" : "-¥") + fmt0(Math.abs(actualMargin));
       document.getElementById("lv-act-mrate").innerHTML = `<span>毛利率</span> <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-medium bg-[var(--secondary)] text-[var(--foreground)]">${fmtP(actualMRate)}</span>`;
       document.getElementById("lv-bud-rev").textContent = "¥" + fmt0(budRev);
       document.getElementById("lv-bud-nights").textContent = `预算 ${budNights.toFixed(1)} 间夜 / 可售 ${monthAvail} 间夜`;
 
-      // ---------- 每日台账渲染 ----------
-      if (!skipDailyRebuild) {
-        if (!dailyList.length) {
-          document.getElementById("lv-daily-body").innerHTML = `<tr><td colspan="8" class="py-5 text-center text-[var(--muted-foreground)]">本月暂无每日记录，请在上方录入当日售出间数与营收，或点击「载入7月示例」体验。</td></tr>`;
-          document.getElementById("lv-daily-foot").innerHTML = "";
-        } else {
-          document.getElementById("lv-daily-body").innerHTML = dailyList.map((r, idx) => {
-            const dAdr = r.rooms > 0 ? r.rev / r.rooms : 0;
-            const dOcc = r.rooms / 6;
-            const tags = [];
-            if (r.rooms === 0) tags.push(`<span class="px-1.5 py-0.5 rounded bg-[var(--warning)]/15 text-[var(--warning)]">空房</span>`);
-            if (r.rooms >= 5) tags.push(`<span class="px-1.5 py-0.5 rounded bg-[var(--success)]/15 text-[var(--success)]">热销</span>`);
-            if (dAdr > 0 && dAdr < floorPrice) tags.push(`<span class="px-1.5 py-0.5 rounded bg-[var(--error)]/15 text-[var(--error)] font-medium">破底价</span>`);
-            return `<tr class="border-b border-[var(--border)]/60 hover:bg-[var(--secondary)]/30">
-              <td class="py-1.5 pr-2 font-medium num whitespace-nowrap">${m}月${r.day}日</td>
-              <td class="py-1 px-2 text-right"><input data-di="${idx}" data-df="rooms" type="number" min="0" max="6" step="1" value="${r.rooms}" class="lv-dinp w-14 text-right num bg-[var(--background)] border border-[var(--border)] rounded px-1.5 py-0.5" /></td>
-              <td data-docc="${idx}" class="py-1.5 px-2 text-right num text-[var(--muted-foreground)]">${fmtP(dOcc)}</td>
-              <td class="py-1 px-2 text-right"><input data-di="${idx}" data-df="rev" type="number" min="0" step="10" value="${r.rev}" class="lv-dinp w-20 text-right num bg-[var(--background)] border border-[var(--border)] rounded px-1.5 py-0.5" /></td>
-              <td data-dadr="${idx}" class="py-1.5 px-2 text-right num font-medium ${dAdr > 0 && dAdr < floorPrice ? 'text-[var(--error)]' : ''}">${dAdr > 0 ? "¥" + fmt0(dAdr) : "—"}</td>
-              <td class="py-1.5 px-3 text-center whitespace-nowrap space-x-1">${tags.join("") || '<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] bg-[var(--secondary)] text-[var(--muted-foreground)]">正常</span>'}</td>
-              <td class="py-1.5 px-2 text-[var(--muted-foreground)]">${r.note || "—"}</td>
-              <td class="py-1.5 pl-2 text-center"><button data-ddel="${idx}" class="lv-ddel text-[var(--error)] hover:underline cursor-pointer">删</button></td>
-            </tr>`;
-          }).join("");
-          document.getElementById("lv-daily-foot").innerHTML = `<tr class="font-semibold bg-[var(--secondary)]/60">
-            <td class="py-2 pr-2">已录 ${dailyList.length} 天（截至 ${elapsedDays} 日）</td>
-            <td class="py-2 px-2 text-right num">${soldNights} 间夜</td>
-            <td class="py-2 px-2 text-right num">${fmtP(actualOcc)}</td>
-            <td class="py-2 px-2 text-right num text-[var(--primary)]">¥${fmt0(actualRev)}</td>
-            <td class="py-2 px-2 text-right num">${actualAdr > 0 ? "¥" + fmt0(actualAdr) : "—"}</td>
-            <td colspan="3" class="py-2 pl-2 font-normal text-[var(--muted-foreground)]">累计毛利贡献 ¥${fmt0(actualMargin)}</td>
+      // ---------- 每日台账渲染（由住客登记自动聚合，点击日期展开订单明细） ----------
+      const displayEndDay = isPastMonth ? monthDays : (isCurMonth ? Math.min(monthDays, Math.max(todayDay, maxBookedDay)) : maxBookedDay);
+      const displayRows = hasData ? allDays.slice(0, Math.max(displayEndDay, 1)) : [];
+      if (!displayRows.length) {
+        document.getElementById("lv-daily-body").innerHTML = `<tr><td colspan="8" class="py-8 text-center text-[var(--muted-foreground)]">${y}年${m}月暂无有效住客订单，点击右上角「+ 新增预订」录单后，每日台账与经营预警将全自动生成。</td></tr>`;
+        document.getElementById("lv-daily-foot").innerHTML = "";
+      } else {
+        const mm = String(m).padStart(2, "0");
+        const rowsHtml = displayRows.map(r => {
+          const dAdr = r.rooms > 0 ? r.rev / r.rooms : 0;
+          const dOcc = r.rooms / 6;
+          const dateStr = `${y}-${mm}-${String(r.day).padStart(2, "0")}`;
+          const isExp = expandedLiveDay === dateStr;
+          const tags = [];
+          if (r.rooms === 0) tags.push(`<span class="px-1.5 py-0.5 rounded-full text-[11px] bg-[var(--warning)]/14 text-[var(--warning)]">空房</span>`);
+          if (r.rooms >= 5) tags.push(`<span class="px-1.5 py-0.5 rounded-full text-[11px] bg-[var(--success)]/12 text-[var(--success)]">热销</span>`);
+          if (dAdr > 0 && dAdr < floorPrice) tags.push(`<span class="px-1.5 py-0.5 rounded-full text-[11px] bg-[var(--error)]/12 text-[var(--error)] font-medium">破底价</span>`);
+          const isFuture = isCurMonth && r.day > todayDay;
+          if (isFuture && r.rooms > 0) tags.push(`<span class="px-1.5 py-0.5 rounded-full text-[11px] bg-[var(--secondary)] text-[var(--muted-foreground)]">预售</span>`);
+
+          let html = `<tr data-lvdate="${dateStr}" data-hasbk="${r.bookings.length > 0 ? 1 : 0}" class="lv-day-row border-b border-[var(--border)]/60 hover:bg-[var(--secondary)]/35 cursor-pointer ${isExp ? "bg-[var(--secondary)]/45" : ""}">
+            <td class="py-2 pr-2 font-medium num whitespace-nowrap">${m}月${r.day}日</td>
+            <td class="py-2 px-2 text-right num font-medium">${r.rooms} 间</td>
+            <td class="py-2 px-2 text-right num text-[var(--muted-foreground)]">${fmtP(dOcc)}</td>
+            <td class="py-2 px-2 text-right num font-semibold ${r.rev > 0 ? "text-[var(--foreground)]" : "text-[var(--muted-foreground)]"}">${r.rev > 0 ? "¥" + fmt0(r.rev) : "¥0"}</td>
+            <td class="py-2 px-2 text-right num font-medium ${dAdr > 0 && dAdr < floorPrice ? "text-[var(--error)]" : ""}">${dAdr > 0 ? "¥" + fmt0(dAdr) : "—"}</td>
+            <td class="py-2 px-2 text-center num text-[var(--muted-foreground)]">${r.bookings.length} 笔</td>
+            <td class="py-2 px-2 text-center whitespace-nowrap space-x-1">${tags.join("") || '<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] bg-[var(--secondary)] text-[var(--muted-foreground)]">正常</span>'}</td>
+            <td class="py-2 pl-2 text-right whitespace-nowrap">${r.bookings.length > 0 ? `<span class="text-[11px] text-[var(--primary)] font-medium">${isExp ? "收起 ▴" : "查看订单 ▾"}</span>` : `<span class="text-[11px] text-[var(--muted-foreground)]">+ 补录</span>`}</td>
           </tr>`;
 
-          document.querySelectorAll(".lv-dinp").forEach(inp => {
-            inp.oninput = () => {
-              const i = Number(inp.dataset.di), f = inp.dataset.df, v = parseFloat(inp.value);
-              if (!isNaN(v) && v >= 0) {
-                liveState.daily[m][i][f] = f === "rooms" ? Math.min(6, Math.round(v)) : v;
-                const row = liveState.daily[m][i];
-                const dOccEl = document.querySelector(`[data-docc="${i}"]`);
-                const dAdrEl = document.querySelector(`[data-dadr="${i}"]`);
-                if (dOccEl) dOccEl.textContent = fmtP(row.rooms / 6);
-                if (dAdrEl) dAdrEl.textContent = row.rooms > 0 ? "¥" + fmt0(row.rev / row.rooms) : "—";
-                renderLive(catTotals, true);
-                renderExpense();
-                saveAllState();
-              }
-            };
-            inp.onchange = () => renderAll();
-          });
-          document.querySelectorAll(".lv-ddel").forEach(btn => {
-            btn.onclick = () => { liveState.daily[m].splice(Number(btn.dataset.ddel), 1); renderAll(); };
-          });
-        }
+          if (isExp && r.bookings.length > 0) {
+            const subItems = r.bookings.map(bk => `
+              <div class="flex flex-wrap items-center justify-between gap-2 py-1.5 px-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]/70">
+                <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                  <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] font-semibold text-[var(--foreground)]">${escHtml(bk.roomName)}</span>
+                  <span class="font-semibold text-[var(--foreground)]">${escHtml(bk.guestName)}</span>
+                  <span class="text-[var(--muted-foreground)]">${escHtml(bk.channel)}</span>
+                  <span class="text-[var(--muted-foreground)] num">${bk.checkIn.slice(5)} → ${bk.checkOut.slice(5)}</span>
+                  <span class="px-1.5 py-0.5 rounded-full bg-[var(--secondary)] text-[10px]">${bk.status}</span>
+                </div>
+                <div class="flex items-center gap-2.5 text-[11px]">
+                  <span class="num font-semibold text-[var(--foreground)]">当晚折算 ¥${fmt0(bk.perNight)}</span>
+                  <button type="button" data-lv-edit="${bk.id}" class="lv-edit-bk px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-medium cursor-pointer">编辑订单</button>
+                </div>
+              </div>
+            `).join("");
+            html += `<tr class="bg-[var(--background)]/90 border-b border-[var(--border)]">
+              <td colspan="8" class="p-2.5"><div class="space-y-1.5">${subItems}</div></td>
+            </tr>`;
+          }
+          return html;
+        }).join("");
+
+        document.getElementById("lv-daily-body").innerHTML = rowsHtml;
+        document.getElementById("lv-daily-foot").innerHTML = `<tr class="font-semibold bg-[var(--secondary)]/60">
+          <td class="py-2 pr-2">合计（${bookedDays.length} 个有单日 · 跨度 ${spanDays} 天）</td>
+          <td class="py-2 px-2 text-right num">${soldNights} 间夜</td>
+          <td class="py-2 px-2 text-right num">${fmtP(actualOcc)}</td>
+          <td class="py-2 px-2 text-right num text-[var(--primary)]">¥${fmt0(actualRev)}</td>
+          <td class="py-2 px-2 text-right num">${actualAdr > 0 ? "¥" + fmt0(actualAdr) : "—"}</td>
+          <td colspan="3" class="py-2 pl-2 text-right font-normal text-[var(--muted-foreground)]">累计毛利贡献 ¥${fmt0(actualMargin)}${agg.extraRev > 0 ? ` · 含附加消费 ¥${fmt0(agg.extraRev)}` : ""}</td>
+        </tr>`;
+
+        document.querySelectorAll(".lv-day-row").forEach(tr => {
+          tr.onclick = () => {
+            const ds = tr.dataset.lvdate;
+            if (tr.dataset.hasbk === "1") {
+              expandedLiveDay = (expandedLiveDay === ds) ? null : ds;
+              renderLive(catTotals);
+            } else {
+              openBookingModal({ checkIn: ds, checkOut: addDaysYMD(ds, 1) });
+            }
+          };
+        });
+        document.querySelectorAll(".lv-edit-bk").forEach(btn => {
+          btn.onclick = ev => {
+            ev.stopPropagation();
+            const bk = bookings.find(x => x.id === Number(btn.dataset.lvEdit));
+            if (bk) openBookingModal({ booking: bk });
+          };
+        });
       }
 
       // ---------- 模块一：预算进度与剩余天数追赶 ----------
@@ -3570,8 +4539,8 @@
     }
 
     const USALI_DEPT_CATS = new Set(["客房耗材与洗护", "布草洗涤与运费", "早餐食材", "客房饮品与迷你吧", "离店伴手礼", "客用接送与车票"]);
-    function calcPnL(roomRev, logs, deprAmt = 0) {
-      let otherRev = 0;
+    function calcPnL(roomRev, logs, deprAmt = 0, orderExtraRev = 0) {
+      let otherRev = Math.max(0, Number(orderExtraRev) || 0);
       let cConsumables = 0, cLinen = 0, cBreakfast = 0, cDrinks = 0, cGift = 0, cShuttle = 0;
       let ag = 0, rent = 0, sm = 0, utilities = 0, pomec = 0, capex = 0;
       logs.forEach(r => {
@@ -3626,33 +4595,33 @@
     }
 
     function renderExpense(skipTableRebuild = false) {
-      const m = Math.min(12, Math.max(1, Number(expMonth) || 7));
-      const maxD = MONTH_DAYS[m - 1];
+      const y = Number(expYear) || CUR_YEAR;
+      const m = Math.min(12, Math.max(1, Number(expMonth) || CUR_MONTH));
+      const maxD = getDaysInMonth(y, m);
+      const ySel = document.getElementById("exp-year");
+      if (ySel && document.activeElement !== ySel) ySel.value = y;
       const mSel = document.getElementById("exp-month");
       if (mSel && document.activeElement !== mSel) mSel.value = m;
       document.getElementById("exp-in-day").max = maxD;
       document.getElementById("exp-in-day-lbl").textContent = `日期 (1~${maxD}日)`;
 
-      // 读取「每日经营与调价」客房收入与售出间夜（本月 & 全年）
-      const dailyObj = (liveState && liveState.daily) ? liveState.daily : {};
-      const mDaily = dailyObj[m] || [];
-      const mRoomRev = mDaily.reduce((s, r) => s + (Number(r.rev) || 0), 0);
-      const mSoldNights = mDaily.reduce((s, r) => s + (Number(r.rooms) || 0), 0);
+      // 读取「住客登记」按入住夜拆分的客房收入、间夜与订单附加消费（本月 & 全年）
+      const mAgg = getDailyRevenueFromBookings(y, m);
+      const yAgg = getYearRevenueFromBookings(y);
+      const mRoomRev = mAgg.roomRev;
+      const mSoldNights = mAgg.soldNights;
       const mAvailNights = 6 * maxD;
 
-      let yrRoomRev = 0, yrSoldNights = 0;
-      Object.values(dailyObj).forEach(arr => {
-        if (Array.isArray(arr)) arr.forEach(r => {
-          yrRoomRev += Number(r.rev) || 0;
-          yrSoldNights += Number(r.rooms) || 0;
-        });
-      });
-      const yrAvailNights = 6 * 365;
+      const yrRoomRev = yAgg.roomRev;
+      const yrSoldNights = yAgg.soldNights;
+      const isLeapYear = (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0));
+      const yrAvailNights = 6 * (isLeapYear ? 366 : 365);
 
-      const mLogs = expenseLogs.filter(x => Number(x.month) === m).sort((a, b) => a.day - b.day || a.id - b.id);
+      const yrLogs = expenseLogs.filter(x => (Number(x.year) || CUR_YEAR) === y);
+      const mLogs = yrLogs.filter(x => Number(x.month) === m).sort((a, b) => a.day - b.day || a.id - b.id);
       const deprYear = Math.max(0, Number(sbDepr) || 0);
-      const mPnl = calcPnL(mRoomRev, mLogs, deprYear / 12);
-      const yPnl = calcPnL(yrRoomRev, expenseLogs, deprYear);
+      const mPnl = calcPnL(mRoomRev, mLogs, deprYear / 12, mAgg.extraRev);
+      const yPnl = calcPnL(yrRoomRev, yrLogs, deprYear, yAgg.extraRev);
 
       // 视角切换按钮样式（深色 Hero 卡内胶囊分段开关）
       const btnM = document.getElementById("exp-scope-m");
@@ -3706,12 +4675,13 @@
       document.getElementById("usali-cash-sub").textContent = `净现率 ${pctOf(cur.netCash, cur.totalRev)}`;
 
       // 海春暖院｜酒店标准损益表（USALI 简版·含房租口径）+ 2027 全年预算对比
-      document.getElementById("pnl-th-mo").textContent = `${m}月实际`;
+      document.getElementById("pnl-th-mo").textContent = `${y}年${m}月`;
       const bud27 = calcUSALIBudget27(getCostCatTotals(), deprYear);
+      const extraNote = mAgg.extraRev > 0 ? ` · 含订单附加 ¥${fmt0(mAgg.extraRev)}` : "";
       const pnlRows = [
         { lbl: "一、营业总收入", mv: mPnl.totalRev, yv: yPnl.totalRev, bv: bud27.rev, bold: true, ref: "100%" },
-        { lbl: "　其中：客房业务收入（联动每日台账）", mv: mPnl.roomRev, yv: yPnl.roomRev, bv: bud27.roomRev, sub: true, ref: "—" },
-        { lbl: "　其中：其他业务收入（餐饮/零售等）", mv: mPnl.otherRev, yv: yPnl.otherRev, bv: null, sub: true, ref: "—" },
+        { lbl: "　其中：客房业务收入（联动住客登记）", mv: mPnl.roomRev, yv: yPnl.roomRev, bv: bud27.roomRev, sub: true, ref: "—" },
+        { lbl: `　其中：其他业务收入（流水+订单附加${extraNote}）`, mv: mPnl.otherRev, yv: yPnl.otherRev, bv: null, sub: true, ref: "—" },
         { lbl: "二、减：部门直接成本", mv: -mPnl.deptDirect, yv: -yPnl.deptDirect, bv: -bud27.deptDirect, isExp: true, ref: "10%–15%" },
         { lbl: "　其中：客房耗材与洗护", mv: -mPnl.cConsumables, yv: -yPnl.cConsumables, bv: -bud27.cConsumables, sub: true, isExp: true, ref: "—" },
         { lbl: "　其中：布草洗涤与运费", mv: -mPnl.cLinen, yv: -yPnl.cLinen, bv: -bud27.cLinen, sub: true, isExp: true, ref: "—" },
@@ -3791,8 +4761,8 @@
       }).join("");
 
       // 模块二左：支出结构占比（仅统计支出，联动本月/全年视角）
-      document.getElementById("exp-struct-tag").textContent = `当前视角：${scopeTag}`;
-      const scopeOutLogs = (expScope === "month" ? mLogs : expenseLogs).filter(x => x.dir !== "in" && x.group !== "其他业务收入");
+      document.getElementById("exp-struct-tag").textContent = `当前视角：${y}年 · ${scopeTag}`;
+      const scopeOutLogs = (expScope === "month" ? mLogs : yrLogs).filter(x => x.dir !== "in" && x.group !== "其他业务收入");
       const scopeOutTot = scopeOutLogs.reduce((s, x) => s + (Number(x.amount) || 0), 0);
       const catSums = {};
       scopeOutLogs.forEach(x => {
@@ -3822,7 +4792,7 @@
       // 模块二右：管理与固定费用 + 销售费用 全年实花 vs 2027 年度预算红线
       const yrCatSums = {};
       let yrSalesTot = 0;
-      expenseLogs.filter(x => x.dir !== "in").forEach(x => {
+      yrLogs.filter(x => x.dir !== "in").forEach(x => {
         yrCatSums[x.cat] = (yrCatSums[x.cat] || 0) + (Number(x.amount) || 0);
         if (x.group === "销售与推广费用") yrSalesTot += Number(x.amount) || 0;
       });
@@ -4027,14 +4997,21 @@
       renderAll();
     };
 
-    document.getElementById("exportBtn").onclick = () => {
-      const payload = JSON.stringify({ state, items, b27State, b27Fixed, seasons, sbMonths, sbFixed, sbFixedLinked, sbDepr, mxRevsW, mxAdrs, liveState, expenseLogs, expMonth, activeTab }, null, 2);
+    function exportFullBackupJson() {
+      lastBackupAt = Date.now();
+      backupBannerDismissed = false;
+      const payload = JSON.stringify(buildStatePayload(), null, 2);
       const blob = new Blob([payload], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "海春暖院_测算配置_" + new Date().toISOString().slice(0, 10) + ".json";
+      a.download = "海春暖院_全量备份_" + todayYMD() + ".json";
       a.click();
-    };
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      renderPmsDesk();
+      saveAllState();
+      showSaveToast("已导出全量备份 JSON");
+    }
+    document.getElementById("exportBtn").onclick = exportFullBackupJson;
 
     document.getElementById("importInp").onchange = e => {
       const f = e.target.files[0];
@@ -4043,29 +5020,13 @@
       r.onload = () => {
         try {
           const d = JSON.parse(r.result);
-          if (d.state) state = { adr: Number(d.state.adr) || DEFAULTS.adr, ppl: Number(d.state.ppl) || DEFAULTS.ppl, stay: Number(d.state.stay) || DEFAULTS.stay };
-          if (Array.isArray(d.items)) items = d.items.map(normalizeCostItem).filter(Boolean);
-          if (d.b27State) b27State = { ...b27State, ...d.b27State };
-          if (Array.isArray(d.b27Fixed)) b27Fixed = d.b27Fixed;
-          if (Array.isArray(d.seasons)) seasons = d.seasons;
-          if (Array.isArray(d.sbMonths)) sbMonths = d.sbMonths;
-          if (typeof d.sbFixed === "number") sbFixed = d.sbFixed;
-          if (typeof d.sbFixedLinked === "boolean") sbFixedLinked = d.sbFixedLinked;
-          if (typeof d.sbDepr === "number") sbDepr = d.sbDepr;
-          if (Array.isArray(d.mxRevsW)) mxRevsW = d.mxRevsW;
-          if (Array.isArray(d.mxAdrs)) mxAdrs = d.mxAdrs;
-          if (d.liveState) liveState = { ...liveState, ...d.liveState };
-          if (Array.isArray(d.expenseLogs)) expenseLogs = d.expenseLogs.map((r, i) => normalizeExpenseLog(r, i + 1)).filter(Boolean);
-          if (typeof d.expMonth === "number") expMonth = d.expMonth;
+          applyStatePayload(d);
           if (d.activeTab) setTab(d.activeTab);
           syncInputs();
-          document.getElementById("b27-rev").value = b27State.rev;
-          document.getElementById("b27-adr").value = b27State.adr;
-          document.getElementById("sb-fixed").value = sbFixed;
-          document.getElementById("sb-depr").value = sbDepr;
           syncExpCatOptions();
           renderAll();
-        } catch (err) { alert("配置文件格式有误"); }
+          showSaveToast("已导入全量备份并刷新全站数据");
+        } catch (err) { alert("备份文件格式有误"); }
       };
       r.readAsText(f);
       e.target.value = "";
@@ -4140,51 +5101,116 @@
     });
     document.getElementById("sb-depr").oninput = e => { const v = parseFloat(e.target.value); if (!isNaN(v) && v >= 0) { sbDepr = v; renderAll(); } };
 
-    // Tab 7 绑定（每日台账 + 调价滑块）
-    function upsertDailyRow(m, day, rooms, rev, note) {
-      if (!liveState.daily[m]) liveState.daily[m] = [];
-      const idx = liveState.daily[m].findIndex(r => r.day === day);
-      const rec = { day, rooms: Math.min(6, Math.max(0, rooms)), rev: Math.max(0, rev), note: note || "" };
-      if (idx >= 0) liveState.daily[m][idx] = rec;
-      else liveState.daily[m].push(rec);
-    }
+    // 模块 1：住客登记（工作台 + 房态日历 + 预订列表 + 全局弹窗）事件绑定
+    ["addBookingBtnDesktop", "addBookingBtnMobile", "pmsDeskAddBtn", "pmsListAddBtn"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.onclick = () => openBookingModal();
+    });
+    document.getElementById("pmsDeskGoCalBtn").onclick = () => { setTab("pms-cal"); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    document.getElementById("pmsBackupNowBtn").onclick = exportFullBackupJson;
+    document.getElementById("pmsBackupDismissBtn").onclick = () => { backupBannerDismissed = true; renderPmsDesk(); };
+    document.getElementById("pmsClearSampleBtn").onclick = () => {
+      bookings = bookings.filter(b => !b.isSample);
+      bookingsInited = true;
+      renderAll();
+      showSaveToast("已清空示例订单");
+    };
+    document.getElementById("bkModalClose").onclick = closeBookingModal;
+    document.getElementById("bkCancelBtn").onclick = closeBookingModal;
+    document.getElementById("bookingModal").addEventListener("click", e => { if (e.target.id === "bookingModal") closeBookingModal(); });
+    document.getElementById("bkSaveBtn").onclick = saveBookingFromModal;
+    document.getElementById("bkDeleteBtn").onclick = () => {
+      const idStr = document.getElementById("bk-id").value;
+      if (!idStr) return;
+      bookings = bookings.filter(b => b.id !== Number(idStr));
+      closeBookingModal();
+      renderAll();
+    };
+    document.getElementById("bk-in").onchange = () => {
+      const ci = document.getElementById("bk-in").value;
+      const co = document.getElementById("bk-out").value;
+      if (ci && (!co || diffDaysYMD(ci, co) < 1)) document.getElementById("bk-out").value = addDaysYMD(ci, 1);
+      updateBookingCalcPreview();
+    };
+    document.getElementById("bk-out").onchange = updateBookingCalcPreview;
+    document.getElementById("bk-net").oninput = updateBookingCalcPreview;
+
+    // 房态日历控件
+    document.getElementById("cal-mode-month").onclick = () => { calMode = "month"; renderPmsCal(); };
+    document.getElementById("cal-mode-2w").onclick = () => { calMode = "2w"; renderPmsCal(); };
+    document.getElementById("cal-prev").onclick = () => {
+      const d = parseYMD(calAnchor) || new Date();
+      if (calMode === "month") calAnchor = fmtDateYMD(new Date(d.getFullYear(), d.getMonth() - 1, 1));
+      else calAnchor = addDaysYMD(calAnchor, -14);
+      renderPmsCal();
+    };
+    document.getElementById("cal-next").onclick = () => {
+      const d = parseYMD(calAnchor) || new Date();
+      if (calMode === "month") calAnchor = fmtDateYMD(new Date(d.getFullYear(), d.getMonth() + 1, 1));
+      else calAnchor = addDaysYMD(calAnchor, 14);
+      renderPmsCal();
+    };
+    document.getElementById("cal-today").onclick = () => { calAnchor = todayYMD(); renderPmsCal(); };
+    document.getElementById("cal-room-cfg").onclick = openRoomModal;
+    document.getElementById("roomModalClose").onclick = () => document.getElementById("roomModal").classList.add("hidden");
+    document.getElementById("roomCancelBtn").onclick = () => document.getElementById("roomModal").classList.add("hidden");
+    document.getElementById("roomModal").addEventListener("click", e => { if (e.target.id === "roomModal") document.getElementById("roomModal").classList.add("hidden"); });
+    document.getElementById("roomSaveBtn").onclick = () => {
+      document.querySelectorAll(".room-inp").forEach(inp => {
+        const i = Number(inp.dataset.ridx), f = inp.dataset.rf;
+        if (rooms[i]) {
+          const val = inp.value.trim();
+          if (f === "name" && val) rooms[i].name = val;
+          else if (f === "desc") rooms[i].desc = val;
+        }
+      });
+      document.getElementById("roomModal").classList.add("hidden");
+      syncRoomSelectOptions();
+      renderAll();
+    };
+
+    // 预订列表搜索与筛选
+    document.getElementById("pms-search").oninput = e => { pmsSearch = e.target.value; renderPmsList(); };
+    document.getElementById("pms-filter-status").onchange = e => { pmsFilterStatus = e.target.value; renderPmsList(); };
+    document.getElementById("pms-filter-channel").onchange = e => { pmsFilterChannel = e.target.value; renderPmsList(); };
+
+    // 二级胶囊切换：定价与情景测算 / 预算与保本沙盘
+    document.getElementById("pricing-subbtn-season").onclick = () => setPricingSubTab("season");
+    document.getElementById("pricing-subbtn-matrix").onclick = () => setPricingSubTab("matrix");
+    document.getElementById("plan-subbtn-sandbox").onclick = () => setPlanSubTab("sandbox");
+    document.getElementById("plan-subbtn-budget27").onclick = () => setPlanSubTab("budget27");
+
+    // 模块 2：每日经营与调价（自动聚合自住客登记 + 调价滑块）
+    document.getElementById("lv-year").onchange = e => {
+      liveState.year = Number(e.target.value) || CUR_YEAR;
+      expYear = liveState.year;
+      expandedLiveDay = null;
+      renderAll();
+    };
     document.getElementById("lv-month").onchange = e => {
       liveState.month = Number(e.target.value);
       expMonth = liveState.month;
+      expandedLiveDay = null;
       renderAll();
     };
     document.getElementById("lv-floor").oninput = e => {
       const v = parseFloat(e.target.value);
       if (!isNaN(v) && v >= 0) { liveState.floorPrice = v; renderAll(); }
     };
-    document.getElementById("lv-add-day").onclick = () => {
-      const m = liveState.month;
-      const maxD = MONTH_DAYS[m - 1];
-      const day = Math.min(maxD, Math.max(1, parseInt(document.getElementById("lv-in-day").value, 10) || 1));
-      const rooms = parseInt(document.getElementById("lv-in-rooms").value, 10);
-      const rev = parseFloat(document.getElementById("lv-in-rev").value);
-      const note = document.getElementById("lv-in-note").value.trim();
-      if (isNaN(rooms) || isNaN(rev)) return;
-      upsertDailyRow(m, day, rooms, rev, note);
-      document.getElementById("lv-in-note").value = "";
-      renderAll();
+    document.getElementById("lv-goto-cal").onclick = () => {
+      const y = Number(liveState.year) || CUR_YEAR;
+      const m = Math.min(12, Math.max(1, Number(liveState.month) || CUR_MONTH));
+      calMode = "month";
+      calAnchor = `${y}-${String(m).padStart(2, "0")}-01`;
+      setTab("pms-cal");
+      renderPmsCal();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     };
-    document.getElementById("lv-add-zero").onclick = () => {
-      const m = liveState.month;
-      const maxD = MONTH_DAYS[m - 1];
-      const list = liveState.daily[m] || [];
-      const nextDay = list.length ? Math.min(maxD, Math.max(...list.map(r => r.day)) + 1) : 1;
-      upsertDailyRow(m, nextDay, 0, 0, "空房");
-      renderAll();
-    };
-    document.getElementById("lv-load-sample").onclick = () => {
-      liveState.month = 7;
-      liveState.daily[7] = SAMPLE_DAILY_7.map(x => ({ ...x }));
-      renderAll();
-    };
-    document.getElementById("lv-clear-month").onclick = () => {
-      liveState.daily[liveState.month] = [];
-      renderAll();
+    document.getElementById("lv-quick-book").onclick = () => {
+      const y = Number(liveState.year) || CUR_YEAR;
+      const m = Math.min(12, Math.max(1, Number(liveState.month) || CUR_MONTH));
+      const defIn = (y === CUR_YEAR && m === CUR_MONTH) ? todayYMD() : `${y}-${String(m).padStart(2, "0")}-01`;
+      openBookingModal({ checkIn: defIn, checkOut: addDaysYMD(defIn, 1) });
     };
     document.getElementById("lv-delta").oninput = e => {
       liveState.priceDelta = Number(e.target.value);
@@ -4215,6 +5241,12 @@
     syncExpGroupAndCat();
     document.getElementById("exp-in-dir").onchange = () => syncExpGroupAndCat();
     document.getElementById("exp-in-group").onchange = () => syncExpGroupAndCat();
+    document.getElementById("exp-year").onchange = e => {
+      expYear = Number(e.target.value) || CUR_YEAR;
+      liveState.year = expYear;
+      expGroupFilter = "全部";
+      renderAll();
+    };
     document.getElementById("exp-month").onchange = e => {
       expMonth = Number(e.target.value);
       expGroupFilter = "全部";
@@ -4224,8 +5256,9 @@
     document.getElementById("exp-scope-m").onclick = () => { expScope = "month"; renderExpense(true); };
     document.getElementById("exp-scope-y").onclick = () => { expScope = "year"; renderExpense(true); };
     document.getElementById("exp-add-btn").onclick = () => {
+      const y = Number(expYear) || CUR_YEAR;
       const m = expMonth;
-      const maxD = MONTH_DAYS[m - 1];
+      const maxD = getDaysInMonth(y, m);
       const day = Math.min(maxD, Math.max(1, parseInt(document.getElementById("exp-in-day").value, 10) || 1));
       const dir = document.getElementById("exp-in-dir").value === "in" ? "in" : "out";
       const group = document.getElementById("exp-in-group").value;
@@ -4234,14 +5267,15 @@
       const note = document.getElementById("exp-in-note").value.trim();
       if (isNaN(amount) || amount <= 0) return;
       const nextId = expenseLogs.length ? Math.max(...expenseLogs.map(x => Number(x.id) || 0)) + 1 : 1;
-      expenseLogs.push({ id: nextId, month: m, day, dir, group, cat, amount, note });
+      expenseLogs.push({ id: nextId, year: y, month: m, day, dir, group, cat, amount, note });
       document.getElementById("exp-in-amt").value = "";
       document.getElementById("exp-in-note").value = "";
       renderExpense();
       saveAllState();
     };
     document.getElementById("exp-clear-month").onclick = () => {
-      expenseLogs = expenseLogs.filter(x => Number(x.month) !== expMonth);
+      const y = Number(expYear) || CUR_YEAR;
+      expenseLogs = expenseLogs.filter(x => !((Number(x.year) || CUR_YEAR) === y && Number(x.month) === expMonth));
       expGroupFilter = "全部";
       renderExpense();
       saveAllState();
@@ -4250,14 +5284,23 @@
     document.getElementById("resetBtn").onclick = () => {
       state = { ...DEFAULTS };
       items = DEFAULT_ITEMS.map(x => ({ ...x }));
+      rooms = DEFAULT_ROOMS.map(x => ({ ...x }));
+      bookings = buildSampleBookings();
+      bookingsInited = true;
+      lastBackupAt = 0;
+      backupBannerDismissed = false;
+      calMode = "2w";
+      calAnchor = todayYMD();
+      pmsSearch = ""; pmsFilterStatus = "全部"; pmsFilterChannel = "全部";
+      expandedLiveDay = null;
       b27State = { rev: 500000, adr: 700 };
       b27Fixed = DEFAULT_B27_FIXED.map(x => ({ ...x }));
       sbMonths = SB_PRESETS.p50.map(x => ({ ...x }));
       sbFixed = 202000; sbFixedLinked = true; sbDepr = 0; sbOccScale = 100; sbAdrDelta = 0;
       mxRevsW = [40, 45, 50]; mxAdrs = [600, 650, 700, 750]; mxRevFilter = "全部";
-      liveState = { month: 7, floorPrice: 520, priceDelta: 0, daily: { 7: SAMPLE_DAILY_7.map(x => ({ ...x })) } };
+      liveState = { ...DEFAULT_LIVE };
       expenseLogs = SAMPLE_EXPENSES.map(x => ({ ...x }));
-      expMonth = 7; expScope = "month"; expGroupFilter = "全部";
+      expYear = CUR_YEAR; expMonth = CUR_MONTH; expScope = "month"; expGroupFilter = "全部";
       document.getElementById("b27-rev").value = 500000;
       document.getElementById("b27-adr").value = 700;
       document.getElementById("sb-fixed").value = 202000;
@@ -4267,22 +5310,71 @@
       activeCat = "全部";
       syncInputs();
       syncExpCatOptions();
+      setTab("pms-desk");
       renderAll();
     };
 
-    // Tabs（支持记住上次停留的 Tab + 侧边栏选中态 + 移动端抽屉）
-    const VALID_TABS = ["live", "expense", "cost", "sandbox", "season", "budget27", "matrix", "ctrip", "guide"];
+    // 3 大核心模块导航路由（含二级胶囊、移动端 3 栏底部导航 + 顶部横向子导航、旧版 Tab 兼容）
+    const VALID_TABS = ["pms-desk", "pms-cal", "pms-list", "live", "pricing", "ctrip", "expense", "cost", "plan", "guide"];
     const TAB_META = {
-      live:     ["每日经营与调价", "逐日录入营收与售出间数，自动触发智能预警、预算追赶与动态调价测算"],
-      expense:  ["财务收支与利润表", "酒店标准损益表（USALI 简版 · 含房租口径），利润表与现金流分离，实时对比 2027 全年预算执行率"],
-      cost:     ["成本底盘（变动+固定）", "一站式维护单间夜变动成本与月/年固定成本明细，修改自动联动预算、保本与收支红线"],
-      sandbox:  ["保本与分月沙盘", "调节全年出租率、均价、固定费用与装修折旧，实时查看保本点与 1–12 月目标"],
-      season:   ["淡旺季对比", "基于 7/8 月旺季、5/6/9/10 月平季、4/11 月淡季真实到手价与连住晚数对比毛利"],
-      budget27: ["2027年度预算", "50 万到手营收年度预算编制，区分变动成本单间夜红线与固定费用年度上限"],
-      matrix:   ["房价×营收情景", "自定义多档均价与营收目标对比，内置系统智能定价推荐与分季节价格带"],
-      ctrip:    ["携程历史数据", "2025 与 2026 年携程 eBooking 分月经营与实际到手结算复盘"],
-      guide:    ["使用说明与词典", "4 步快速上手指南、全看板数据勾稽关系、高频避坑答疑、酒店财报词典与精品民宿健康红线"],
+      "pms-desk": ["今日工作台", "前台入住离店一键办理，录单自动驱动经营看板预警与 USALI 损益表"],
+      "pms-cal":  ["房态日历", "6 间客房排房矩阵，点击空格快捷录单、点击订单块直接编辑，自动拦截撞单"],
+      "pms-list": ["预订列表", "按住客姓名、手机号、状态与渠道快速检索管理全部订单"],
+      live:       ["每日经营与调价", "由「住客登记」按入住夜自动聚合每日营收与间夜，实时触发预警、追赶与调价测算"],
+      pricing:    ["定价与情景测算", "切换淡旺季真实毛利对比与多档房价×营收目标矩阵，内置智能推荐价格带"],
+      ctrip:      ["携程历史复盘", "2025 与 2026 年携程 eBooking 分月经营与实际到手结算历史参考"],
+      expense:    ["财务收支与 USALI", "酒店标准损益表（USALI 简版 · 含房租口径），客房与附加消费自动联动住客登记"],
+      cost:       ["成本底盘（变动+固定）", "一站式维护单间夜变动成本与月/年固定成本明细，修改自动联动预算、保本与收支红线"],
+      plan:       ["预算与保本沙盘", "切换保本与分月沙盘及 2027 年度预算编制，实时联动经营看板进度与红线"],
+      guide:      ["使用说明与词典", "4 步快速上手指南、全看板数据勾稽关系、高频避坑答疑与酒店 USALI 财报词典"],
     };
+    const NAV_GROUPS = {
+      pms: [
+        { tab: "pms-desk", label: "今日工作台" },
+        { tab: "pms-cal",  label: "房态日历" },
+        { tab: "pms-list", label: "预订列表" },
+      ],
+      ops: [
+        { tab: "live",    label: "每日经营" },
+        { tab: "pricing", label: "定价测算" },
+        { tab: "ctrip",   label: "携程复盘" },
+      ],
+      fin: [
+        { tab: "expense", label: "财务收支" },
+        { tab: "cost",    label: "成本底盘" },
+        { tab: "plan",    label: "预算沙盘" },
+        { tab: "guide",   label: "使用说明" },
+      ],
+    };
+    const lastGroupTab = { pms: "pms-desk", ops: "live", fin: "expense" };
+    function getGroupForTab(tab) {
+      if (tab === "pms-desk" || tab === "pms-cal" || tab === "pms-list") return "pms";
+      if (tab === "live" || tab === "pricing" || tab === "ctrip") return "ops";
+      return "fin";
+    }
+    function setPricingSubTab(sub) {
+      pricingSubTab = sub === "matrix" ? "matrix" : "season";
+      const onCls = "px-3.5 py-1.5 rounded-full font-medium cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)]";
+      const offCls = "px-3.5 py-1.5 rounded-full font-medium cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+      document.getElementById("pricing-subbtn-season").className = pricingSubTab === "season" ? onCls : offCls;
+      document.getElementById("pricing-subbtn-matrix").className = pricingSubTab === "matrix" ? onCls : offCls;
+      if (activeTab === "pricing") {
+        document.getElementById("tab-season").classList.toggle("hidden", pricingSubTab !== "season");
+        document.getElementById("tab-matrix").classList.toggle("hidden", pricingSubTab !== "matrix");
+      }
+    }
+    function setPlanSubTab(sub) {
+      planSubTab = sub === "budget27" ? "budget27" : "sandbox";
+      const onCls = "px-3.5 py-1.5 rounded-full font-medium cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)]";
+      const offCls = "px-3.5 py-1.5 rounded-full font-medium cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+      document.getElementById("plan-subbtn-sandbox").className = planSubTab === "sandbox" ? onCls : offCls;
+      document.getElementById("plan-subbtn-budget27").className = planSubTab === "budget27" ? onCls : offCls;
+      if (activeTab === "plan") {
+        document.getElementById("tab-sandbox").classList.toggle("hidden", planSubTab !== "sandbox");
+        document.getElementById("tab-budget27").classList.toggle("hidden", planSubTab !== "budget27");
+      }
+    }
+
     const sidebarEl = document.getElementById("sidebar");
     const backdropEl = document.getElementById("mobileBackdrop");
     function openDrawer() {
@@ -4297,23 +5389,69 @@
     document.getElementById("mobileCloseBtn").onclick = closeDrawer;
     backdropEl.onclick = closeDrawer;
 
+    const SIMPLE_SECTIONS = ["pms-desk", "pms-cal", "pms-list", "live", "ctrip", "expense", "cost", "guide"];
     function setTab(name) {
-      if (!VALID_TABS.includes(name)) name = "live";
+      // 向下兼容旧版 Tab ID 与说明页快捷跳转
+      if (name === "season") { pricingSubTab = "season"; name = "pricing"; }
+      else if (name === "matrix") { pricingSubTab = "matrix"; name = "pricing"; }
+      else if (name === "sandbox") { planSubTab = "sandbox"; name = "plan"; }
+      else if (name === "budget27") { planSubTab = "budget27"; name = "plan"; }
+      if (!VALID_TABS.includes(name)) name = "pms-desk";
       activeTab = name;
-      VALID_TABS.forEach(t => {
-        document.getElementById("tab-" + t).classList.toggle("hidden", t !== name);
+
+      SIMPLE_SECTIONS.forEach(t => {
+        const sec = document.getElementById("tab-" + t);
+        if (sec) sec.classList.toggle("hidden", t !== name);
       });
-      document.querySelectorAll(".tab-btn, .mobile-nav-btn").forEach(btn => {
+      const isPricing = name === "pricing";
+      const isPlan = name === "plan";
+      document.getElementById("pricing-sub-nav").classList.toggle("hidden", !isPricing);
+      document.getElementById("tab-season").classList.toggle("hidden", !(isPricing && pricingSubTab === "season"));
+      document.getElementById("tab-matrix").classList.toggle("hidden", !(isPricing && pricingSubTab === "matrix"));
+      document.getElementById("plan-sub-nav").classList.toggle("hidden", !isPlan);
+      document.getElementById("tab-sandbox").classList.toggle("hidden", !(isPlan && planSubTab === "sandbox"));
+      document.getElementById("tab-budget27").classList.toggle("hidden", !(isPlan && planSubTab === "budget27"));
+      setPricingSubTab(pricingSubTab);
+      setPlanSubTab(planSubTab);
+
+      // 桌面侧边栏高亮
+      document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.classList.toggle("is-active", btn.dataset.tab === name);
       });
-      const meta = TAB_META[name] || TAB_META.live;
+
+      // 移动端底部 3 栏大类高亮 + 顶部二级子页面横向胶囊
+      const grp = getGroupForTab(name);
+      lastGroupTab[grp] = name;
+      document.querySelectorAll(".mobile-nav-btn").forEach(btn => {
+        btn.classList.toggle("is-active", btn.dataset.group === grp);
+      });
+      const mobSubEl = document.getElementById("mobileSubNav");
+      const subItems = NAV_GROUPS[grp] || [];
+      mobSubEl.innerHTML = subItems.map(item => {
+        const on = item.tab === name;
+        return `<button type="button" data-mtab="${item.tab}" class="mob-sub-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
+          on ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+             : "bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
+        }">${item.label}</button>`;
+      }).join("");
+      mobSubEl.querySelectorAll(".mob-sub-pill").forEach(b => {
+        b.onclick = () => { setTab(b.dataset.mtab); window.scrollTo({ top: 0, behavior: "smooth" }); };
+      });
+
+      const meta = TAB_META[name] || TAB_META["pms-desk"];
       document.getElementById("pageTitle").textContent = meta[0];
       document.getElementById("pageSubtitle").textContent = meta[1];
       document.getElementById("mobileTabName").textContent = meta[0];
       closeDrawer();
       try { localStorage.setItem("haichun_last_tab", activeTab); } catch (e) {}
     }
-    document.querySelectorAll(".tab-btn, .mobile-nav-btn").forEach(b => (b.onclick = () => { setTab(b.dataset.tab); window.scrollTo({ top: 0, behavior: "smooth" }); }));
+    document.querySelectorAll(".tab-btn").forEach(b => (b.onclick = () => { setTab(b.dataset.tab); window.scrollTo({ top: 0, behavior: "smooth" }); }));
+    document.querySelectorAll(".mobile-nav-btn").forEach(b => (b.onclick = () => {
+      const grp = b.dataset.group;
+      const targetTab = lastGroupTab[grp] || (NAV_GROUPS[grp] && NAV_GROUPS[grp][0].tab) || "pms-desk";
+      setTab(targetTab);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }));
     document.querySelectorAll(".guide-jump").forEach(b => (b.onclick = () => { setTab(b.dataset.goto); window.scrollTo({ top: 0, behavior: "smooth" }); }));
 
     const STORAGE_KEY = "haichun_dashboard_v7";
@@ -4324,8 +5462,10 @@
 
     function buildStatePayload() {
       return {
-        state, items, b27State, b27Fixed, seasons, sbMonths, sbFixed, sbFixedLinked, sbDepr,
-        mxRevsW, mxAdrs, liveState, expenseLogs, expMonth, activeTab
+        state, items, rooms, bookings, bookingsInited, lastBackupAt,
+        b27State, b27Fixed, seasons, sbMonths, sbFixed, sbFixedLinked, sbDepr,
+        mxRevsW, mxAdrs, liveState, expenseLogs, expYear, expMonth,
+        activeTab, pricingSubTab, planSubTab,
       };
     }
 
@@ -4333,6 +5473,22 @@
       if (!saved || typeof saved !== "object") return false;
       if (saved.state) state = { adr: Number(saved.state.adr) || DEFAULTS.adr, ppl: Number(saved.state.ppl) || DEFAULTS.ppl, stay: Number(saved.state.stay) || DEFAULTS.stay };
       if (Array.isArray(saved.items)) items = saved.items.map(normalizeCostItem).filter(Boolean);
+      if (Array.isArray(saved.rooms) && saved.rooms.length) {
+        rooms = saved.rooms.map((r, i) => ({
+          id: String(r.id || `r${i + 1}`),
+          name: String(r.name || (DEFAULT_ROOMS[i] ? DEFAULT_ROOMS[i].name : `房间${i + 1}`)),
+          desc: String(r.desc || ""),
+        }));
+      }
+      if (Array.isArray(saved.bookings)) {
+        bookings = saved.bookings.map((b, i) => normalizeBooking(b, 1001 + i)).filter(Boolean);
+        bookingsInited = true;
+      } else if (!saved.bookingsInited) {
+        // 向下兼容旧版 v7 缓存：首次升级进来时保留全部原有成本/财务数据，并预置当月示例订单方便体验
+        bookings = buildSampleBookings();
+        bookingsInited = true;
+      }
+      if (typeof saved.lastBackupAt === "number") lastBackupAt = saved.lastBackupAt;
       if (saved.b27State) b27State = { ...b27State, ...saved.b27State };
       if (Array.isArray(saved.b27Fixed)) b27Fixed = saved.b27Fixed;
       if (Array.isArray(saved.seasons)) seasons = saved.seasons;
@@ -4342,9 +5498,19 @@
       if (typeof saved.sbDepr === "number") sbDepr = saved.sbDepr;
       if (Array.isArray(saved.mxRevsW)) mxRevsW = saved.mxRevsW;
       if (Array.isArray(saved.mxAdrs)) mxAdrs = saved.mxAdrs;
-      if (saved.liveState) liveState = { ...liveState, ...saved.liveState };
+      if (saved.liveState) {
+        liveState = {
+          year: Number(saved.liveState.year) || CUR_YEAR,
+          month: Math.min(12, Math.max(1, Number(saved.liveState.month) || CUR_MONTH)),
+          floorPrice: Math.max(0, Number(saved.liveState.floorPrice) || DEFAULT_LIVE.floorPrice),
+          priceDelta: Number(saved.liveState.priceDelta) || 0,
+        };
+      }
       if (Array.isArray(saved.expenseLogs)) expenseLogs = saved.expenseLogs.map((r, i) => normalizeExpenseLog(r, i + 1)).filter(Boolean);
+      if (typeof saved.expYear === "number") expYear = saved.expYear;
       if (typeof saved.expMonth === "number") expMonth = saved.expMonth;
+      if (saved.pricingSubTab) pricingSubTab = saved.pricingSubTab;
+      if (saved.planSubTab) planSubTab = saved.planSubTab;
       document.getElementById("b27-rev").value = b27State.rev;
       document.getElementById("b27-adr").value = b27State.adr;
       document.getElementById("sb-fixed").value = sbFixed;
@@ -4416,8 +5582,12 @@
         bDesk.innerHTML = `<span class="status-dot ${dot}"></span><span>${text}</span>`;
       }
       if (bMob) {
-        bMob.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium rounded-full border border-[var(--border)]/80 bg-[var(--card)] hover:bg-[var(--secondary)] cursor-pointer ${cls}`;
-        bMob.innerHTML = `<span class="status-dot ${dot}"></span><span>${mobText}</span>`;
+        if (hasCloudEndpoint()) {
+          bMob.className = `hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium rounded-full border border-[var(--border)]/80 bg-[var(--card)] hover:bg-[var(--secondary)] cursor-pointer ${cls}`;
+          bMob.innerHTML = `<span class="status-dot ${dot}"></span><span>${mobText}</span>`;
+        } else {
+          bMob.className = "hidden";
+        }
       }
       if (hint) hint.textContent = sideTxt;
     }
@@ -4701,21 +5871,21 @@
       const bd = document.getElementById("saveNowBtnDesktop");
       const bm = document.getElementById("saveNowBtnMobile");
       if (bd) {
-        bd.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-full bg-[var(--success)] text-white cursor-pointer";
+        bd.className = "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full bg-[var(--success)] text-white cursor-pointer";
         bd.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>已保存</span>`;
       }
       if (bm) {
-        bm.className = "inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium rounded-full bg-[var(--success)] text-white cursor-pointer";
-        bm.innerHTML = `<span>已保存 ✓</span>`;
+        bm.className = "hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium rounded-full bg-[var(--success)] text-white cursor-pointer";
+        bm.innerHTML = `<span>已保存</span>`;
       }
       clearTimeout(_btnResetTimer);
       _btnResetTimer = setTimeout(() => {
         if (bd) {
-          bd.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer";
+          bd.className = "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full border border-[var(--border)]/80 bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer";
           bd.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>保存</span>`;
         }
         if (bm) {
-          bm.className = "inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer";
+          bm.className = "hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium rounded-full border border-[var(--border)]/80 bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer";
           bm.innerHTML = `<span>保存</span>`;
         }
       }, 1800);
@@ -4778,8 +5948,11 @@
 
     loadCloudCfg();
     syncInputs();
+    syncRoomSelectOptions();
     syncExpCatOptions();
     setCostSubTab("var");
+    setPricingSubTab(pricingSubTab);
+    setPlanSubTab(planSubTab);
     setTab(activeTab);
     _origRenderAll();
     renderCtrip();
