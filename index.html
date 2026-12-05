@@ -32,7 +32,7 @@
     input[type="number"]::-webkit-inner-spin-button { opacity: 0.4; }
     .num { font-variant-numeric: tabular-nums; }
     @media print {
-      header button, header label, nav, #cat-filters, #mx-rev-filters, .sb-preset, #addItemBtn, #mx-reset-btn, #sb-sync-btn, #lv-delta-reset { display: none !important; }
+      header button, header label, nav, #cat-filters, #mx-rev-filters, .sb-preset, #addItemBtn, #mx-reset-btn, #sb-sync-btn, #lv-delta-reset, #lv-add-day, #lv-add-zero, #lv-load-sample, #lv-clear-month { display: none !important; }
       body { background: #ffffff !important; }
       section.hidden { display: block !important; page-break-before: always; }
     }
@@ -44,7 +44,7 @@
     <header class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[var(--border)]">
       <div class="space-y-1 min-w-0">
         <h1 class="text-lg sm:text-xl font-semibold tracking-tight">海春暖院民宿｜2026 变动成本测算表</h1>
-        <p class="text-xs text-[var(--muted-foreground)]">独立网页版看板 · 含 7 大模块（变动成本/保本沙盘/预算/智能定价/本月经营联动调价助手），修改自动保存在本机</p>
+        <p class="text-xs text-[var(--muted-foreground)]">独立网页版看板 · 含每日经营台账、自动预警中心、保本沙盘与动态调价助手，修改自动保存在本机</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <button onclick="window.print()" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
@@ -84,7 +84,7 @@
         6. 2025/2026 携程财务数据
       </button>
       <button data-tab="live" class="tab-btn px-3.5 py-1.5 text-xs font-medium rounded-md transition cursor-pointer">
-        7. 本月经营联动与调价助手
+        7. 每日经营台账与动态调价助手
       </button>
     </nav>
 
@@ -686,51 +686,58 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 7: 本月经营联动与调价助手 ==================== -->
+    <!-- ==================== TAB 7: 每日经营台账与动态调价助手 ==================== -->
     <section id="tab-live" class="hidden space-y-5">
-      <!-- 顶部极简输入区（MTD 本月累计） -->
+      <!-- 顶部模块：自动经营分析与智能预警中心（KPI 卡片上方） -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm font-semibold">自动经营分析与智能预警中心</h2>
+            <span id="lv-alert-status" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-[var(--success)]/15 text-[var(--success)]">健康</span>
+          </div>
+          <span id="lv-alert-meta" class="text-xs text-[var(--muted-foreground)] num">按每日台账实时重算 · 单间夜边际变动成本 ¥119.4</span>
+        </div>
+
+        <!-- 红/黄/绿分级智能预警列表 -->
+        <div id="lv-alert-list" class="space-y-2 text-xs"></div>
+
+        <!-- 一句话自动经营诊断 -->
+        <div id="lv-summary-box" class="p-3 rounded-md bg-[var(--background)] border border-[var(--border)] space-y-1">
+          <div class="text-xs font-semibold text-[var(--primary)]">一句话自动经营诊断</div>
+          <p id="lv-summary-text" class="text-xs leading-relaxed text-[var(--foreground)]"></p>
+        </div>
+      </div>
+
+      <!-- 月份切换 / 底价红线 + 核心 KPI 卡片 -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-semibold">一、本月经营实况录入（MTD 累计）</h2>
+            <h2 class="text-sm font-semibold">一、本月核心经营指标（由下方每日台账自动汇总）</h2>
             <p id="lv-bud-ref" class="text-xs text-[var(--muted-foreground)] mt-0.5">读取自 Tab 2 对应月份预算 · 实时联动 Tab 1 单间夜边际变动成本</p>
           </div>
-          <span id="lv-marg-badge" class="px-2.5 py-1 text-xs rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)] num">边际变动成本 ¥119.4/间夜</span>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)]">
+              <span class="text-[var(--muted-foreground)]">月份</span>
+              <select id="lv-month" class="num font-semibold bg-transparent outline-none">
+                <option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option>
+                <option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option>
+                <option value="7">7 月（旺季）</option><option value="8">8 月（旺季）</option><option value="9">9 月</option>
+                <option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月（闭店）</option>
+              </select>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)]">
+              <span class="text-[var(--muted-foreground)]">心理底价红线(元)</span>
+              <input id="lv-floor" type="number" min="0" step="10" class="w-16 num font-semibold text-right bg-[var(--card)] border border-[var(--border)] rounded px-1.5 py-0.5" />
+            </label>
+            <span id="lv-marg-badge" class="px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)] num">全成本 ¥0/间夜</span>
+          </div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs">
-          <label class="flex flex-col gap-1 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
-            <span class="text-[var(--muted-foreground)]">选择月份</span>
-            <select id="lv-month" class="num font-semibold bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1">
-              <option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option>
-              <option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option>
-              <option value="7">7 月（旺季）</option><option value="8">8 月（旺季）</option><option value="9">9 月</option>
-              <option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月（闭店）</option>
-            </select>
-          </label>
-          <label class="flex flex-col gap-1 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
-            <span id="lv-days-lbl" class="text-[var(--muted-foreground)]">本月已过天数 (1~31)</span>
-            <input id="lv-days" type="number" min="1" max="31" step="1" class="num font-semibold text-right bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
-          </label>
-          <label class="flex flex-col gap-1 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
-            <span class="text-[var(--muted-foreground)]">本月已售间夜数</span>
-            <input id="lv-nights" type="number" min="0" step="1" class="num font-semibold text-right bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
-          </label>
-          <label class="flex flex-col gap-1 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
-            <span class="text-[var(--muted-foreground)]">本月已实现到手营收(元)</span>
-            <input id="lv-rev" type="number" min="0" step="100" class="num font-semibold text-right bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
-          </label>
-          <label class="flex flex-col gap-1 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)] col-span-2 sm:col-span-1">
-            <span class="text-[var(--muted-foreground)]">心理底价红线(元)</span>
-            <input id="lv-floor" type="number" min="0" step="10" class="num font-semibold text-right bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
-          </label>
-        </div>
-
-        <!-- 实时自动产出指标条 -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+        <!-- 实时自动产出 KPI 条 -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <div class="p-3 rounded-md bg-[var(--background)] border border-[var(--border)]">
             <div class="text-xs text-[var(--muted-foreground)]">当前实际均价 ADR</div>
-            <div id="lv-act-adr" class="text-lg font-bold num mt-0.5 text-[var(--primary)]">¥0</div>
+            <div id="lv-act-adr" class="text-lg font-bold num mt-0.5 text-[var(--primary)]">—</div>
             <div id="lv-bud-adr" class="text-xs text-[var(--muted-foreground)] num">预算 ¥0</div>
           </div>
           <div class="p-3 rounded-md bg-[var(--background)] border border-[var(--border)]">
@@ -751,12 +758,68 @@
         </div>
       </div>
 
+      <!-- 每日经营台账录入与明细 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">二、每日经营台账（逐日录入营收与售出间数，自动触发上方预警与诊断）</h2>
+            <p id="lv-ledger-hint" class="text-xs text-[var(--muted-foreground)] mt-0.5">共 6 间房 · 录入空房日（0 间）可自动触发连续空房预警；表格内数字也可直接修改</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button id="lv-add-zero" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer">+ 记一天空房(0间)</button>
+            <button id="lv-load-sample" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer">载入7月示例</button>
+            <button id="lv-clear-month" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--error)]/10 text-[var(--error)] cursor-pointer">清空本月</button>
+          </div>
+        </div>
+
+        <!-- 快速录入栏 -->
+        <div class="flex flex-wrap items-end gap-2 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-xs">
+          <label class="flex flex-col gap-1">
+            <span id="lv-in-day-lbl" class="text-[var(--muted-foreground)]">日期 (1~31日)</span>
+            <input id="lv-in-day" type="number" min="1" max="31" value="1" class="w-16 text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-[var(--muted-foreground)]">售出间数 (0~6)</span>
+            <input id="lv-in-rooms" type="number" min="0" max="6" step="1" value="4" class="w-20 text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-[var(--muted-foreground)]">当日到手营收 (元)</span>
+            <input id="lv-in-rev" type="number" min="0" step="10" value="3000" class="w-28 text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+          </label>
+          <label class="flex flex-col gap-1 flex-1 min-w-[140px]">
+            <span class="text-[var(--muted-foreground)]">备注（可选）</span>
+            <input id="lv-in-note" type="text" placeholder="如：周末满房 / 台风停航" class="bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+          </label>
+          <button id="lv-add-day" type="button" class="px-3.5 py-1.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">录入 / 更新当天</button>
+        </div>
+
+        <!-- 每日台账明细表 -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse min-w-[660px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="text-left py-2 pr-2 font-medium">日期</th>
+                <th class="text-right py-2 px-2 font-medium">售出间数(0~6)</th>
+                <th class="text-right py-2 px-2 font-medium">当日出租率</th>
+                <th class="text-right py-2 px-2 font-medium">当日到手营收(元)</th>
+                <th class="text-right py-2 px-2 font-medium">当日均价 ADR</th>
+                <th class="text-left py-2 px-2 font-medium">状态标签</th>
+                <th class="text-left py-2 px-2 font-medium">备注</th>
+                <th class="text-center py-2 pl-2 font-medium">操作</th>
+              </tr>
+            </thead>
+            <tbody id="lv-daily-body"></tbody>
+            <tfoot id="lv-daily-foot"></tfoot>
+          </table>
+        </div>
+      </div>
+
       <!-- 模块一 + 模块二 并排布局 -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <!-- 模块一：预算进度与剩余天数追赶测算 -->
         <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-sm font-semibold">二、预算进度与剩余天数追赶测算</h2>
+            <h2 class="text-sm font-semibold">三、预算进度与剩余天数追赶测算</h2>
             <span id="lv-pace-badge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-[var(--secondary)]">计算中</span>
           </div>
 
@@ -812,7 +875,7 @@
         <!-- 模块二：四象限定价诊断卡片 -->
         <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3.5">
           <div class="flex items-center justify-between gap-2">
-            <h2 class="text-sm font-semibold">三、四象限定价诊断</h2>
+            <h2 class="text-sm font-semibold">四、四象限定价诊断</h2>
             <span id="lv-quad-tag" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-[var(--primary)]/15 text-[var(--primary)]">诊断中</span>
           </div>
 
@@ -848,7 +911,7 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-semibold">四、调价划算吗？（边际贡献盈亏平衡沙盘）</h2>
+            <h2 class="text-sm font-semibold">五、调价划算吗？（边际贡献盈亏平衡沙盘）</h2>
             <p class="text-xs text-[var(--muted-foreground)] mt-0.5">公式：利润打平所需间夜变化率 = (当前ADR − 边际变动成本) ÷ (调整后ADR − 边际变动成本) − 1</p>
           </div>
           <button id="lv-delta-reset" type="button" class="px-2.5 py-1 text-xs rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer">滑块归零</button>
@@ -1001,15 +1064,26 @@
     let sbOccScale = 100;
     let sbAdrDelta = 0;
 
+    const SAMPLE_DAILY_7 = [
+      { day: 1, rooms: 4, rev: 3040, note: "暑期开启" },
+      { day: 2, rooms: 5, rev: 3850, note: "周五小高峰" },
+      { day: 3, rooms: 5, rev: 3900, note: "周六近满房" },
+      { day: 4, rooms: 3, rev: 2280, note: "周日回落" },
+      { day: 5, rooms: 3, rev: 2250, note: "平日稳价" },
+      { day: 6, rooms: 2, rev: 1520, note: "平日" },
+    ];
     const DEFAULT_LIVE = {
       month: 7,
-      elapsedDays: Math.min(Math.max(1, new Date().getDate()), 31),
-      soldNights: Math.round(Math.min(Math.max(1, new Date().getDate()), 31) * 6 * 0.58),
-      actualRev: Math.round(Math.min(Math.max(1, new Date().getDate()), 31) * 6 * 0.58) * 760,
       floorPrice: 520,
       priceDelta: 0,
+      daily: { 7: SAMPLE_DAILY_7.map(x => ({ ...x })) },
     };
-    let liveState = { ...DEFAULT_LIVE };
+    let liveState = {
+      month: DEFAULT_LIVE.month,
+      floorPrice: DEFAULT_LIVE.floorPrice,
+      priceDelta: DEFAULT_LIVE.priceDelta,
+      daily: { 7: SAMPLE_DAILY_7.map(x => ({ ...x })) },
+    };
     let activeTab = "live";
 
     const fmtY = v => v.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1571,58 +1645,148 @@
       });
     }
 
-    function renderLive(catTotals) {
+    function renderLive(catTotals, skipDailyRebuild = false) {
       const pureV = ["早餐", "观光车票", "布草洗涤+运费", "一次性耗材", "洗护用品", "迷你吧", "矿泉水", "伴手礼"]
         .reduce((s, k) => s + (catTotals[k] || 0), 0);
       const n26 = state.adr > 0 ? state.rev26 / state.adr : 444.82;
       const utilInc = Math.max(0, (catTotals["水电"] || 0) - 6000 / n26);
       const marginalV = pureV + utilInc;
 
+      if (!liveState.daily || typeof liveState.daily !== "object") liveState.daily = {};
       const m = Math.min(12, Math.max(1, Number(liveState.month) || 7));
       const monthDays = MONTH_DAYS[m - 1];
-      const elapsedDays = Math.min(monthDays, Math.max(1, Number(liveState.elapsedDays) || 1));
-      liveState.elapsedDays = elapsedDays;
-      const soldNights = Math.max(0, Number(liveState.soldNights) || 0);
-      const actualRev = Math.max(0, Number(liveState.actualRev) || 0);
       const floorPrice = Math.max(0, Number(liveState.floorPrice) || 0);
       const priceDelta = Number(liveState.priceDelta) || 0;
+      const dailyList = (liveState.daily[m] || []).slice().sort((a, b) => a.day - b.day);
+      liveState.daily[m] = dailyList;
 
-      // 同步表单控件（避免覆盖当前聚焦输入框）
+      // 同步基础控件
       const syncLv = (id, val) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = val; };
       syncLv("lv-month", m);
-      document.getElementById("lv-days").max = monthDays;
-      document.getElementById("lv-days-lbl").textContent = `本月已过天数 (1~${monthDays})`;
-      syncLv("lv-days", elapsedDays);
-      syncLv("lv-nights", soldNights);
-      syncLv("lv-rev", actualRev);
       syncLv("lv-floor", floorPrice);
       syncLv("lv-delta", priceDelta);
+      document.getElementById("lv-in-day").max = monthDays;
+      document.getElementById("lv-in-day-lbl").textContent = `日期 (1~${monthDays}日)`;
+      if (!skipDailyRebuild) {
+        const nextD = dailyList.length ? Math.min(monthDays, dailyList[dailyList.length - 1].day + 1) : 1;
+        syncLv("lv-in-day", nextD);
+      }
 
-      // 读取 Tab 2 对应月份预算
+      // 读取 Tab 2 对应月份预算 & 当月单房全成本
       const sbM = sbMonths[m - 1];
       const budOcc = Math.min(100, Math.max(0, sbM.occ * (sbOccScale / 100))) / 100;
       const budAdr = sbM.adr > 0 ? Math.max(0, sbM.adr + sbAdrDelta) : 0;
       const monthAvail = monthDays * 6;
       const budNights = monthAvail * budOcc;
       const budRev = budNights * budAdr;
+      const monthlyFix = (sbFixed + sbDepr + 6000) / 12;
 
+      // 由每日台账汇总 MTD 实绩
+      const hasData = dailyList.length > 0;
+      const elapsedDays = hasData ? Math.min(monthDays, Math.max(...dailyList.map(r => r.day))) : 0;
+      const soldNights = dailyList.reduce((s, r) => s + (Number(r.rooms) || 0), 0);
+      const actualRev = dailyList.reduce((s, r) => s + (Number(r.rev) || 0), 0);
       const availSoFar = elapsedDays * 6;
       const actualAdr = soldNights > 0 ? actualRev / soldNights : 0;
       const actualOcc = availSoFar > 0 ? soldNights / availSoFar : 0;
       const actualMargin = actualRev - soldNights * marginalV;
       const actualMRate = actualRev > 0 ? actualMargin / actualRev : 0;
 
-      document.getElementById("lv-marg-badge").textContent = `单间夜边际变动成本 ¥${marginalV.toFixed(1)}`;
+      // 当月单房全成本（月均固定成本 ÷ 本月预计间夜 + 边际变动成本）
+      const denomNights = Math.max(budNights, soldNights, 1);
+      const monthlyFullUnitCost = marginalV + monthlyFix / denomNights;
+
+      // 连续空房天数 & 最近一天 ADR & 最近连续 3 天 ≥ 5 间
+      let maxZeroStreak = 0, curZero = 0;
+      for (let i = 0; i < dailyList.length; i++) {
+        const r = dailyList[i];
+        const prev = i > 0 ? dailyList[i - 1] : null;
+        if ((Number(r.rooms) || 0) === 0) {
+          curZero = (prev && prev.day === r.day - 1) ? curZero + 1 : 1;
+          if (curZero > maxZeroStreak) maxZeroStreak = curZero;
+        } else {
+          curZero = 0;
+        }
+      }
+      const lastEntry = dailyList.length ? dailyList[dailyList.length - 1] : null;
+      const lastDayAdr = (lastEntry && lastEntry.rooms > 0) ? (lastEntry.rev / lastEntry.rooms) : 0;
+      let recent3Ge5 = false;
+      if (dailyList.length >= 3) {
+        const last3 = dailyList.slice(-3);
+        recent3Ge5 = last3.every(r => (Number(r.rooms) || 0) >= 5);
+      }
+
+      document.getElementById("lv-alert-meta").textContent = `按每日台账实时重算 · 边际变动成本 ¥${marginalV.toFixed(1)} · 当月单房全成本约 ¥${Math.round(monthlyFullUnitCost)}`;
+      document.getElementById("lv-marg-badge").textContent = `当月单房全成本 ¥${Math.round(monthlyFullUnitCost)}/间夜`;
       document.getElementById("lv-bud-ref").textContent = `${m} 月预算（联动 Tab 2）：出租率 ${fmtP(budOcc)} · 均价 ¥${fmt0(budAdr)} · 目标营收 ¥${fmt0(budRev)}（${budNights.toFixed(1)} 间夜）`;
 
       document.getElementById("lv-act-adr").textContent = actualAdr > 0 ? "¥" + fmt0(actualAdr) : "—";
       document.getElementById("lv-bud-adr").textContent = budAdr > 0 ? `预算 ¥${fmt0(budAdr)}（${actualAdr > 0 ? (actualAdr >= budAdr ? "+" : "") + Math.round(actualAdr - budAdr) : "—"}）` : "本月无预算(闭店)";
-      document.getElementById("lv-act-occ").textContent = fmtP(actualOcc);
+      document.getElementById("lv-act-occ").textContent = hasData ? fmtP(actualOcc) : "0.0%";
       document.getElementById("lv-bud-occ").textContent = `预算 ${fmtP(budOcc)}（已售 ${soldNights}/${availSoFar} 间夜）`;
       document.getElementById("lv-act-margin").textContent = (actualMargin >= 0 ? "¥" : "-¥") + fmt0(Math.abs(actualMargin));
       document.getElementById("lv-act-mrate").textContent = `毛利率 ${fmtP(actualMRate)}（扣变动成本后）`;
       document.getElementById("lv-bud-rev").textContent = "¥" + fmt0(budRev);
       document.getElementById("lv-bud-nights").textContent = `预算 ${budNights.toFixed(1)} 间夜 / 可售 ${monthAvail} 间夜`;
+
+      // ---------- 每日台账渲染 ----------
+      if (!skipDailyRebuild) {
+        if (!dailyList.length) {
+          document.getElementById("lv-daily-body").innerHTML = `<tr><td colspan="8" class="py-5 text-center text-[var(--muted-foreground)]">本月暂无每日记录，请在上方录入当日售出间数与营收，或点击「载入7月示例」体验。</td></tr>`;
+          document.getElementById("lv-daily-foot").innerHTML = "";
+        } else {
+          document.getElementById("lv-daily-body").innerHTML = dailyList.map((r, idx) => {
+            const dAdr = r.rooms > 0 ? r.rev / r.rooms : 0;
+            const dOcc = r.rooms / 6;
+            const tags = [];
+            if (r.rooms === 0) tags.push(`<span class="px-1.5 py-0.5 rounded bg-[var(--warning)]/15 text-[var(--warning)]">空房</span>`);
+            if (r.rooms >= 5) tags.push(`<span class="px-1.5 py-0.5 rounded bg-[var(--success)]/15 text-[var(--success)]">热销</span>`);
+            if (dAdr > 0 && dAdr < floorPrice) tags.push(`<span class="px-1.5 py-0.5 rounded bg-[var(--error)]/15 text-[var(--error)] font-medium">破底价</span>`);
+            return `<tr class="border-b border-[var(--border)]/60 hover:bg-[var(--secondary)]/30">
+              <td class="py-1.5 pr-2 font-medium num whitespace-nowrap">${m}月${r.day}日</td>
+              <td class="py-1 px-2 text-right"><input data-di="${idx}" data-df="rooms" type="number" min="0" max="6" step="1" value="${r.rooms}" class="lv-dinp w-14 text-right num bg-[var(--background)] border border-[var(--border)] rounded px-1.5 py-0.5" /></td>
+              <td data-docc="${idx}" class="py-1.5 px-2 text-right num text-[var(--muted-foreground)]">${fmtP(dOcc)}</td>
+              <td class="py-1 px-2 text-right"><input data-di="${idx}" data-df="rev" type="number" min="0" step="10" value="${r.rev}" class="lv-dinp w-20 text-right num bg-[var(--background)] border border-[var(--border)] rounded px-1.5 py-0.5" /></td>
+              <td data-dadr="${idx}" class="py-1.5 px-2 text-right num font-medium ${dAdr > 0 && dAdr < floorPrice ? 'text-[var(--error)]' : ''}">${dAdr > 0 ? "¥" + fmt0(dAdr) : "—"}</td>
+              <td class="py-1.5 px-2 whitespace-nowrap space-x-1">${tags.join("") || '<span class="text-[var(--muted-foreground)]">正常</span>'}</td>
+              <td class="py-1.5 px-2 text-[var(--muted-foreground)]">${r.note || "—"}</td>
+              <td class="py-1.5 pl-2 text-center"><button data-ddel="${idx}" class="lv-ddel text-[var(--error)] hover:underline cursor-pointer">删</button></td>
+            </tr>`;
+          }).join("");
+          document.getElementById("lv-daily-foot").innerHTML = `<tr class="font-semibold bg-[var(--secondary)]/60">
+            <td class="py-2 pr-2">已录 ${dailyList.length} 天（截至 ${elapsedDays} 日）</td>
+            <td class="py-2 px-2 text-right num">${soldNights} 间夜</td>
+            <td class="py-2 px-2 text-right num">${fmtP(actualOcc)}</td>
+            <td class="py-2 px-2 text-right num text-[var(--primary)]">¥${fmt0(actualRev)}</td>
+            <td class="py-2 px-2 text-right num">${actualAdr > 0 ? "¥" + fmt0(actualAdr) : "—"}</td>
+            <td colspan="3" class="py-2 pl-2 font-normal text-[var(--muted-foreground)]">累计毛利贡献 ¥${fmt0(actualMargin)}</td>
+          </tr>`;
+
+          document.querySelectorAll(".lv-dinp").forEach(inp => {
+            inp.oninput = () => {
+              const i = Number(inp.dataset.di), f = inp.dataset.df, v = parseFloat(inp.value);
+              if (!isNaN(v) && v >= 0) {
+                liveState.daily[m][i][f] = f === "rooms" ? Math.min(6, Math.round(v)) : v;
+                const row = liveState.daily[m][i];
+                const dOccEl = document.querySelector(`[data-docc="${i}"]`);
+                const dAdrEl = document.querySelector(`[data-dadr="${i}"]`);
+                if (dOccEl) dOccEl.textContent = fmtP(row.rooms / 6);
+                if (dAdrEl) dAdrEl.textContent = row.rooms > 0 ? "¥" + fmt0(row.rev / row.rooms) : "—";
+                renderLive(catTotals, true);
+                try {
+                  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    state, items, b27State, b27Fixed, seasons, sbMonths, sbFixed, sbFixedLinked, sbDepr, mxRevsW, mxAdrs, liveState, activeTab
+                  }));
+                } catch (e) {}
+              }
+            };
+            inp.onchange = () => renderAll();
+          });
+          document.querySelectorAll(".lv-ddel").forEach(btn => {
+            btn.onclick = () => { liveState.daily[m].splice(Number(btn.dataset.ddel), 1); renderAll(); };
+          });
+        }
+      }
 
       // ---------- 模块一：预算进度与剩余天数追赶 ----------
       const timePct = elapsedDays / monthDays;
@@ -1637,7 +1801,11 @@
       document.getElementById("lv-rev-bar").style.width = `${Math.min(100, revPct * 100).toFixed(1)}%`;
 
       const pBadge = document.getElementById("lv-pace-badge");
-      if (budRev <= 0) {
+      if (!hasData) {
+        pBadge.textContent = "待录入台账";
+        pBadge.className = "px-2 py-0.5 text-xs font-semibold rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)]";
+        document.getElementById("lv-pace-note").textContent = "录入每日售出间数和营收后，自动对比时间进度与预算进度。";
+      } else if (budRev <= 0) {
         pBadge.textContent = "闭店 / 无预算月";
         pBadge.className = "px-2 py-0.5 text-xs font-semibold rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)]";
         document.getElementById("lv-pace-note").textContent = `${m} 月在 Tab 2 预算为 0（季节性闭店），当前产生营收均属额外增收。`;
@@ -1680,11 +1848,169 @@
       document.getElementById("lv-req-adr").textContent = remGap <= 0 ? "已达标" : (reqRemAdr > 0 ? "¥" + fmt0(reqRemAdr) : "—");
 
       const owEl = document.getElementById("lv-overload-warn");
-      if (remGap > 0 && reqRemOcc > 0.85) {
+      if (hasData && remGap > 0 && reqRemOcc > 0.85) {
         owEl.classList.remove("hidden");
         owEl.textContent = `⚠️ 预警：剩余 ${remDays} 天需要达到 ${isFinite(reqRemOcc) ? fmtP(reqRemOcc) : "超100%"} 的出租率才能填平 ¥${fmt0(remGap)} 缺口，已超过 85% 满载红线！剩余天数超负荷，建议保利润而非硬冲量。`;
       } else {
         owEl.classList.add("hidden");
+      }
+
+      // ---------- 顶部模块：自动经营分析与智能预警中心 ----------
+      const alertListEl = document.getElementById("lv-alert-list");
+      const alertStatusEl = document.getElementById("lv-alert-status");
+      const summaryBoxEl = document.getElementById("lv-summary-box");
+      const summaryTextEl = document.getElementById("lv-summary-text");
+
+      if (!hasData) {
+        alertStatusEl.textContent = "待录入数据";
+        alertStatusEl.className = "px-2 py-0.5 text-xs font-semibold rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)]";
+        alertListEl.innerHTML = `<div class="p-3 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">请先在下方录入本月每日营收与售出间数，系统将自动生成分析与预警。</div>`;
+        summaryBoxEl.classList.add("hidden");
+      } else {
+        summaryBoxEl.classList.remove("hidden");
+        const alerts = [];
+
+        // 1. 🔴 进度严重落后 / 目标超负荷预警
+        if (budRev > 0 && (relPace < -0.20 || (remGap > 0 && reqRemOcc > 0.85))) {
+          const behindTxt = paceDiff < 0 ? `当前落后时间进度 ¥${fmt0(Math.abs(paceDiff))}（${(relPace * 100).toFixed(1)}%）` : `剩余营收缺口 ¥${fmt0(remGap)}`;
+          const occTxt = isFinite(reqRemOcc) ? fmtP(reqRemOcc) : "超 100%";
+          alerts.push({
+            level: "error",
+            title: "🔴 进度严重落后 / 目标超负荷预警",
+            msg: `${behindTxt}，完成本月预算剩余 ${remDays} 天需达 ${occTxt} 出租率。剩余天数常规售卖已超负荷，建议优先保利润与均价，勿盲目破价冲量。`,
+          });
+        }
+
+        // 2. 🔴 破价 / 跌破红线预警
+        const mtdUnderFloor = actualAdr > 0 && actualAdr < floorPrice;
+        const mtdUnderFull = actualAdr > 0 && actualAdr < monthlyFullUnitCost;
+        const lastUnderFloor = lastDayAdr > 0 && lastDayAdr < floorPrice;
+        const lastUnderFull = lastDayAdr > 0 && lastDayAdr < monthlyFullUnitCost;
+        if (mtdUnderFloor || mtdUnderFull || lastUnderFloor || lastUnderFull) {
+          const reasons = [];
+          if (mtdUnderFloor) reasons.push(`本月实际均价 ¥${fmt0(actualAdr)} 低于心理底价 ¥${fmt0(floorPrice)}`);
+          if (lastUnderFloor && !mtdUnderFloor) reasons.push(`最近一天(${m}月${lastEntry.day}日)均价 ¥${fmt0(lastDayAdr)} 低于心理底价 ¥${fmt0(floorPrice)}`);
+          if (mtdUnderFull) reasons.push(`本月均价 ¥${fmt0(actualAdr)} 低于当月单房全成本 ¥${Math.round(monthlyFullUnitCost)}`);
+          else if (lastUnderFull) reasons.push(`最近一天均价 ¥${fmt0(lastDayAdr)} 低于当月单房全成本 ¥${Math.round(monthlyFullUnitCost)}`);
+          alerts.push({
+            level: "error",
+            title: "🔴 破价 / 跌破红线预警",
+            msg: `${reasons.join("；")}。当前成交价已跌破底价红线，正在稀释品牌定位与毛利，请立即检查渠道活动叠加或回调房价。`,
+          });
+        }
+
+        // 3. 🟡 连续空房预警（非闭店月，连续 >= 3 天为 0）
+        if (budRev > 0 && maxZeroStreak >= 3) {
+          alerts.push({
+            level: "warning",
+            title: "🟡 连续空房预警",
+            msg: `已连续 ${maxZeroStreak} 天空房（0 间售出），请优先排查天气/船期停航、携程排名下滑或房态设置问题，再决定是否调价。`,
+          });
+        }
+
+        // 4. 🟡 进度偏慢 / 低价换量预警
+        if (budRev > 0 && relPace < -0.10 && relPace >= -0.20 && !(remGap > 0 && reqRemOcc > 0.85)) {
+          alerts.push({
+            level: "warning",
+            title: "🟡 进度偏慢预警",
+            msg: `本月营收落后时间进度 ¥${fmt0(Math.abs(paceDiff))}（${(relPace * 100).toFixed(1)}%），请重点关注未来 7 天周末预订转化与曝光排名。`,
+          });
+        }
+        if (budRev > 0 && actualAdr > 0 && actualAdr < budAdr && actualOcc >= budOcc) {
+          alerts.push({
+            level: "warning",
+            title: "🟡 低价换量预警",
+            msg: `当前出租率（${fmtP(actualOcc)}）高于预算但实际均价（¥${fmt0(actualAdr)}）低于预算（¥${fmt0(budAdr)}）。当前靠低价换了高出租率，耗材与人力成本偏高，建议逐步回调房价。`,
+          });
+        }
+
+        // 5. 🟢 涨价机会 / 舒适区提示
+        const hasRaiseOpp = (budRev > 0 && actualOcc - budOcc >= 0.10) || recent3Ge5;
+        if (hasRaiseOpp) {
+          const oppWhy = recent3Ge5 ? "最近连续 3 天售出 ≥ 5 间" : `实际出租率（${fmtP(actualOcc)}）高出预算 10% 以上`;
+          alerts.push({
+            level: "success",
+            title: "🟢 涨价机会提示",
+            msg: `${oppWhy}，需求强劲、当前定价偏低，建议未来热门日期试探性提价 5%–10%（约 +¥${Math.round((actualAdr || budAdr) * 0.05)}~+¥${Math.round((actualAdr || budAdr) * 0.10)}）。`,
+          });
+        }
+        const isComfortZone = budRev > 0 && actualOcc < budOcc && actualAdr >= budAdr && (relPace >= -0.10 || actualRev >= budRev);
+        if (isComfortZone) {
+          alerts.push({
+            level: "success",
+            title: "🟢 高毛利舒适区",
+            msg: `实际出租率（${fmtP(actualOcc)}）低于预算，但靠高均价（¥${fmt0(actualAdr)}）已跟上预算进度。当前处于高毛利舒适区，少接待客人同样完成预算，无需降价。`,
+          });
+        }
+
+        const errCnt = alerts.filter(a => a.level === "error").length;
+        const warnCnt = alerts.filter(a => a.level === "warning").length;
+
+        if (!alerts.length) {
+          alertStatusEl.textContent = "经营状态健康";
+          alertStatusEl.className = "px-2 py-0.5 text-xs font-semibold rounded-full bg-[var(--success)]/15 text-[var(--success)]";
+          alertListEl.innerHTML = `<div class="p-3 rounded-md border border-[var(--success)]/40 bg-[var(--success)]/10 text-[var(--success)] font-medium">🟢 本月经营状态健康，进度与定价均在正常区间。</div>`;
+        } else {
+          if (errCnt > 0) {
+            alertStatusEl.textContent = `${errCnt} 条红色预警${warnCnt ? ` · ${warnCnt} 条关注` : ""}`;
+            alertStatusEl.className = "px-2 py-0.5 text-xs font-semibold rounded-full bg-[var(--error)]/15 text-[var(--error)]";
+          } else if (warnCnt > 0) {
+            alertStatusEl.textContent = `${warnCnt} 条黄色关注`;
+            alertStatusEl.className = "px-2 py-0.5 text-xs font-semibold rounded-full bg-[var(--warning)]/15 text-[var(--warning)]";
+          } else {
+            alertStatusEl.textContent = "状态良好 · 有优化提示";
+            alertStatusEl.className = "px-2 py-0.5 text-xs font-semibold rounded-full bg-[var(--success)]/15 text-[var(--success)]";
+          }
+          alertListEl.innerHTML = alerts.map(a => {
+            const cls = a.level === "error"
+              ? "border-[var(--error)]/40 bg-[var(--error)]/10 text-[var(--error)]"
+              : (a.level === "warning"
+                ? "border-[var(--warning)]/40 bg-[var(--warning)]/10 text-[var(--warning)]"
+                : "border-[var(--success)]/40 bg-[var(--success)]/10 text-[var(--success)]");
+            return `<div class="p-2.5 rounded-md border ${cls}"><span class="font-semibold">${a.title}：</span><span class="text-[var(--foreground)]">${a.msg}</span></div>`;
+          }).join("");
+        }
+
+        // 一句话自动经营诊断（2–3 句自然语言）
+        const paceVerb = paceDiff >= 0 ? `领先 ¥${fmt0(paceDiff)}` : `落后 ¥${fmt0(Math.abs(paceDiff))}`;
+        const s1 = budRev > 0
+          ? `截至 ${m} 月第 ${elapsedDays} 天，已完成预算的 ${fmtP(revPct)}（${paceVerb}），累计毛利贡献 ¥${fmt0(actualMargin)}。`
+          : `截至 ${m} 月第 ${elapsedDays} 天（闭店无预算月），累计实现营收 ¥${fmt0(actualRev)}，累计毛利贡献 ¥${fmt0(actualMargin)}。`;
+
+        let priceJudge = "合理";
+        if (budAdr > 0 && actualAdr > 0) {
+          if (actualAdr < floorPrice || actualAdr < budAdr * 0.95) priceJudge = "偏低";
+          else if (actualAdr > budAdr * 1.05 && relPace < -0.10) priceJudge = "偏高";
+          else if (actualAdr >= budAdr && actualOcc >= budOcc) priceJudge = "偏低（需求强于预期）";
+          else priceJudge = "合理";
+        }
+        const adrCmpTxt = (budAdr > 0 && actualAdr > 0)
+          ? (actualAdr >= budAdr ? `高于预算 ¥${fmt0(budAdr)}` : `低于预算 ¥${fmt0(budAdr)}`)
+          : "暂无对比预算";
+        const s2 = actualAdr > 0
+          ? `当前实际均价 ¥${fmt0(actualAdr)}（${adrCmpTxt}），整体定价${priceJudge}。`
+          : `当前暂未产生有效售房均价。`;
+
+        // 下一步最优先动作建议
+        const curBase = actualAdr > 0 ? actualAdr : budAdr;
+        const cut50Need = (curBase - 50 > marginalV && curBase > marginalV)
+          ? (((curBase - marginalV) / (curBase - 50 - marginalV) - 1) * 100).toFixed(1)
+          : null;
+        let s3 = "下一步建议：保持当前定价节奏，重点盯住周末转化并维护好点评权重。";
+        if (mtdUnderFloor || lastUnderFloor || mtdUnderFull) {
+          s3 = `下一步建议：立即核查携程促销叠加与渠道底价，将房价回调至 ¥${fmt0(Math.max(floorPrice, Math.round(monthlyFullUnitCost)))} 以上，停止破价失血。`;
+        } else if (hasRaiseOpp) {
+          s3 = `下一步建议：当前需求强劲，建议对未来热门日期试探性提价 +¥50（涨至 ¥${Math.round(curBase + 50)}），把高热度直接变成纯利润。`;
+        } else if (isComfortZone) {
+          s3 = `下一步建议：保持当前价格稳住毛利，无需降价冲量（少接散客省下的耗材与人力本身就是净利润）。`;
+        } else if (budRev > 0 && maxZeroStreak >= 3) {
+          s3 = `下一步建议：先排查近期天气/船期与携程搜索排名，勿急于杀价；若确需促转化，优先推「连住 2 晚立减」替代直接降单晚房价。`;
+        } else if (budRev > 0 && actualAdr > 0 && actualAdr < budAdr && actualOcc >= budOcc) {
+          s3 = `下一步建议：趁出租率在线，立刻把剩余房源逐步回调至 ¥${fmt0(budAdr)} 以上，避免用低价换辛苦。`;
+        } else if (budRev > 0 && relPace < -0.10 && cut50Need) {
+          s3 = `下一步建议：若考虑降价 50 元促单，剩余天数出租率至少需多涨 +${cut50Need}% 才不亏利润；如难以做到，宁可保价并配合微信老客/连住活动追进度。`;
+        }
+        summaryTextEl.textContent = `${s1}${s2}${s3}`;
       }
 
       // ---------- 模块二：四象限定价诊断 ----------
@@ -1695,8 +2021,8 @@
       let activeQ = "", qTag = "", dTitle = "", dDesc = "";
       if (budRev <= 0 || soldNights <= 0) {
         qTag = "待录入实绩";
-        dTitle = budRev <= 0 ? "本月为闭店/无预算月份" : "请录入本月已售间夜与到手营收";
-        dDesc = budRev <= 0 ? "可在 Tab 2 给该月设定预算，或切换 4–11 月查看完整定价诊断。" : "输入已售间夜数和到手营收后，系统会自动对比预算 ADR 与出租率并给出定价建议。";
+        dTitle = budRev <= 0 ? "本月为闭店/无预算月份" : "请录入本月每日售出间数与到手营收";
+        dDesc = budRev <= 0 ? "可在 Tab 2 给该月设定预算，或切换 4–11 月查看完整定价诊断。" : "在上方每日台账录入数据后，系统会自动对比预算 ADR 与出租率并给出定价建议。";
       } else {
         const highP = actualAdr >= budAdr;
         const highV = actualOcc >= budOcc;
@@ -1965,28 +2291,50 @@
     };
     document.getElementById("sb-depr").oninput = e => { const v = parseFloat(e.target.value); if (!isNaN(v) && v >= 0) { sbDepr = v; renderAll(); } };
 
-    // Tab 7 绑定
+    // Tab 7 绑定（每日台账 + 调价滑块）
+    function upsertDailyRow(m, day, rooms, rev, note) {
+      if (!liveState.daily[m]) liveState.daily[m] = [];
+      const idx = liveState.daily[m].findIndex(r => r.day === day);
+      const rec = { day, rooms: Math.min(6, Math.max(0, rooms)), rev: Math.max(0, rev), note: note || "" };
+      if (idx >= 0) liveState.daily[m][idx] = rec;
+      else liveState.daily[m].push(rec);
+    }
     document.getElementById("lv-month").onchange = e => {
       liveState.month = Number(e.target.value);
-      const maxD = MONTH_DAYS[liveState.month - 1];
-      if (liveState.elapsedDays > maxD) liveState.elapsedDays = maxD;
       renderAll();
-    };
-    document.getElementById("lv-days").oninput = e => {
-      const v = parseInt(e.target.value, 10);
-      if (!isNaN(v) && v >= 1) { liveState.elapsedDays = Math.min(MONTH_DAYS[liveState.month - 1], v); renderAll(); }
-    };
-    document.getElementById("lv-nights").oninput = e => {
-      const v = parseFloat(e.target.value);
-      if (!isNaN(v) && v >= 0) { liveState.soldNights = v; renderAll(); }
-    };
-    document.getElementById("lv-rev").oninput = e => {
-      const v = parseFloat(e.target.value);
-      if (!isNaN(v) && v >= 0) { liveState.actualRev = v; renderAll(); }
     };
     document.getElementById("lv-floor").oninput = e => {
       const v = parseFloat(e.target.value);
       if (!isNaN(v) && v >= 0) { liveState.floorPrice = v; renderAll(); }
+    };
+    document.getElementById("lv-add-day").onclick = () => {
+      const m = liveState.month;
+      const maxD = MONTH_DAYS[m - 1];
+      const day = Math.min(maxD, Math.max(1, parseInt(document.getElementById("lv-in-day").value, 10) || 1));
+      const rooms = parseInt(document.getElementById("lv-in-rooms").value, 10);
+      const rev = parseFloat(document.getElementById("lv-in-rev").value);
+      const note = document.getElementById("lv-in-note").value.trim();
+      if (isNaN(rooms) || isNaN(rev)) return;
+      upsertDailyRow(m, day, rooms, rev, note);
+      document.getElementById("lv-in-note").value = "";
+      renderAll();
+    };
+    document.getElementById("lv-add-zero").onclick = () => {
+      const m = liveState.month;
+      const maxD = MONTH_DAYS[m - 1];
+      const list = liveState.daily[m] || [];
+      const nextDay = list.length ? Math.min(maxD, Math.max(...list.map(r => r.day)) + 1) : 1;
+      upsertDailyRow(m, nextDay, 0, 0, "空房");
+      renderAll();
+    };
+    document.getElementById("lv-load-sample").onclick = () => {
+      liveState.month = 7;
+      liveState.daily[7] = SAMPLE_DAILY_7.map(x => ({ ...x }));
+      renderAll();
+    };
+    document.getElementById("lv-clear-month").onclick = () => {
+      liveState.daily[liveState.month] = [];
+      renderAll();
     };
     document.getElementById("lv-delta").oninput = e => {
       liveState.priceDelta = Number(e.target.value);
@@ -2021,7 +2369,7 @@
       sbMonths = SB_PRESETS.p50.map(x => ({ ...x }));
       sbFixed = 202000; sbFixedLinked = true; sbDepr = 0; sbOccScale = 100; sbAdrDelta = 0;
       mxRevsW = [40, 45, 50]; mxAdrs = [600, 650, 700, 750]; mxRevFilter = "全部";
-      liveState = { ...DEFAULT_LIVE };
+      liveState = { month: 7, floorPrice: 520, priceDelta: 0, daily: { 7: SAMPLE_DAILY_7.map(x => ({ ...x })) } };
       document.getElementById("b27-rev").value = 500000;
       document.getElementById("b27-adr").value = 700;
       document.getElementById("sb-fixed").value = 202000;
@@ -2052,7 +2400,7 @@
     }
     document.querySelectorAll(".tab-btn").forEach(b => (b.onclick = () => setTab(b.dataset.tab)));
 
-    const STORAGE_KEY = "haichun_dashboard_v5";
+    const STORAGE_KEY = "haichun_dashboard_v6";
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       if (saved) {
