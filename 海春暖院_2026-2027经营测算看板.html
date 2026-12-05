@@ -357,7 +357,7 @@
       <div class="w-7 h-7 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-xs font-bold shrink-0">海</div>
       <div class="min-w-0">
         <div class="text-sm font-semibold tracking-tight truncate">海春暖院</div>
-        <div id="mobileTabName" class="text-[11px] text-[var(--muted-foreground)] truncate">今日工作台</div>
+        <div id="mobileTabName" class="text-[11px] text-[var(--muted-foreground)] truncate">工作台</div>
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
@@ -641,7 +641,7 @@
             <div class="px-3 pb-1 text-[11px] font-medium tracking-wider text-[var(--muted-foreground)]">住客登记</div>
             <button data-tab="pms-desk" class="tab-btn">
               <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-              <span>今日工作台</span>
+              <span>工作台</span>
             </button>
             <button data-tab="pms-cal" class="tab-btn">
               <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -660,6 +660,14 @@
               <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
               <span>每日经营与调价</span>
             </button>
+            <button data-tab="cost" class="tab-btn">
+              <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+              <span>成本底盘（变动+固定）</span>
+            </button>
+            <button data-tab="plan" class="tab-btn">
+              <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+              <span>预算与保本沙盘</span>
+            </button>
             <button data-tab="pricing" class="tab-btn">
               <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
               <span>定价与情景测算</span>
@@ -675,15 +683,11 @@
             <div class="px-3 pb-1 text-[11px] font-medium tracking-wider text-[var(--muted-foreground)]">财务收支与利润</div>
             <button data-tab="expense" class="tab-btn">
               <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              <span>财务收支与 USALI</span>
+              <span>财务收支与利润表</span>
             </button>
-            <button data-tab="cost" class="tab-btn">
-              <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-              <span>成本底盘（变动+固定）</span>
-            </button>
-            <button data-tab="plan" class="tab-btn">
-              <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-              <span>预算与保本沙盘</span>
+            <button data-tab="cashflow" class="tab-btn">
+              <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+              <span>日常收支流水</span>
             </button>
           </div>
 
@@ -709,7 +713,7 @@
         <!-- 主画布精简页头（右上角含 +新增预订 / 保存 / 云同步 / 更多 ▾） -->
         <div class="flex items-start justify-between gap-3 pb-1">
           <div class="min-w-0">
-            <h1 id="pageTitle" class="text-xl sm:text-2xl font-semibold tracking-tight">今日工作台</h1>
+            <h1 id="pageTitle" class="text-xl sm:text-2xl font-semibold tracking-tight">工作台</h1>
             <p id="pageSubtitle" class="text-xs text-[var(--muted-foreground)]/80 mt-1">前台入住离店一键办理，录单自动驱动经营看板预警与 USALI 损益表</p>
           </div>
           <div class="hidden lg:flex items-center gap-2 shrink-0">
@@ -745,7 +749,7 @@
           <button id="plan-subbtn-budget27" type="button" class="px-3.5 py-1.5 rounded-full font-medium cursor-pointer transition">2027年度预算</button>
         </div>
 
-    <!-- ==================== MODULE 1-A: 今日工作台（默认首页） ==================== -->
+    <!-- ==================== MODULE 1-A: 工作台（默认首页 · 原版清爽排版） ==================== -->
     <section id="tab-pms-desk" class="space-y-6">
       <!-- 超过 15 天未导出全量备份的轻量暖灰提醒条 -->
       <div id="pmsBackupBanner" class="hidden flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-2xl bg-[var(--secondary)] text-xs text-[var(--muted-foreground)]">
@@ -759,60 +763,45 @@
         </div>
       </div>
 
-      <!-- 首屏深暖炭黑 Hero 概览卡：今日入住 / 今日离店 / 今日在店 / 本月已确认营收 -->
-      <div class="hero-card space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2.5">
-          <div>
-            <div class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-              <h2 class="text-sm font-semibold tracking-tight text-white">今日前台概览</h2>
-              <span id="pms-today-date" class="px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] text-stone-300 num">—</span>
-            </div>
-            <p class="text-xs text-stone-400 mt-1">海春暖院 · 庙子湖 6 间客房（听风 / 听潮 / 听雨 / 见山 / 见海 / 见云）</p>
+      <!-- 1. 今日概览（原版住客簿纯白大圆角卡片 + 4 格浅灰底核心指标） -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pb-2 border-b border-[var(--border)]/70">
+          <div class="flex items-center gap-2.5">
+            <h2 class="text-sm font-semibold tracking-tight text-[var(--foreground)]">今日概览</h2>
+            <span class="text-[11px] text-[var(--muted-foreground)]">听风 · 听潮 · 听雨 · 见山 · 见海 · 见云</span>
           </div>
-          <div class="flex items-center gap-2 text-xs">
-            <button id="pmsDeskAddBtn" type="button" class="inline-flex items-center gap-1.5 h-8 px-4 rounded-full bg-amber-300/95 text-stone-950 font-semibold hover:bg-amber-200 cursor-pointer">+ 新增预订</button>
-            <button id="pmsDeskGoCalBtn" type="button" class="hero-ctrl h-8 px-3 text-xs hover:bg-white/15 cursor-pointer">查看房态日历 →</button>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span id="pms-today-date" class="px-2.5 py-1 rounded-full bg-[var(--background)] text-[11px] font-medium text-[var(--muted-foreground)] num">—</span>
+            <button id="pmsDeskAddBtn" type="button" class="h-8 px-3.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">+ 新增预订</button>
+            <button id="pmsDeskGoCalBtn" type="button" class="h-8 px-3 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] font-medium cursor-pointer">房态日历 →</button>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-          <div class="hero-tile">
-            <div class="text-xs text-stone-400">今日入住</div>
-            <div id="pms-k-in" class="kpi-num num mt-1.5 text-white">0 间</div>
-            <div id="pms-k-in-sub" class="text-[11px] text-stone-400 mt-1">待办理 0 间</div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-xl bg-[var(--background)]">
+            <div class="text-xs text-[var(--muted-foreground)]">今日入住</div>
+            <div id="pms-k-in" class="kpi-num num mt-1.5 text-[var(--foreground)]">0 间</div>
+            <div id="pms-k-in-sub" class="text-[11px] text-[var(--muted-foreground)] mt-1">待办理 0 间</div>
           </div>
-          <div class="hero-tile">
-            <div class="text-xs text-stone-400">今日离店</div>
-            <div id="pms-k-out" class="kpi-num num mt-1.5 text-white">0 间</div>
-            <div id="pms-k-out-sub" class="text-[11px] text-stone-400 mt-1">待退房 0 间</div>
+          <div class="p-3.5 rounded-xl bg-[var(--background)]">
+            <div class="text-xs text-[var(--muted-foreground)]">今日离店</div>
+            <div id="pms-k-out" class="kpi-num num mt-1.5 text-[var(--foreground)]">0 间</div>
+            <div id="pms-k-out-sub" class="text-[11px] text-[var(--muted-foreground)] mt-1">待退房 0 间</div>
           </div>
-          <div class="hero-tile">
-            <div class="text-xs text-stone-400">今日在店</div>
-            <div id="pms-k-stay" class="kpi-num num mt-1.5 text-amber-300">0 / 6 间</div>
-            <div id="pms-k-stay-sub" class="text-[11px] text-stone-400 mt-1">今日空房 6 间</div>
+          <div class="p-3.5 rounded-xl bg-[var(--background)]">
+            <div class="text-xs text-[var(--muted-foreground)]">今日在店</div>
+            <div id="pms-k-stay" class="kpi-num num mt-1.5 text-[var(--foreground)]">0 / 6</div>
+            <div id="pms-k-stay-sub" class="text-[11px] text-[var(--muted-foreground)] mt-1">今晚空房 6 间</div>
           </div>
-          <div class="hero-tile">
-            <div class="text-xs text-stone-400">本月已确认到手营收</div>
-            <div id="pms-k-mrev" class="kpi-num num mt-1.5 text-[var(--success)]">¥0</div>
-            <div id="pms-k-mnights" class="text-[11px] text-stone-400 mt-1 num">共 0 间夜 · 已同步经营看板</div>
+          <div class="p-3.5 rounded-xl bg-[var(--background)]">
+            <div class="text-xs text-[var(--muted-foreground)]">待收余额</div>
+            <div id="pms-k-unpaid" class="kpi-num num mt-1.5 text-[var(--warning)]">¥0</div>
+            <div id="pms-k-unpaid-sub" class="text-[11px] text-[var(--muted-foreground)] mt-1 num">共 0 笔未结清订单</div>
           </div>
         </div>
       </div>
 
-      <!-- 今晚 6 间房态速览条 -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-            <h2 class="text-sm font-semibold tracking-tight">今晚 6 间房态速览</h2>
-          </div>
-          <span class="text-[11px] text-[var(--muted-foreground)]/80">点击空房直接预订，点击已占房查看或编辑</span>
-        </div>
-        <div id="pms-tonight-rooms" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs"></div>
-      </div>
-
-      <!-- 今日入住 + 今日离店 并排卡片 -->
+      <!-- 2. 今日入住 / 今日离店 并排卡片 -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-3.5">
           <div class="flex items-center justify-between">
@@ -837,12 +826,24 @@
         </div>
       </div>
 
-      <!-- 未来 7 天待入住 -->
+      <!-- 3. 房态速览（6 间房卡片） -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            <h2 class="text-sm font-semibold tracking-tight">房态速览</h2>
+          </div>
+          <span class="text-[11px] text-[var(--muted-foreground)]/80">今晚 6 间房态 · 点击空房快捷预订，点击已占房查看或编辑</span>
+        </div>
+        <div id="pms-tonight-rooms" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs"></div>
+      </div>
+
+      <!-- 4. 近期预订 -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <svg class="w-4 h-4 text-stone-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            <h2 class="text-sm font-semibold tracking-tight">未来 7 天待入住</h2>
+            <h2 class="text-sm font-semibold tracking-tight">近期预订</h2>
           </div>
           <span id="pms-up-badge" class="text-[11px] text-[var(--muted-foreground)] num">0 单</span>
         </div>
@@ -2005,8 +2006,59 @@
           <div id="exp-budget-bars" class="space-y-3 pt-1"></div>
         </div>
       </div>
+    </section>
 
-      <!-- 日常收支流水录入与明细 -->
+    <!-- ==================== MODULE 3-B: 日常收支流水（独立子页面，实时驱动 USALI 利润表） ==================== -->
+    <section id="tab-cashflow" class="hidden space-y-6">
+      <!-- 顶部：年份 / 月份 切换 + 本月流水收入 / 支出 / 净额 3 项汇总条 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pb-2 border-b border-[var(--border)]/70">
+          <div>
+            <h2 class="text-sm font-semibold tracking-tight text-[var(--foreground)]">月度流水汇总</h2>
+            <p class="text-xs text-[var(--muted-foreground)]/80 mt-0.5">在此录入采购支出与客房外其他业务收入，实时同步重算「财务收支与利润表」USALI 损益表与预算红线</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <label class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-[var(--background)] border border-[var(--border)]/80">
+              <span class="text-[var(--muted-foreground)]">年份</span>
+              <select id="cf-year" class="num font-semibold bg-transparent text-[var(--foreground)] outline-none cursor-pointer">
+                <option value="2025">2025年</option>
+                <option value="2026">2026年</option>
+                <option value="2027">2027年</option>
+                <option value="2028">2028年</option>
+              </select>
+            </label>
+            <label class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-[var(--background)] border border-[var(--border)]/80">
+              <span class="text-[var(--muted-foreground)]">月份</span>
+              <select id="cf-month" class="num font-semibold bg-transparent text-[var(--foreground)] outline-none cursor-pointer">
+                <option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option>
+                <option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option>
+                <option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option>
+                <option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-xl bg-[var(--background)]">
+            <div class="text-xs text-[var(--muted-foreground)]">本月流水收入（其他业务）</div>
+            <div id="cf-k-in" class="kpi-num num mt-1.5 text-[var(--success)]">¥0</div>
+            <div id="cf-k-in-sub" class="text-[11px] text-[var(--muted-foreground)] mt-1 num">共 0 笔 · 房费由住客登记自动汇入</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--background)]">
+            <div class="text-xs text-[var(--muted-foreground)]">本月流水支出</div>
+            <div id="cf-k-out" class="kpi-num num mt-1.5 text-[var(--error)]">¥0</div>
+            <div id="cf-k-out-sub" class="text-[11px] text-[var(--muted-foreground)] mt-1 num">共 0 笔（含成本、费用与 CapEx）</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--background)]">
+            <div class="text-xs text-[var(--muted-foreground)]">本月流水净额</div>
+            <div id="cf-k-net" class="kpi-num num mt-1.5 text-[var(--foreground)]">¥0</div>
+            <div id="cf-k-net-sub" class="text-[11px] text-[var(--muted-foreground)] mt-1 num">流水收入 − 流水支出（不含房费）</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 日常收支流水录入与明细（完整迁自原 tab-expense，所有科目、绑定与逻辑原样保留） -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-start gap-2">
@@ -2096,7 +2148,7 @@
                 </span>
                 <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] text-[10px]">低频</span>
               </div>
-              <p class="text-[var(--muted-foreground)] leading-relaxed">在「财务收支与利润 → 成本底盘」核对单间夜变动成本与房租/人工固定成本，并在「房态日历 → 设置房名」核对 6 间房名称。</p>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">在「经营看板 → 成本底盘」核对单间夜变动成本与房租/人工固定成本，并在「住客登记 → 房态日历 → 设置房名」核对 6 间房名称。</p>
             </div>
             <button type="button" data-goto="cost" class="guide-jump self-start px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">去核对成本底盘 →</button>
           </div>
@@ -2110,7 +2162,7 @@
                 </span>
                 <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] text-[10px]">年初 / 换季</span>
               </div>
-              <p class="text-[var(--muted-foreground)] leading-relaxed">进入「预算与保本沙盘」，确认 1–12 月的目标出租率、均价与 2027 年度预算；如需核算建店回本，填入「年装修折旧」。</p>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">进入「经营看板 → 预算与保本沙盘」，确认 1–12 月的目标出租率、均价与 2027 年度预算；如需核算建店回本，填入「年装修折旧」。</p>
             </div>
             <button type="button" data-goto="plan" class="guide-jump self-start px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">去设分月目标 →</button>
           </div>
@@ -2124,9 +2176,9 @@
                 </span>
                 <span class="px-1.5 py-0.5 rounded bg-[var(--success)]/12 text-[var(--success)] text-[10px] font-medium">高频 · 1 分钟</span>
               </div>
-              <p class="text-[var(--muted-foreground)] leading-relaxed">接单后在「住客登记（工作台/房态日历）」录入住客订单（自动防撞单），客房营收与附加消费自动流向全站；采购、工资与杂费在「财务收支与 USALI」记一笔支出。</p>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">接单后在「住客登记（工作台/房态日历）」录入住客订单（自动防撞单），客房营收与附加消费自动流向全站；采购、工资与杂费在「财务收支与利润 → 日常收支流水」记一笔流水。</p>
             </div>
-            <button type="button" data-goto="pms-desk" class="guide-jump self-start px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">前往今日工作台 →</button>
+            <button type="button" data-goto="pms-desk" class="guide-jump self-start px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">前往工作台 →</button>
           </div>
 
           <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-3">
@@ -2138,7 +2190,7 @@
                 </span>
                 <span class="px-1.5 py-0.5 rounded bg-[var(--warning)]/12 text-[var(--warning)] text-[10px] font-medium">随时 / 月底</span>
               </div>
-              <p class="text-[var(--muted-foreground)] leading-relaxed">平时看「经营看板 → 每日经营与调价」红/黄/绿预警与调价滑块；月底在「财务收支与 USALI」核对损益表，点右上角「更多 ▾」打印 PDF 并<strong>导出全量备份 (JSON)</strong>。</p>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">平时看「经营看板 → 每日经营与调价」红/黄/绿预警与调价滑块；月底在「财务收支与利润 → 财务收支与利润表」核对损益表，点右上角「更多 ▾」打印 PDF 并<strong>导出全量备份 (JSON)</strong>。</p>
             </div>
             <button type="button" data-goto="expense" class="guide-jump self-start px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">查看 USALI 财报 →</button>
           </div>
@@ -2171,12 +2223,12 @@
                   <div class="text-[11px] font-normal text-[var(--muted-foreground)] mt-0.5">模块 1 · 住客登记</div>
                 </td>
                 <td class="py-2.5 px-2 align-top font-medium text-[var(--foreground)]">有效订单（非取消）按入住夜拆分间夜与到手房费 + 订单附加消费</td>
-                <td class="py-2.5 pl-2 align-top text-[var(--muted-foreground)] leading-relaxed">全自动驱动：<strong class="text-[var(--foreground)]">每日经营与调价</strong>（每日聚合台账、智能预警、四象限诊断、调价滑块）与 <strong class="text-[var(--foreground)]">财务收支与 USALI</strong>（客房业务收入、其他业务收入及顶部 OCC/ADR/RevPAR/GOPPAR 6 大指标）。</td>
+                <td class="py-2.5 pl-2 align-top text-[var(--muted-foreground)] leading-relaxed">全自动驱动：<strong class="text-[var(--foreground)]">经营看板 → 每日经营与调价</strong>（每日聚合台账、智能预警、四象限诊断、调价滑块）与 <strong class="text-[var(--foreground)]">财务收支与利润 → 财务收支与利润表</strong>（客房业务收入、其他业务收入及顶部 OCC/ADR/RevPAR/GOPPAR 6 大指标）。</td>
               </tr>
               <tr>
                 <td class="py-2.5 pr-2 font-semibold align-top">
                   <span class="inline-block px-1.5 py-0.5 rounded bg-[var(--primary)]/10 text-[var(--primary)] text-[10px] mr-1">链 2</span>变动成本链
-                  <div class="text-[11px] font-normal text-[var(--muted-foreground)] mt-0.5">模块 3 · 成本底盘（变动）</div>
+                  <div class="text-[11px] font-normal text-[var(--muted-foreground)] mt-0.5">模块 2 · 成本底盘（变动）</div>
                 </td>
                 <td class="py-2.5 px-2 align-top font-medium text-[var(--foreground)]">单间夜变动成本（客房耗材、布草、早餐、水电单价）</td>
                 <td class="py-2.5 pl-2 align-top text-[var(--muted-foreground)] leading-relaxed">自动驱动：<strong class="text-[var(--foreground)]">定价与情景测算</strong>（淡旺季毛利与多档房价净利）、<strong class="text-[var(--foreground)]">预算与保本沙盘</strong>（保本点与 2027 变动预算）、<strong class="text-[var(--foreground)]">每日经营与调价</strong>（累计毛利贡献与调价盈亏平衡点）。</td>
@@ -2184,18 +2236,18 @@
               <tr>
                 <td class="py-2.5 pr-2 font-semibold align-top">
                   <span class="inline-block px-1.5 py-0.5 rounded bg-[var(--primary)]/10 text-[var(--primary)] text-[10px] mr-1">链 3</span>固定成本与折旧链
-                  <div class="text-[11px] font-normal text-[var(--muted-foreground)] mt-0.5">模块 3 · 成本底盘 + 保本沙盘</div>
+                  <div class="text-[11px] font-normal text-[var(--muted-foreground)] mt-0.5">模块 2 · 成本底盘 + 保本沙盘</div>
                 </td>
                 <td class="py-2.5 px-2 align-top font-medium text-[var(--foreground)]">全年固定费用合计 + 1–12 月目标 + 年装修折旧</td>
-                <td class="py-2.5 pl-2 align-top text-[var(--muted-foreground)] leading-relaxed">自动同步：<strong class="text-[var(--foreground)]">每日经营与调价</strong>（当月预算目标与追赶进度）、<strong class="text-[var(--foreground)]">定价与情景测算</strong>（单房全成本与净利）、<strong class="text-[var(--foreground)]">财务收支与 USALI</strong>（2027 全年预算执行率、折旧摊销与超支红线）。</td>
+                <td class="py-2.5 pl-2 align-top text-[var(--muted-foreground)] leading-relaxed">自动同步：<strong class="text-[var(--foreground)]">每日经营与调价</strong>（当月预算目标与追赶进度）、<strong class="text-[var(--foreground)]">定价与情景测算</strong>（单房全成本与净利）、<strong class="text-[var(--foreground)]">财务收支与利润表</strong>（2027 全年预算执行率、折旧摊销与超支红线）。</td>
               </tr>
               <tr>
                 <td class="py-2.5 pr-2 font-semibold align-top">
                   <span class="inline-block px-1.5 py-0.5 rounded bg-[var(--warning)]/14 text-[var(--warning)] text-[10px] mr-1">链 4</span>日常支出流水链
-                  <div class="text-[11px] font-normal text-[var(--muted-foreground)] mt-0.5">模块 3 · 财务收支与 USALI</div>
+                  <div class="text-[11px] font-normal text-[var(--muted-foreground)] mt-0.5">模块 3 · 日常收支流水</div>
                 </td>
                 <td class="py-2.5 px-2 align-top font-medium text-[var(--foreground)]">部门直接成本 6 项 + 销售/管理固定费用 + CapEx + 零散其他收入</td>
-                <td class="py-2.5 pl-2 align-top text-[var(--muted-foreground)] leading-relaxed">与链 1 客房收入自动合并生成 <strong class="text-[var(--foreground)]">USALI 酒店标准损益表</strong>（营业收入 → 部门利润 → 含房租 GOP → 净利润 / 实际现金净结余），避免前台与财务两头重复记账。</td>
+                <td class="py-2.5 pl-2 align-top text-[var(--muted-foreground)] leading-relaxed">与链 1 客房收入自动合并生成 <strong class="text-[var(--foreground)]">财务收支与利润表（USALI 酒店标准损益表）</strong>（营业收入 → 部门利润 → 含房租 GOP → 净利润 / 实际现金净结余），避免前台与财务两头重复记账。</td>
               </tr>
             </tbody>
           </table>
@@ -3277,18 +3329,21 @@
         .filter(b => b.checkIn > td && diffDaysYMD(td, b.checkIn) <= 7)
         .sort((a, b) => a.checkIn.localeCompare(b.checkIn));
 
-      const mAgg = getDailyRevenueFromBookings(CUR_YEAR, CUR_MONTH);
       const pendingIn = todayIn.filter(b => b.status === "已预订").length;
       const pendingOut = todayOut.filter(b => b.status === "已入住").length;
+      const unpaidList = activeList.filter(b => b.payStatus !== "已结清");
+      const unpaidTotal = unpaidList.reduce((s, b) => s + (Number(b.netAmount) || 0) + (Number(b.extraAmount) || 0), 0);
 
       document.getElementById("pms-k-in").textContent = `${todayIn.length} 间`;
       document.getElementById("pms-k-in-sub").textContent = pendingIn > 0 ? `待办理入住 ${pendingIn} 间` : "今日入住已办齐";
       document.getElementById("pms-k-out").textContent = `${todayOut.length} 间`;
       document.getElementById("pms-k-out-sub").textContent = pendingOut > 0 ? `待办理退房 ${pendingOut} 间` : "今日离店已办齐";
-      document.getElementById("pms-k-stay").textContent = `${todayStay.length} / ${rooms.length} 间`;
+      document.getElementById("pms-k-stay").textContent = `${todayStay.length} / ${rooms.length}`;
       document.getElementById("pms-k-stay-sub").textContent = `今晚空房 ${Math.max(0, rooms.length - todayStay.length)} 间`;
-      document.getElementById("pms-k-mrev").textContent = "¥" + fmt0(mAgg.roomRev);
-      document.getElementById("pms-k-mnights").textContent = `${CUR_MONTH}月共 ${mAgg.soldNights} 间夜 · 已联动经营与财报`;
+      const unpaidEl = document.getElementById("pms-k-unpaid");
+      unpaidEl.textContent = "¥" + fmt0(unpaidTotal);
+      unpaidEl.className = "kpi-num num mt-1.5 " + (unpaidTotal > 0 ? "text-[var(--warning)]" : "text-[var(--success)]");
+      document.getElementById("pms-k-unpaid-sub").textContent = unpaidList.length > 0 ? `共 ${unpaidList.length} 笔未结清订单` : "全部有效订单已结清";
 
       // 今晚 6 间房态速览
       const tonightEl = document.getElementById("pms-tonight-rooms");
@@ -4602,6 +4657,10 @@
       if (ySel && document.activeElement !== ySel) ySel.value = y;
       const mSel = document.getElementById("exp-month");
       if (mSel && document.activeElement !== mSel) mSel.value = m;
+      const cfYSel = document.getElementById("cf-year");
+      if (cfYSel && document.activeElement !== cfYSel) cfYSel.value = y;
+      const cfMSel = document.getElementById("cf-month");
+      if (cfMSel && document.activeElement !== cfMSel) cfMSel.value = m;
       document.getElementById("exp-in-day").max = maxD;
       document.getElementById("exp-in-day-lbl").textContent = `日期 (1~${maxD}日)`;
 
@@ -4622,6 +4681,21 @@
       const deprYear = Math.max(0, Number(sbDepr) || 0);
       const mPnl = calcPnL(mRoomRev, mLogs, deprYear / 12, mAgg.extraRev);
       const yPnl = calcPnL(yrRoomRev, yrLogs, deprYear, yAgg.extraRev);
+
+      // 更新独立子页面「日常收支流水」顶部本月收入 / 支出 / 净额 3 项汇总条
+      const cfInLogs = mLogs.filter(x => x.dir === "in" || x.group === "其他业务收入");
+      const cfOutLogs = mLogs.filter(x => x.dir !== "in" && x.group !== "其他业务收入");
+      const cfInAmt = cfInLogs.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      const cfOutAmt = cfOutLogs.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      const cfNetAmt = cfInAmt - cfOutAmt;
+      document.getElementById("cf-k-in").textContent = "¥" + fmt0(cfInAmt);
+      document.getElementById("cf-k-in-sub").textContent = `共 ${cfInLogs.length} 笔${mAgg.extraRev > 0 ? ` · 另含订单附加 ¥${fmt0(mAgg.extraRev)}` : " · 房费由住客登记自动汇入"}`;
+      document.getElementById("cf-k-out").textContent = "¥" + fmt0(cfOutAmt);
+      document.getElementById("cf-k-out-sub").textContent = `共 ${cfOutLogs.length} 笔（含成本、费用与 CapEx）`;
+      const cfNetEl = document.getElementById("cf-k-net");
+      cfNetEl.textContent = (cfNetAmt >= 0 ? "¥" : "-¥") + fmt0(Math.abs(cfNetAmt));
+      cfNetEl.className = "kpi-num num mt-1.5 " + (cfNetAmt >= 0 ? "text-[var(--success)]" : "text-[var(--foreground)]");
+      document.getElementById("cf-k-net-sub").textContent = `${y}年${m}月 流水收入 − 流水支出（不含房费）`;
 
       // 视角切换按钮样式（深色 Hero 卡内胶囊分段开关）
       const btnM = document.getElementById("exp-scope-m");
@@ -5253,6 +5327,18 @@
       renderExpense();
       saveAllState();
     };
+    document.getElementById("cf-year").onchange = e => {
+      expYear = Number(e.target.value) || CUR_YEAR;
+      liveState.year = expYear;
+      expGroupFilter = "全部";
+      renderAll();
+    };
+    document.getElementById("cf-month").onchange = e => {
+      expMonth = Number(e.target.value);
+      expGroupFilter = "全部";
+      renderExpense();
+      saveAllState();
+    };
     document.getElementById("exp-scope-m").onclick = () => { expScope = "month"; renderExpense(true); };
     document.getElementById("exp-scope-y").onclick = () => { expScope = "year"; renderExpense(true); };
     document.getElementById("exp-add-btn").onclick = () => {
@@ -5315,41 +5401,43 @@
     };
 
     // 3 大核心模块导航路由（含二级胶囊、移动端 3 栏底部导航 + 顶部横向子导航、旧版 Tab 兼容）
-    const VALID_TABS = ["pms-desk", "pms-cal", "pms-list", "live", "pricing", "ctrip", "expense", "cost", "plan", "guide"];
+    const VALID_TABS = ["pms-desk", "pms-cal", "pms-list", "live", "cost", "plan", "pricing", "ctrip", "expense", "cashflow", "guide"];
     const TAB_META = {
-      "pms-desk": ["今日工作台", "前台入住离店一键办理，录单自动驱动经营看板预警与 USALI 损益表"],
+      "pms-desk": ["工作台", "前台入住离店一键办理，录单自动驱动经营看板预警与 USALI 损益表"],
       "pms-cal":  ["房态日历", "6 间客房排房矩阵，点击空格快捷录单、点击订单块直接编辑，自动拦截撞单"],
       "pms-list": ["预订列表", "按住客姓名、手机号、状态与渠道快速检索管理全部订单"],
       live:       ["每日经营与调价", "由「住客登记」按入住夜自动聚合每日营收与间夜，实时触发预警、追赶与调价测算"],
-      pricing:    ["定价与情景测算", "切换淡旺季真实毛利对比与多档房价×营收目标矩阵，内置智能推荐价格带"],
-      ctrip:      ["携程历史复盘", "2025 与 2026 年携程 eBooking 分月经营与实际到手结算历史参考"],
-      expense:    ["财务收支与 USALI", "酒店标准损益表（USALI 简版 · 含房租口径），客房与附加消费自动联动住客登记"],
       cost:       ["成本底盘（变动+固定）", "一站式维护单间夜变动成本与月/年固定成本明细，修改自动联动预算、保本与收支红线"],
       plan:       ["预算与保本沙盘", "切换保本与分月沙盘及 2027 年度预算编制，实时联动经营看板进度与红线"],
+      pricing:    ["定价与情景测算", "切换淡旺季真实毛利对比与多档房价×营收目标矩阵，内置智能推荐价格带"],
+      ctrip:      ["携程历史复盘", "2025 与 2026 年携程 eBooking 分月经营与实际到手结算历史参考"],
+      expense:    ["财务收支与利润表", "酒店标准损益表（USALI 简版 · 含房租口径），客房与附加消费自动联动住客登记"],
+      cashflow:   ["日常收支流水", "记录日常采购、费用支出与客房外其他业务收入，实时驱动 USALI 损益表与预算红线"],
       guide:      ["使用说明与词典", "4 步快速上手指南、全看板数据勾稽关系、高频避坑答疑与酒店 USALI 财报词典"],
     };
     const NAV_GROUPS = {
       pms: [
-        { tab: "pms-desk", label: "今日工作台" },
+        { tab: "pms-desk", label: "工作台" },
         { tab: "pms-cal",  label: "房态日历" },
         { tab: "pms-list", label: "预订列表" },
       ],
       ops: [
         { tab: "live",    label: "每日经营" },
+        { tab: "cost",    label: "成本底盘" },
+        { tab: "plan",    label: "预算沙盘" },
         { tab: "pricing", label: "定价测算" },
         { tab: "ctrip",   label: "携程复盘" },
       ],
       fin: [
-        { tab: "expense", label: "财务收支" },
-        { tab: "cost",    label: "成本底盘" },
-        { tab: "plan",    label: "预算沙盘" },
-        { tab: "guide",   label: "使用说明" },
+        { tab: "expense",  label: "财务收支与利润表" },
+        { tab: "cashflow", label: "日常收支流水" },
+        { tab: "guide",    label: "使用说明" },
       ],
     };
     const lastGroupTab = { pms: "pms-desk", ops: "live", fin: "expense" };
     function getGroupForTab(tab) {
       if (tab === "pms-desk" || tab === "pms-cal" || tab === "pms-list") return "pms";
-      if (tab === "live" || tab === "pricing" || tab === "ctrip") return "ops";
+      if (tab === "live" || tab === "cost" || tab === "plan" || tab === "pricing" || tab === "ctrip") return "ops";
       return "fin";
     }
     function setPricingSubTab(sub) {
@@ -5389,7 +5477,7 @@
     document.getElementById("mobileCloseBtn").onclick = closeDrawer;
     backdropEl.onclick = closeDrawer;
 
-    const SIMPLE_SECTIONS = ["pms-desk", "pms-cal", "pms-list", "live", "ctrip", "expense", "cost", "guide"];
+    const SIMPLE_SECTIONS = ["pms-desk", "pms-cal", "pms-list", "live", "cost", "ctrip", "expense", "cashflow", "guide"];
     function setTab(name) {
       // 向下兼容旧版 Tab ID 与说明页快捷跳转
       if (name === "season") { pricingSubTab = "season"; name = "pricing"; }
