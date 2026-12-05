@@ -1662,19 +1662,32 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
         </div>
       </div>
 
-      <!-- 全局调节器 + 盈亏平衡曲线 -->
+      <!-- 全局调节器 + 交互式盈亏平衡曲线 -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3.5">
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-sm font-semibold tracking-tight">沙盘参数与情景</h2>
+            <h2 class="text-sm font-semibold tracking-tight">沙盘参数与目标营收</h2>
             <div class="flex flex-wrap gap-1.5">
-              <button data-preset="p2026" class="sb-preset px-2 py-1 text-xs rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer">2026实际(~31万)</button>
-              <button data-preset="p45" class="sb-preset px-2 py-1 text-xs rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer">稳健45万</button>
-              <button data-preset="p50" class="sb-preset px-2 py-1 text-xs rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">目标50万</button>
+              <button data-preset="p2026" class="sb-preset px-2 py-1 text-[11px] rounded-full border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer">2026实际</button>
+              <button data-preset="p45" class="sb-preset px-2 py-1 text-[11px] rounded-full border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer">45万模板</button>
+              <button data-preset="p50" class="sb-preset px-2 py-1 text-[11px] rounded-full border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">50万模板</button>
             </div>
           </div>
 
           <div class="space-y-3 text-xs">
+            <!-- 自由填写全年目标营收（按淡旺季权重自动反算 1–12 月出租率） -->
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]/80 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-medium text-[var(--foreground)]">自定义全年目标营收 (元)</span>
+                <span id="sb-target-w" class="text-[11px] text-[var(--muted-foreground)] num">约 50.0 万</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="sb-target-rev" type="number" min="0" step="10000" value="500080" placeholder="直接填写任意目标营收，如 600000" class="flex-1 h-9 text-right num text-sm font-semibold bg-[var(--card)] border border-[var(--border)] rounded-xl px-3" />
+                <button id="sb-target-apply" type="button" class="h-9 px-3.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer shrink-0">按目标反算</button>
+              </div>
+              <p id="sb-target-hint" class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">支持任意填写；按当前 1–12 月淡旺季结构与均价自动反算各月出租率，全站严格同步。</p>
+            </div>
+
             <div class="space-y-1">
               <div class="flex justify-between">
                 <span class="text-[var(--muted-foreground)]">整体缩放各月出租率</span>
@@ -1692,33 +1705,85 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
             </div>
 
             <div class="grid grid-cols-2 gap-2.5 pt-1">
-              <div class="flex flex-col gap-1 p-2 rounded bg-[var(--background)] border border-[var(--border)]">
+              <div class="flex flex-col gap-1 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]/80">
                 <div class="flex flex-wrap items-center justify-between gap-1">
                   <span class="text-[var(--muted-foreground)]">固定与运营费用(元/年)</span>
                   <div class="flex items-center gap-2">
                     <button id="sb-sync-btn" type="button" class="text-[11px] text-[var(--primary)] hover:underline cursor-pointer">同步明细</button>
-                    <button id="sb-goto-fixed-btn" type="button" class="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:underline cursor-pointer">去明细编辑 →</button>
+                    <button id="sb-goto-fixed-btn" type="button" class="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:underline cursor-pointer">明细 →</button>
                   </div>
                 </div>
-                <input id="sb-fixed" type="number" step="2000" value="202000" class="num font-medium bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1 text-right" />
+                <input id="sb-fixed" type="number" step="2000" value="202000" class="num font-medium bg-[var(--card)] border border-[var(--border)] rounded-lg px-2 py-1 text-right" />
               </div>
-              <label class="flex flex-col gap-1 p-2 rounded bg-[var(--background)] border border-[var(--border)]">
+              <label class="flex flex-col gap-1 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]/80">
                 <span class="text-[var(--muted-foreground)]">年装修折旧(可选,元/年)</span>
-                <input id="sb-depr" type="number" step="5000" value="0" class="num font-medium bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1 text-right" />
+                <input id="sb-depr" type="number" step="5000" value="0" class="num font-medium bg-[var(--card)] border border-[var(--border)] rounded-lg px-2 py-1 text-right" />
               </label>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)]">
-              提示：填入「年装修折旧」（总装修投入 ÷ 租期年数）即可立刻看到含回本摊销的真实保本出租率与净利。
+            <p class="text-[11px] text-[var(--muted-foreground)]">
+              提示：填入「年装修折旧」（总装修投入 ÷ 租期年数）即可看到含回本摊销的真实保本出租率与净利。
             </p>
           </div>
         </div>
 
-        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-2">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-sm font-semibold tracking-tight">全年盈亏平衡图</h2>
-            <span class="text-xs text-[var(--muted-foreground)]">交点即保本点 · 蓝点为当前设定位置</span>
+            <div>
+              <h2 class="text-sm font-semibold tracking-tight">全年盈亏平衡图（可交互试算）</h2>
+              <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5">可切换不同 ADR 或直接在图上点击/拖动选择出租率，实时查看精确保本点与盈亏</p>
+            </div>
+            <div id="be-probe-actions" class="flex items-center gap-1.5 text-[11px]">
+              <span id="be-probe-badge" class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)]">已同步当前沙盘</span>
+              <button id="be-apply-btn" type="button" class="hidden px-2.5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">同步到沙盘</button>
+              <button id="be-reset-btn" type="button" class="hidden px-2 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">恢复沙盘</button>
+            </div>
           </div>
-          <div id="sb-be-chart" class="w-full overflow-x-auto"></div>
+
+          <!-- 图上直接选不同 ADR 与出租率 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--background)] text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] text-[var(--muted-foreground)] font-medium">均价 ADR</span>
+              <div id="be-adr-pills" class="flex flex-wrap items-center gap-1"></div>
+              <label class="inline-flex items-center gap-1 ml-0.5 px-2 py-0.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <span class="text-[11px] text-[var(--muted-foreground)]">¥</span>
+                <input id="be-probe-adr" type="number" min="100" max="5000" step="10" class="w-14 text-right num font-semibold bg-transparent border-none outline-none p-0 text-xs" />
+              </label>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] text-[var(--muted-foreground)] font-medium">出租率</span>
+              <label class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <input id="be-probe-occ" type="number" min="0" max="100" step="0.5" class="w-12 text-right num font-semibold bg-transparent border-none outline-none p-0 text-xs" />
+                <span class="text-[11px] text-[var(--muted-foreground)]">%</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 高精度交互式 SVG 盈亏平衡图 -->
+          <div id="sb-be-chart" class="w-full overflow-x-auto select-none"></div>
+
+          <!-- 精确读数 4 格卡片（保本金额、保本出租间数、所选点营收/成本、所选点盈亏） -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-[var(--background)]">
+              <div class="text-[11px] text-[var(--muted-foreground)]">盈亏平衡点营收</div>
+              <div id="be-out-rev" class="text-sm font-bold num mt-0.5 text-[var(--warning)]">¥0</div>
+              <div id="be-out-occ" class="text-[10.5px] text-[var(--muted-foreground)] num mt-0.5">保本出租率 0.0%</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--background)]">
+              <div class="text-[11px] text-[var(--muted-foreground)]">保本出租间数</div>
+              <div id="be-out-nights" class="text-sm font-bold num mt-0.5 text-[var(--foreground)]">0 间夜/年</div>
+              <div id="be-out-daily" class="text-[10.5px] text-[var(--muted-foreground)] num mt-0.5">日均 0.00 间/6间</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--background)]">
+              <div id="be-sel-lbl" class="text-[11px] text-[var(--muted-foreground)]">所选点营收 / 成本</div>
+              <div id="be-out-sel-rev" class="text-sm font-bold num mt-0.5 text-[var(--foreground)]">¥0</div>
+              <div id="be-out-sel-cost" class="text-[10.5px] text-[var(--muted-foreground)] num mt-0.5">总成本 ¥0 · 0间夜</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--background)]">
+              <div class="text-[11px] text-[var(--muted-foreground)]">所选点预计盈亏</div>
+              <div id="be-out-profit" class="text-sm font-bold num mt-0.5 text-[var(--success)]">+¥0</div>
+              <div id="be-out-margin" class="text-[10.5px] text-[var(--muted-foreground)] num mt-0.5">净利率 0.0%</div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -4908,6 +4973,378 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       });
     }
 
+    let beProbeCustom = false;
+    let beProbeAdr = 710;
+    let beProbeOcc = 0.321; // 0..1
+    let sbLastCtx = { marginalV: 130, fixedTotal: 202000, totAvail: 2190, wAdr: 710, occ12: 0.321, totRev: 500000 };
+
+    function applySandboxTargetRev(targetRev) {
+      const t = Math.max(0, Number(targetRev) || 0);
+      // 先将当前缩放系数折入各月基础出租率，归零缩放避免叠加误差
+      const effAdrs = sbMonths.map(m => (m.adr > 0 ? Math.max(0, m.adr + sbAdrDelta) : 0));
+      let curOccs = sbMonths.map(m => Math.min(100, Math.max(0, m.occ * (sbOccScale / 100))));
+      const curRev = curOccs.reduce((s, o, i) => s + 6 * MONTH_DAYS[i] * (o / 100) * effAdrs[i], 0);
+      if (curRev <= 1e-6 && t > 0) {
+        // 若当前各月出租率全为 0，借用 50 万模板的淡旺季结构作为初始权重
+        curOccs = SB_PRESETS.p50.map((p, i) => (effAdrs[i] > 0 ? p.occ : 0));
+      }
+      const maxRev = effAdrs.reduce((s, a, i) => s + 6 * MONTH_DAYS[i] * a, 0);
+      const hintEl = document.getElementById("sb-target-hint");
+
+      if (t <= 0) {
+        sbMonths.forEach(m => { m.occ = 0; });
+        if (hintEl) {
+          hintEl.className = "text-[11px] text-[var(--muted-foreground)] leading-relaxed";
+          hintEl.textContent = "已将目标营收设为 ¥0（全部月份出租率归零）。";
+        }
+      } else if (maxRev <= 0) {
+        if (hintEl) {
+          hintEl.className = "text-[11px] text-[var(--warning)] leading-relaxed";
+          hintEl.textContent = "当前各月均价为 0，请先在下方分月表或模板中设定均价 ADR。";
+        }
+        return;
+      } else if (t >= maxRev - 1) {
+        sbMonths.forEach((m, i) => { m.occ = effAdrs[i] > 0 ? 100 : 0; });
+        if (hintEl) {
+          hintEl.className = "text-[11px] text-[var(--warning)] font-medium leading-relaxed";
+          hintEl.textContent = `按当前均价 6 间房满房上限约 ¥${fmt0(maxRev)}；已调至最高可售出租率，若需突破上限请提高均价 ADR。`;
+        }
+      } else {
+        // 迭代按淡旺季比例缩放并在触及 100% 满房红线时把余量精准分摊到未满月份，保证总营收严格等于目标值
+        let occs = curOccs.slice();
+        const capped = occs.map((_, i) => effAdrs[i] <= 0);
+        for (let iter = 0; iter < 14; iter++) {
+          let fixedRev = 0, flexRev = 0;
+          occs.forEach((o, i) => {
+            const r = 6 * MONTH_DAYS[i] * (o / 100) * effAdrs[i];
+            if (capped[i]) fixedRev += r;
+            else flexRev += r;
+          });
+          const needFlex = Math.max(0, t - fixedRev);
+          if (flexRev <= 1e-6) {
+            // 对未封顶且可售的月份按可售营收均分
+            const flexCap = effAdrs.reduce((s, a, i) => s + (!capped[i] ? 6 * MONTH_DAYS[i] * a : 0), 0);
+            if (flexCap <= 1e-6) break;
+            const uniformOcc = Math.min(100, (needFlex / flexCap) * 100);
+            occs.forEach((_, i) => { if (!capped[i]) occs[i] = uniformOcc; });
+            break;
+          }
+          const k = needFlex / flexRev;
+          let hitCap = false;
+          occs.forEach((o, i) => {
+            if (capped[i]) return;
+            const next = o * k;
+            if (next >= 100) {
+              occs[i] = 100;
+              capped[i] = true;
+              hitCap = true;
+            } else {
+              occs[i] = Math.max(0, next);
+            }
+          });
+          if (!hitCap) break;
+        }
+        sbMonths.forEach((m, i) => { m.occ = occs[i]; });
+        if (hintEl) {
+          hintEl.className = "text-[11px] text-[var(--muted-foreground)] leading-relaxed";
+          hintEl.textContent = `已按目标 ¥${fmt0(t)}（${(t / 10000).toFixed(2)}万）精准反算 1–12 月出租率，全站预算与工作台同步更新。`;
+        }
+      }
+      sbOccScale = 100;
+      const scEl = document.getElementById("sb-occ-scale");
+      if (scEl) scEl.value = 100;
+      beProbeCustom = false;
+      // 取消固定模板选中态
+      document.querySelectorAll(".sb-preset").forEach(b => {
+        b.className = "sb-preset px-2 py-1 text-[11px] rounded-full border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer";
+      });
+      renderAll();
+    }
+
+    function applyBeProbeToSandbox() {
+      const ctx = sbLastCtx;
+      const targetAdr = Math.max(100, Math.round(beProbeAdr));
+      const targetOcc = Math.min(1, Math.max(0, beProbeOcc));
+      const targetNights = ctx.totAvail * targetOcc;
+      // 1. 先折入当前 sbAdrDelta，并按差额整体平移各开店月均价，使加权均价贴合所选 ADR
+      const curDelta = targetAdr - (ctx.wAdr > 0 ? ctx.wAdr : targetAdr);
+      sbMonths.forEach(m => {
+        if (m.adr > 0) m.adr = Math.max(100, Math.round(m.adr + sbAdrDelta + curDelta));
+      });
+      sbAdrDelta = 0;
+      const adEl = document.getElementById("sb-adr-delta");
+      if (adEl) adEl.value = 0;
+
+      // 2. 按所选全年出租率精确反算目标总间夜（再按目标营收 = targetNights * targetAdr 严格对齐）
+      const targetRev = targetNights * targetAdr;
+      applySandboxTargetRev(targetRev);
+      showSaveToast(`已将图上试算（ADR ¥${targetAdr} · 出租率 ${fmtP(targetOcc)}）同步到沙盘`);
+    }
+
+    function renderBreakEvenInteractive() {
+      const { marginalV, fixedTotal, totAvail, wAdr, occ12 } = sbLastCtx;
+      const adr = beProbeCustom ? Math.max(1, Number(beProbeAdr) || 1) : (wAdr > 0 ? wAdr : 700);
+      const occ = beProbeCustom ? Math.min(1, Math.max(0, Number(beProbeOcc) || 0)) : occ12;
+
+      // 同步顶部交互状态与输入控件
+      const badgeEl = document.getElementById("be-probe-badge");
+      const applyBtn = document.getElementById("be-apply-btn");
+      const resetBtn = document.getElementById("be-reset-btn");
+      if (badgeEl) {
+        badgeEl.textContent = beProbeCustom ? "图上试算中" : "已同步当前沙盘";
+        badgeEl.className = beProbeCustom
+          ? "px-2 py-0.5 rounded-full bg-[var(--warning)]/14 text-[var(--warning)] font-medium"
+          : "px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)]";
+      }
+      if (applyBtn) applyBtn.classList.toggle("hidden", !beProbeCustom);
+      if (resetBtn) resetBtn.classList.toggle("hidden", !beProbeCustom);
+
+      const adrInp = document.getElementById("be-probe-adr");
+      if (adrInp && document.activeElement !== adrInp) adrInp.value = Math.round(adr);
+      const occInp = document.getElementById("be-probe-occ");
+      if (occInp && document.activeElement !== occInp) occInp.value = (occ * 100).toFixed(1);
+
+      // 渲染 ADR 快捷胶囊（含「沙盘均价」+ 6 档常用均价）
+      const adrPresets = [
+        { label: `沙盘 ¥${Math.round(wAdr || 700)}`, val: Math.round(wAdr || 700), isSb: true },
+        { label: "¥550", val: 550 },
+        { label: "¥600", val: 600 },
+        { label: "¥650", val: 650 },
+        { label: "¥700", val: 700 },
+        { label: "¥750", val: 750 },
+        { label: "¥800", val: 800 },
+      ];
+      const pillsEl = document.getElementById("be-adr-pills");
+      if (pillsEl) {
+        pillsEl.innerHTML = adrPresets.map(p => {
+          const on = p.isSb ? !beProbeCustom : (beProbeCustom && Math.abs(Math.round(adr) - p.val) < 1);
+          return `<button type="button" data-be-adr="${p.val}" data-be-sb="${p.isSb ? 1 : 0}" class="be-adr-pill px-2 py-0.5 rounded-full text-[11px] font-medium border transition cursor-pointer ${
+            on ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+               : "bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
+          }">${p.label}</button>`;
+        }).join("");
+        pillsEl.querySelectorAll(".be-adr-pill").forEach(btn => {
+          btn.onclick = () => {
+            if (btn.dataset.beSb === "1") {
+              beProbeCustom = false;
+              beProbeAdr = wAdr > 0 ? wAdr : 700;
+              beProbeOcc = occ12;
+            } else {
+              beProbeCustom = true;
+              beProbeAdr = Number(btn.dataset.beAdr);
+              if (isNaN(beProbeOcc)) beProbeOcc = occ12;
+            }
+            renderBreakEvenInteractive();
+          };
+        });
+      }
+
+      // 精确解析计算保本点与所选点（零误差、严格勾稽）
+      const unitMargin = adr - marginalV;
+      const canBE = unitMargin > 0.01;
+      const beNights = canBE ? fixedTotal / unitMargin : Infinity;
+      const beOcc = canBE ? beNights / totAvail : Infinity;
+      const beRev = canBE ? beNights * adr : Infinity;
+      const beDailyRooms = canBE ? beNights / 365 : Infinity;
+
+      const selNights = totAvail * occ;
+      const selRev = selNights * adr;
+      const selVarCost = selNights * marginalV;
+      const selTotCost = fixedTotal + selVarCost;
+      const selProfit = selRev - selTotCost;
+      const selMarginRate = selRev > 0 ? selProfit / selRev : 0;
+
+      // 更新图下方 4 格精确读数卡片
+      const outRevEl = document.getElementById("be-out-rev");
+      const outOccEl = document.getElementById("be-out-occ");
+      const outNightsEl = document.getElementById("be-out-nights");
+      const outDailyEl = document.getElementById("be-out-daily");
+      if (!canBE) {
+        outRevEl.textContent = "无法保本";
+        outRevEl.className = "text-sm font-bold num mt-0.5 text-[var(--error)]";
+        outOccEl.textContent = `ADR 须高于单夜变动 ¥${Math.ceil(marginalV)}`;
+        outNightsEl.textContent = "—";
+        outDailyEl.textContent = "每卖 1 间夜即亏损";
+      } else if (beOcc > 1) {
+        outRevEl.textContent = "¥" + fmt0(beRev);
+        outRevEl.className = "text-sm font-bold num mt-0.5 text-[var(--error)]";
+        outOccEl.textContent = `保本率 ${fmtP(beOcc)}（超满房上限）`;
+        outNightsEl.textContent = `${Math.ceil(beNights).toLocaleString("zh-CN")} 间夜/年`;
+        outDailyEl.textContent = `需日均 ${beDailyRooms.toFixed(2)} 间（超 6 间）`;
+      } else {
+        outRevEl.textContent = "¥" + fmt0(beRev);
+        outRevEl.className = "text-sm font-bold num mt-0.5 text-[var(--warning)]";
+        outOccEl.textContent = `保本出租率 ${fmtP(beOcc)} · 固定 ¥${(fixedTotal / 10000).toFixed(1)}万`;
+        outNightsEl.textContent = `${Math.round(beNights).toLocaleString("zh-CN")} 间夜/年`;
+        outDailyEl.textContent = `日均 ${beDailyRooms.toFixed(2)} 间/6间 · 月均 ${(beNights / 12).toFixed(1)} 间夜`;
+      }
+
+      document.getElementById("be-sel-lbl").textContent = `所选 ${fmtP(occ)} @ ¥${Math.round(adr)}`;
+      document.getElementById("be-out-sel-rev").textContent = "营收 ¥" + fmt0(selRev);
+      document.getElementById("be-out-sel-cost").textContent = `总成本 ¥${fmt0(selTotCost)} · ${Math.round(selNights)} 间夜`;
+      const profEl = document.getElementById("be-out-profit");
+      profEl.textContent = (selProfit >= 0 ? "+¥" : "-¥") + fmt0(Math.abs(selProfit));
+      profEl.className = "text-sm font-bold num mt-0.5 " + (selProfit >= 0 ? "text-[var(--success)]" : "text-[var(--error)]");
+      const diffN = canBE ? Math.round(selNights - beNights) : null;
+      document.getElementById("be-out-margin").textContent = canBE
+        ? `净利率 ${fmtP(selMarginRate)} · 较保本 ${diffN >= 0 ? "+" : ""}${diffN} 间夜`
+        : `净利率 ${fmtP(selMarginRate)}`;
+
+      // ---------- 高精度 SVG 盈亏平衡图（严格无截断、视觉交点与数学保本点 100% 重合） ----------
+      const W = 600, H = 250, padL = 52, padR = 22, padT = 26, padB = 34;
+      const iw = W - padL - padR, ih = H - padT - padB;
+      const focusOcc = Math.max(occ, occ12, (canBE && beOcc <= 0.95) ? beOcc : 0);
+      const maxOcc = focusOcc > 0.72 ? 1.0 : 0.80;
+      const revEndY = totAvail * maxOcc * adr;
+      const cost0Y = fixedTotal;
+      const costEndY = fixedTotal + totAvail * maxOcc * marginalV;
+      // 保证 maxY 严格 >= revEndY 与 costEndY，彻底杜绝旧版斜率被夹断导致交点错位！
+      const rawMaxY = Math.max(revEndY, costEndY, fixedTotal * 1.4, 400000);
+      const yStep = rawMaxY <= 600000 ? 150000 : (rawMaxY <= 1000000 ? 250000 : (rawMaxY <= 1600000 ? 400000 : Math.ceil(rawMaxY / 4 / 100000) * 100000));
+      const maxY = Math.ceil(rawMaxY / yStep) * yStep;
+
+      const sx = o => padL + (o / maxOcc) * iw;
+      const sy = y => padT + ih - (y / maxY) * ih;
+
+      // 亏损区 / 盈利区柔和渐变多边形
+      const beInChart = canBE && beOcc >= 0 && beOcc <= maxOcc;
+      let zoneHtml = "";
+      if (beInChart) {
+        const bx = sx(beOcc).toFixed(1), by = sy(beRev).toFixed(1);
+        zoneHtml = `
+          <polygon points="${sx(0).toFixed(1)},${sy(0).toFixed(1)} ${sx(0).toFixed(1)},${sy(cost0Y).toFixed(1)} ${bx},${by}" fill="url(#beLossGrad)" />
+          <polygon points="${bx},${by} ${sx(maxOcc).toFixed(1)},${sy(revEndY).toFixed(1)} ${sx(maxOcc).toFixed(1)},${sy(costEndY).toFixed(1)}" fill="url(#beProfGrad)" />
+        `;
+      } else {
+        zoneHtml = `<polygon points="${sx(0).toFixed(1)},${sy(0).toFixed(1)} ${sx(0).toFixed(1)},${sy(cost0Y).toFixed(1)} ${sx(maxOcc).toFixed(1)},${sy(costEndY).toFixed(1)} ${sx(maxOcc).toFixed(1)},${sy(revEndY).toFixed(1)}" fill="url(#beLossGrad)" />`;
+      }
+
+      // 网格与刻度
+      const xStep = maxOcc > 0.85 ? 0.2 : 0.1;
+      const xTicksArr = [];
+      for (let o = 0; o <= maxOcc + 1e-6; o += xStep) xTicksArr.push(Math.round(o * 100) / 100);
+      const xTicks = xTicksArr.map(o => {
+        const x = sx(o).toFixed(1);
+        return `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + ih}" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3" opacity="0.75" />
+                <text x="${x}" y="${H - 10}" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">${Math.round(o * 100)}%</text>`;
+      }).join("");
+
+      const yTicksArr = [];
+      for (let v = 0; v <= maxY + 1e-6; v += yStep) yTicksArr.push(v);
+      const yTicks = yTicksArr.map(v => {
+        const y = sy(v).toFixed(1);
+        const lbl = v === 0 ? "0" : ((v / 10000) % 1 === 0 ? (v / 10000).toFixed(0) + "万" : (v / 10000).toFixed(1) + "万");
+        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3" opacity="0.75" />
+                <text x="${padL - 7}" y="${(Number(y) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--muted-foreground)">${lbl}</text>`;
+      }).join("");
+
+      // 固定成本水平参考虚线
+      const fixY = sy(fixedTotal).toFixed(1);
+      const fixRefHtml = fixedTotal > 0 ? `
+        <line x1="${padL}" y1="${fixY}" x2="${W - padR}" y2="${fixY}" stroke="var(--muted-foreground)" stroke-width="1" stroke-dasharray="3,4" opacity="0.4" />
+        <text x="${W - padR - 4}" y="${(Number(fixY) - 4).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--muted-foreground)" opacity="0.85">固定成本 ¥${(fixedTotal / 10000).toFixed(1)}万</text>
+      ` : "";
+
+      // 保本交点标注（自动避让左右边界）
+      let beMarkerHtml = "";
+      if (beInChart) {
+        const bx = sx(beOcc), by = sy(beRev);
+        const pillText = `保本 ${fmtP(beOcc)} · ${Math.round(beNights)}间夜`;
+        const pillW = Math.max(106, pillText.length * 6.8 + 16);
+        const pillX = Math.min(W - padR - pillW, Math.max(padL + 4, bx - pillW / 2));
+        const pillY = by > padT + 34 ? by - 28 : by + 12;
+        beMarkerHtml = `
+          <line x1="${bx.toFixed(1)}" y1="${by.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${(padT + ih).toFixed(1)}" stroke="var(--warning)" stroke-width="1.3" stroke-dasharray="4,3" />
+          <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="7.5" fill="var(--warning)" opacity="0.18" />
+          <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="4.5" fill="var(--card)" stroke="var(--warning)" stroke-width="2.4" />
+          <rect x="${pillX.toFixed(1)}" y="${pillY.toFixed(1)}" width="${pillW.toFixed(1)}" height="20" rx="10" fill="var(--card)" stroke="var(--warning)" stroke-width="1" />
+          <text x="${(pillX + pillW / 2).toFixed(1)}" y="${(pillY + 13.5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--warning)">${pillText}</text>
+        `;
+      }
+
+      // 所选出租率探测线（营收点 + 成本点 + 盈亏竖条）
+      const clOcc = Math.min(maxOcc, Math.max(0, occ));
+      const cx = sx(clOcc);
+      const cyRev = sy(totAvail * clOcc * adr);
+      const cyCost = sy(fixedTotal + totAvail * clOcc * marginalV);
+      const gapClr = selProfit >= 0 ? "var(--success)" : "var(--error)";
+      const selTag = `${fmtP(occ)} · ${selProfit >= 0 ? "赚" : "亏"}¥${(Math.abs(selProfit) / 10000).toFixed(1)}万`;
+      const selXAlign = cx > W - 125 ? "end" : "start";
+      const selTextX = cx > W - 125 ? cx - 9 : cx + 9;
+      const selTextY = Math.max(padT + 14, Math.min(cyRev, cyCost) - 7);
+      const probeHtml = `
+        <line x1="${cx.toFixed(1)}" y1="${padT}" x2="${cx.toFixed(1)}" y2="${(padT + ih).toFixed(1)}" stroke="var(--foreground)" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.55" />
+        <line x1="${cx.toFixed(1)}" y1="${cyRev.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${cyCost.toFixed(1)}" stroke="${gapClr}" stroke-width="3.5" stroke-linecap="round" opacity="0.7" />
+        <circle cx="${cx.toFixed(1)}" cy="${cyCost.toFixed(1)}" r="4" fill="var(--card)" stroke="var(--error)" stroke-width="2" />
+        <circle cx="${cx.toFixed(1)}" cy="${cyRev.toFixed(1)}" r="5" fill="var(--success)" stroke="var(--card)" stroke-width="1.8" />
+        <text x="${selTextX.toFixed(1)}" y="${selTextY.toFixed(1)}" text-anchor="${selXAlign}" font-size="11" font-weight="600" fill="${gapClr}">${selTag}</text>
+      `;
+
+      // 顶部精致图例
+      const legendHtml = `
+        <g transform="translate(${padL}, 8)">
+          <line x1="0" y1="5" x2="14" y2="5" stroke="var(--success)" stroke-width="2.6" stroke-linecap="round" />
+          <text x="19" y="9" font-size="11" fill="var(--foreground)" font-weight="500">总营收线 (ADR ¥${Math.round(adr)})</text>
+          <line x1="142" y1="5" x2="156" y2="5" stroke="var(--error)" stroke-width="2.2" stroke-linecap="round" />
+          <text x="161" y="9" font-size="11" fill="var(--muted-foreground)">总成本线 (固定+变动)</text>
+          <circle cx="290" cy="5" r="3.5" fill="var(--card)" stroke="var(--warning)" stroke-width="2" />
+          <text x="299" y="9" font-size="11" fill="var(--muted-foreground)">保本交点</text>
+          <text x="${iw}" y="9" text-anchor="end" font-size="10.5" fill="var(--muted-foreground)">点击或拖动图面选出租率</text>
+        </g>
+      `;
+
+      const chartEl = document.getElementById("sb-be-chart");
+      chartEl.innerHTML = `<svg id="be-svg" viewBox="0 0 ${W} ${H}" class="w-full min-w-[460px] h-auto touch-none">
+        <defs>
+          <linearGradient id="beLossGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--error)" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="var(--error)" stop-opacity="0.03" />
+          </linearGradient>
+          <linearGradient id="beProfGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--success)" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="var(--success)" stop-opacity="0.03" />
+          </linearGradient>
+        </defs>
+        ${legendHtml}
+        ${xTicks}${yTicks}
+        ${zoneHtml}
+        ${fixRefHtml}
+        <line x1="${padL}" y1="${(padT + ih).toFixed(1)}" x2="${W - padR}" y2="${(padT + ih).toFixed(1)}" stroke="var(--border)" stroke-width="1.2" />
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${(padT + ih).toFixed(1)}" stroke="var(--border)" stroke-width="1.2" />
+        <line x1="${sx(0).toFixed(1)}" y1="${sy(cost0Y).toFixed(1)}" x2="${sx(maxOcc).toFixed(1)}" y2="${sy(costEndY).toFixed(1)}" stroke="var(--error)" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="${sx(0).toFixed(1)}" y1="${sy(0).toFixed(1)}" x2="${sx(maxOcc).toFixed(1)}" y2="${sy(revEndY).toFixed(1)}" stroke="var(--success)" stroke-width="2.6" stroke-linecap="round" />
+        ${beMarkerHtml}
+        ${probeHtml}
+        <rect id="be-hit-area" x="${padL}" y="${padT}" width="${iw}" height="${ih}" fill="transparent" class="cursor-ew-resize" />
+      </svg>`;
+
+      // 绑定图面点击与拖动交互（鼠标 + 触屏通用）
+      const hit = document.getElementById("be-hit-area");
+      const svg = document.getElementById("be-svg");
+      if (hit && svg) {
+        const updateFromPointer = ev => {
+          const rect = svg.getBoundingClientRect();
+          if (!rect.width) return;
+          const svgX = ((ev.clientX - rect.left) / rect.width) * W;
+          const rawOcc = ((svgX - padL) / iw) * maxOcc;
+          const snapped = Math.round(Math.min(maxOcc, Math.max(0, rawOcc)) * 200) / 200; // 0.5% 步进
+          beProbeCustom = true;
+          beProbeAdr = adr;
+          beProbeOcc = snapped;
+          renderBreakEvenInteractive();
+        };
+        let dragging = false;
+        hit.onpointerdown = ev => {
+          dragging = true;
+          try { hit.setPointerCapture(ev.pointerId); } catch (e) {}
+          updateFromPointer(ev);
+        };
+        hit.onpointermove = ev => { if (dragging) updateFromPointer(ev); };
+        hit.onpointerup = () => { dragging = false; };
+        hit.onpointercancel = () => { dragging = false; };
+      }
+    }
+
     function renderSandbox(catTotals) {
       const marginalV = calcTotalVarUnit(catTotals); // 单间夜全变动成本（含水电，直接联动「成本底盘」）
       const fixedTotal = sbFixed + sbDepr;
@@ -4941,16 +5378,22 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       document.getElementById("sb-nights").textContent = `${totNights.toFixed(0)} 间夜 · 全年 ${fmtP(occ12)}`;
       const pEl = document.getElementById("sb-profit");
       pEl.textContent = (profit >= 0 ? "¥" : "-¥") + fmt0(Math.abs(profit));
-      pEl.className = "text-lg font-bold num mt-1 " + (profit >= 0 ? "text-[var(--success)]" : "text-[var(--error)]");
+      pEl.className = "text-xl font-semibold num mt-1.5 tracking-tight " + (profit >= 0 ? "text-[var(--success)]" : "text-[var(--error)]");
       document.getElementById("sb-pmargin").textContent = "净利率 " + (totRev > 0 ? fmtP(profit / totRev) : "0.0%");
       document.getElementById("sb-be-occ").textContent = fmtP(beOcc);
-      document.getElementById("sb-be-nights").textContent = `保本 ${beNights.toFixed(0)} 间夜`;
+      document.getElementById("sb-be-nights").textContent = `保本 ${Math.round(beNights)} 间夜（日均 ${(beNights / 365).toFixed(2)} 间）`;
       document.getElementById("sb-be-rev").textContent = "¥" + fmt0(beRev);
       document.getElementById("sb-safety").textContent = (safety >= 0 ? "安全边际 +" : "距保本 ") + fmtP(safety);
       document.getElementById("sb-be-adr").textContent = "¥" + fmt0(beAdr);
       document.getElementById("sb-unit-cost").textContent = `¥${(totNights > 0 ? totVar / totNights : 0).toFixed(0)} / ¥${(totNights > 0 ? totCost / totNights : 0).toFixed(0)}`;
       document.getElementById("sb-scale-lbl").textContent = `${sbOccScale}%（全年 ${fmtP(occ12)}）`;
       document.getElementById("sb-adr-lbl").textContent = `${sbAdrDelta >= 0 ? "+" : ""}${sbAdrDelta} 元（加权 ¥${fmt0(wAdr)}）`;
+
+      // 同步自由营收输入框（非聚焦时实时反映最新合计）
+      const tInp = document.getElementById("sb-target-rev");
+      if (tInp && document.activeElement !== tInp) tInp.value = Math.round(totRev);
+      const tWLbl = document.getElementById("sb-target-w");
+      if (tWLbl) tWLbl.textContent = `约 ${(totRev / 10000).toFixed(2)} 万`;
 
       // 分月表
       document.getElementById("sb-month-body").innerHTML = mRows.map((r, i) => `<tr class="border-b border-[var(--border)]/60 hover:bg-[var(--secondary)]/30">
@@ -4985,50 +5428,18 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
           if (!isNaN(v) && v >= 0) {
             if (f === "occ") { sbMonths[i].occ = sbOccScale > 0 ? v / (sbOccScale / 100) : v; }
             else { sbMonths[i].adr = Math.max(0, v - sbAdrDelta); }
+            beProbeCustom = false;
             renderAll();
           }
         };
       });
 
-      // SVG 盈亏平衡图（X: 出租率 0%~60%，Y: 金额 0~80万）
-      const W = 560, H = 205, padL = 48, padR = 20, padT = 18, padB = 30;
-      const iw = W - padL - padR, ih = H - padT - padB;
-      const maxOcc = 0.60, maxY = Math.max(600000, totRev * 1.15, (totAvail * maxOcc * Math.max(wAdr, 700)) * 0.85);
-      const sx = o => padL + Math.min(1, Math.max(0, o / maxOcc)) * iw;
-      const sy = y => padT + ih - Math.min(1, Math.max(0, y / maxY)) * ih;
-
-      const revEndY = totAvail * maxOcc * wAdr;
-      const cost0Y = fixedTotal;
-      const costEndY = fixedTotal + totAvail * maxOcc * marginalV;
-
-      const xTicks = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6].map(o =>
-        `<line x1="${sx(o)}" y1="${padT}" x2="${sx(o)}" y2="${padT + ih}" stroke="var(--border)" stroke-dasharray="2,3" />
-         <text x="${sx(o)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">${Math.round(o * 100)}%</text>`
-      ).join("");
-      const yStep = Math.ceil(maxY / 4 / 50000) * 50000;
-      const yTicks = [0, yStep, yStep * 2, yStep * 3, yStep * 4].filter(v => v <= maxY).map(v =>
-        `<line x1="${padL}" y1="${sy(v)}" x2="${W - padR}" y2="${sy(v)}" stroke="var(--border)" stroke-dasharray="2,3" />
-         <text x="${padL - 6}" y="${sy(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted-foreground)">${v === 0 ? "0" : (v / 10000).toFixed(0) + "万"}</text>`
-      ).join("");
-
-      const beIn = beOcc > 0 && beOcc <= maxOcc;
-      const beDot = beIn ? `
-        <line x1="${sx(beOcc)}" y1="${sy(beRev)}" x2="${sx(beOcc)}" y2="${padT + ih}" stroke="var(--warning)" stroke-dasharray="4,3" />
-        <circle cx="${sx(beOcc)}" cy="${sy(beRev)}" r="5" fill="var(--warning)" />
-        <text x="${sx(beOcc) + 6}" y="${sy(beRev) - 8}" font-size="11" font-weight="600" fill="var(--warning)">保本 ${fmtP(beOcc)}</text>
-      ` : "";
-      const curDot = `
-        <circle cx="${sx(occ12)}" cy="${sy(totRev)}" r="5.5" fill="var(--primary)" />
-        <text x="${Math.min(W - 90, sx(occ12) + 8)}" y="${Math.max(padT + 14, sy(totRev) - 6)}" font-size="11" font-weight="600" fill="var(--primary)">当前 ${fmtP(occ12)} (${(totRev/10000).toFixed(1)}万)</text>
-      `;
-      document.getElementById("sb-be-chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[420px] h-auto">
-        ${xTicks}${yTicks}
-        <line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(maxOcc)}" y2="${sy(revEndY)}" stroke="var(--primary)" stroke-width="2.5" />
-        <line x1="${sx(0)}" y1="${sy(cost0Y)}" x2="${sx(maxOcc)}" y2="${sy(costEndY)}" stroke="var(--error)" stroke-width="2" stroke-dasharray="6,3" />
-        ${beDot}${curDot}
-        <rect x="${padL + 6}" y="${padT + 2}" width="10" height="3" fill="var(--primary)" /><text x="${padL + 20}" y="${padT + 7}" font-size="11" fill="var(--muted-foreground)">总营收线</text>
-        <rect x="${padL + 78}" y="${padT + 2}" width="10" height="3" fill="var(--error)" /><text x="${padL + 92}" y="${padT + 7}" font-size="11" fill="var(--muted-foreground)">总成本线</text>
-      </svg>`;
+      sbLastCtx = { marginalV, fixedTotal, totAvail, wAdr, occ12, totRev };
+      if (!beProbeCustom) {
+        beProbeAdr = wAdr > 0 ? wAdr : 700;
+        beProbeOcc = occ12;
+      }
+      renderBreakEvenInteractive();
     }
 
     let mxRevsW = [40, 45, 50];
@@ -6377,8 +6788,46 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       renderAll();
     };
 
-    document.getElementById("sb-occ-scale").oninput = e => { sbOccScale = Number(e.target.value); renderAll(); };
-    document.getElementById("sb-adr-delta").oninput = e => { sbAdrDelta = Number(e.target.value); renderAll(); };
+    document.getElementById("sb-target-apply").onclick = () => {
+      const v = parseFloat(document.getElementById("sb-target-rev").value);
+      if (!isNaN(v) && v >= 0) applySandboxTargetRev(v);
+    };
+    document.getElementById("sb-target-rev").onchange = e => {
+      const v = parseFloat(e.target.value);
+      if (!isNaN(v) && v >= 0) applySandboxTargetRev(v);
+    };
+    document.getElementById("sb-target-rev").onkeydown = e => {
+      if (e.key === "Enter") {
+        const v = parseFloat(e.target.value);
+        if (!isNaN(v) && v >= 0) applySandboxTargetRev(v);
+      }
+    };
+    document.getElementById("be-probe-adr").oninput = e => {
+      const v = parseFloat(e.target.value);
+      if (!isNaN(v) && v > 0) {
+        beProbeCustom = true;
+        beProbeAdr = v;
+        renderBreakEvenInteractive();
+      }
+    };
+    document.getElementById("be-probe-occ").oninput = e => {
+      const v = parseFloat(e.target.value);
+      if (!isNaN(v) && v >= 0 && v <= 100) {
+        beProbeCustom = true;
+        beProbeOcc = v / 100;
+        renderBreakEvenInteractive();
+      }
+    };
+    document.getElementById("be-reset-btn").onclick = () => {
+      beProbeCustom = false;
+      beProbeAdr = sbLastCtx.wAdr > 0 ? sbLastCtx.wAdr : 700;
+      beProbeOcc = sbLastCtx.occ12;
+      renderBreakEvenInteractive();
+    };
+    document.getElementById("be-apply-btn").onclick = applyBeProbeToSandbox;
+
+    document.getElementById("sb-occ-scale").oninput = e => { sbOccScale = Number(e.target.value); beProbeCustom = false; renderAll(); };
+    document.getElementById("sb-adr-delta").oninput = e => { sbAdrDelta = Number(e.target.value); beProbeCustom = false; renderAll(); };
     document.getElementById("sb-fixed").oninput = e => {
       const v = parseFloat(e.target.value);
       if (!isNaN(v) && v >= 0) { sbFixed = v; sbFixedLinked = false; renderAll(); }
@@ -6486,12 +6935,12 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       btn.onclick = () => {
         const k = btn.dataset.preset;
         sbMonths = SB_PRESETS[k].map(x => ({ ...x }));
-        sbOccScale = 100; sbAdrDelta = 0;
+        sbOccScale = 100; sbAdrDelta = 0; beProbeCustom = false;
         document.getElementById("sb-occ-scale").value = 100;
         document.getElementById("sb-adr-delta").value = 0;
         document.querySelectorAll(".sb-preset").forEach(b => {
           const on = b.dataset.preset === k;
-          b.className = "sb-preset px-2 py-1 text-xs rounded border cursor-pointer " + (on ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]");
+          b.className = "sb-preset px-2 py-1 text-[11px] rounded-full border cursor-pointer " + (on ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]");
         });
         renderAll();
       };
@@ -6567,7 +7016,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       b27State = { rev: 500000, adr: 700 };
       b27Fixed = DEFAULT_B27_FIXED.map(x => ({ ...x }));
       sbMonths = SB_PRESETS.p50.map(x => ({ ...x }));
-      sbFixed = 202000; sbFixedLinked = true; sbDepr = 0; sbOccScale = 100; sbAdrDelta = 0;
+      sbFixed = 202000; sbFixedLinked = true; sbDepr = 0; sbOccScale = 100; sbAdrDelta = 0; beProbeCustom = false;
       mxRevsW = [40, 45, 50]; mxAdrs = [600, 650, 700, 750]; mxRevFilter = "全部";
       liveState = { ...DEFAULT_LIVE };
       expenseLogs = SAMPLE_EXPENSES.map(x => ({ ...x }));
