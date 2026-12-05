@@ -741,6 +741,7 @@
     const fmtP = v => (v * 100).toFixed(1) + "%";
 
     function itemUnitPrice(it) {
+      if (typeof it.manualPrice === "number") return it.manualPrice;
       const n26 = state.adr > 0 ? state.rev26 / state.adr : 1;
       const ncum = state.adr > 0 ? state.revcum / state.adr : 1;
       if (it.dyn === "acca") return (172 * 21) / ncum;
@@ -759,7 +760,7 @@
       return 0;
     }
 
-    function renderAll() {
+    function renderAll(skipDetailRebuild = false) {
       const n26 = state.adr > 0 ? state.rev26 / state.adr : 0;
       const catTotals = {};
       CATS.forEach(c => (catTotals[c] = 0));
@@ -843,52 +844,67 @@
         btn.onclick = () => { activeCat = btn.dataset.cat; renderAll(); };
       });
 
-      // Detail rows
-      const visible = computed.filter(x => activeCat === "全部" || x.cat === activeCat);
-      document.getElementById("detail-body").innerHTML = visible.map(it => {
-        const origIdx = items.findIndex(o => o.name === it.name && o.cat === it.cat);
-        const tagCls = it.src === "实采"
-          ? "bg-[var(--success)]/15 text-[var(--success)]"
-          : "bg-[var(--warning)]/15 text-[var(--warning)]";
-        const priceCell = it.dyn
-          ? `<span class="num text-[var(--muted-foreground)]">${fmtY(it.up)}</span>`
-          : `<input data-idx="${origIdx}" data-field="price" type="number" step="0.01" value="${it.price}" class="item-inp w-16 text-right num bg-[var(--background)] border border-[var(--border)] rounded px-1.5 py-0.5" />`;
-        const qtyCell = it.dyn
-          ? `<span class="num text-[var(--muted-foreground)]">${it.qty}</span>`
-          : `<input data-idx="${origIdx}" data-field="qty" type="number" step="0.1" value="${it.qty}" class="item-inp w-14 text-right num bg-[var(--background)] border border-[var(--border)] rounded px-1.5 py-0.5" />`;
-        const basisCell = it.dyn
-          ? `<span class="text-[var(--muted-foreground)]">${it.basis}</span>`
-          : `<select data-idx="${origIdx}" class="item-basis bg-[var(--background)] border border-[var(--border)] rounded px-1.5 py-0.5 text-xs">
-              ${["每间夜","每次入住","每人每晚","每人每次"].map(b => `<option ${it.basis===b?"selected":""}>${b}</option>`).join("")}
-            </select>`;
-        const delBtn = it.custom ? `<button data-del="${origIdx}" class="item-del ml-1 text-[var(--error)] hover:underline cursor-pointer">删</button>` : "";
-        return `<tr class="border-b border-[var(--border)]/60 hover:bg-[var(--secondary)]/30">
-          <td class="py-2 pr-2 font-medium whitespace-nowrap">${it.cat}</td>
-          <td class="py-2 px-2">${it.name}${delBtn}</td>
-          <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded text-xs font-medium ${tagCls}">${it.src}</span></td>
-          <td class="py-2 px-2 text-right">${priceCell}</td>
-          <td class="py-2 px-2 text-right">${qtyCell}</td>
-          <td class="py-2 px-2 text-center whitespace-nowrap">${basisCell}</td>
-          <td class="py-2 px-2 text-right num font-semibold">${fmtY(it.perNight)}</td>
-          <td class="py-2 px-2 text-right num text-[var(--muted-foreground)]">${totalV > 0 ? fmtP(it.perNight / totalV) : "0.0%"}</td>
-          <td class="py-2 pl-2 text-[var(--muted-foreground)]">${it.note}</td>
-        </tr>`;
-      }).join("");
+      // Detail rows (skip full DOM rebuild during live typing so cursor focus stays intact)
+      if (skipDetailRebuild) {
+        computed.forEach((it, origIdx) => {
+          const pnEl = document.querySelector(`[data-pn="${origIdx}"]`);
+          const pcEl = document.querySelector(`[data-pc="${origIdx}"]`);
+          if (pnEl) pnEl.textContent = fmtY(it.perNight);
+          if (pcEl) pcEl.textContent = totalV > 0 ? fmtP(it.perNight / totalV) : "0.0%";
+        });
+      } else {
+        const visible = computed.filter(x => activeCat === "全部" || x.cat === activeCat);
+        document.getElementById("detail-body").innerHTML = visible.map(it => {
+          const origIdx = items.findIndex(o => o.name === it.name && o.cat === it.cat);
+          const tagCls = it.src === "实采"
+            ? "bg-[var(--success)]/15 text-[var(--success)]"
+            : "bg-[var(--warning)]/15 text-[var(--warning)]";
+          const pVal = it.dyn ? (typeof it.manualPrice === "number" ? it.manualPrice : Number(it.up.toFixed(2))) : it.price;
+          const autoReset = (it.dyn && typeof it.manualPrice === "number")
+            ? `<button data-autorest="${origIdx}" title="恢复按上方参数自动计算" class="item-autoreset ml-1 text-xs text-[var(--primary)] hover:underline cursor-pointer">↺</button>`
+            : "";
+          const priceCell = `<div class="inline-flex items-center justify-end"><input data-idx="${origIdx}" data-field="price" type="number" step="0.01" value="${pVal}" class="item-inp w-16 text-right num bg-[var(--background)] border border-[var(--border)] rounded px-1.5 py-0.5" />${autoReset}</div>`;
+          const qtyCell = `<input data-idx="${origIdx}" data-field="qty" type="number" step="0.1" value="${it.qty}" class="item-inp w-14 text-right num bg-[var(--background)] border border-[var(--border)] rounded px-1.5 py-0.5" />`;
+          const basisCell = `<select data-idx="${origIdx}" class="item-basis bg-[var(--background)] border border-[var(--border)] rounded px-1.5 py-0.5 text-xs">
+                ${["每间夜","每次入住","每人每晚","每人每次"].map(b => `<option ${it.basis===b?"selected":""}>${b}</option>`).join("")}
+              </select>`;
+          const delBtn = it.custom ? `<button data-del="${origIdx}" class="item-del ml-1 text-[var(--error)] hover:underline cursor-pointer">删</button>` : "";
+          return `<tr class="border-b border-[var(--border)]/60 hover:bg-[var(--secondary)]/30">
+            <td class="py-2 pr-2 font-medium whitespace-nowrap">${it.cat}</td>
+            <td class="py-2 px-2">${it.name}${delBtn}</td>
+            <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded text-xs font-medium ${tagCls}">${it.src}</span></td>
+            <td class="py-2 px-2 text-right">${priceCell}</td>
+            <td class="py-2 px-2 text-right">${qtyCell}</td>
+            <td class="py-2 px-2 text-center whitespace-nowrap">${basisCell}</td>
+            <td data-pn="${origIdx}" class="py-2 px-2 text-right num font-semibold">${fmtY(it.perNight)}</td>
+            <td data-pc="${origIdx}" class="py-2 px-2 text-right num text-[var(--muted-foreground)]">${totalV > 0 ? fmtP(it.perNight / totalV) : "0.0%"}</td>
+            <td class="py-2 pl-2 text-[var(--muted-foreground)]">${it.note}</td>
+          </tr>`;
+        }).join("");
 
-      document.querySelectorAll(".item-inp").forEach(inp => {
-        inp.onchange = () => {
-          const idx = Number(inp.dataset.idx);
-          const f = inp.dataset.field;
-          const v = parseFloat(inp.value);
-          if (!isNaN(v) && v >= 0) { items[idx][f] = v; renderAll(); }
-        };
-      });
-      document.querySelectorAll(".item-basis").forEach(sel => {
-        sel.onchange = () => { items[Number(sel.dataset.idx)].basis = sel.value; renderAll(); };
-      });
-      document.querySelectorAll(".item-del").forEach(btn => {
-        btn.onclick = () => { items.splice(Number(btn.dataset.del), 1); renderAll(); };
-      });
+        document.querySelectorAll(".item-inp").forEach(inp => {
+          inp.oninput = () => {
+            const idx = Number(inp.dataset.idx);
+            const f = inp.dataset.field;
+            const v = parseFloat(inp.value);
+            if (!isNaN(v) && v >= 0) {
+              if (f === "price" && items[idx].dyn) items[idx].manualPrice = v;
+              else items[idx][f] = v;
+              renderAll(true);
+            }
+          };
+          inp.onchange = () => renderAll(false);
+        });
+        document.querySelectorAll(".item-autoreset").forEach(btn => {
+          btn.onclick = () => { delete items[Number(btn.dataset.autorest)].manualPrice; renderAll(); };
+        });
+        document.querySelectorAll(".item-basis").forEach(sel => {
+          sel.onchange = () => { items[Number(sel.dataset.idx)].basis = sel.value; renderAll(); };
+        });
+        document.querySelectorAll(".item-del").forEach(btn => {
+          btn.onclick = () => { items.splice(Number(btn.dataset.del), 1); renderAll(); };
+        });
+      }
 
       // Season comparison
       const sVals = seasons.map(s => {
@@ -944,7 +960,9 @@
     function renderSandbox(catTotals) {
       const pureV = ["早餐", "观光车票", "布草洗涤+运费", "一次性耗材", "洗护用品", "迷你吧", "矿泉水", "伴手礼"]
         .reduce((s, k) => s + (catTotals[k] || 0), 0);
-      const marginalV = pureV + 28.8; // 每新增 1 间夜的边际变动成本（含水电增量 28.8）
+      const n26 = state.adr > 0 ? state.rev26 / state.adr : 444.82;
+      const utilInc = Math.max(0, (catTotals["水电"] || 0) - 6000 / n26);
+      const marginalV = pureV + utilInc; // 每新增 1 间夜的边际变动成本（随第 1 页明细同步）
       const fixedTotal = sbFixed + sbDepr + 6000; // 含水电底耗 6000
       const monthlyFix = fixedTotal / 12;
 
@@ -1070,6 +1088,8 @@
     function renderMatrix(catTotals) {
       const pureV = ["早餐", "观光车票", "布草洗涤+运费", "一次性耗材", "洗护用品", "迷你吧", "矿泉水", "伴手礼"]
         .reduce((s, k) => s + (catTotals[k] || 0), 0);
+      const n26 = state.adr > 0 ? state.rev26 / state.adr : 444.82;
+      const utilInc = Math.max(0, (catTotals["水电"] || 0) - 6000 / n26);
       const fixTot = b27Fixed.reduce((s, r) => s + r.bud, 0);
       const revs = [400000, 450000, 500000];
       const adrs = [600, 650, 700, 750];
@@ -1094,12 +1114,12 @@
           const occ12 = n / 2190;
           const occ11 = n / 2004;
           const peakOcc = (n * 0.78) / 924;
-          const varTot = 6000 + (pureV + 28.8) * n;
+          const varTot = 6000 + (pureV + utilInc) * n;
           const totCost = varTot + fixTot;
           const fullUnit = totCost / n;
           const profit = rev - totCost;
           const pm = profit / rev;
-          const beN = (fixTot + 6000) / (adr - (pureV + 28.8));
+          const beN = (fixTot + 6000) / (adr - (pureV + utilInc));
           const beR = beN * adr;
           rows.push({ rev, revLbl: (rev / 10000) + "万", adr, n, occ12, occ11, peakOcc, varTot, totCost, fullUnit, profit, pm, beN, beR });
         });
@@ -1438,8 +1458,8 @@
       }
     } catch (e) {}
     const _origRenderAll = renderAll;
-    renderAll = function () {
-      _origRenderAll();
+    renderAll = function (skip) {
+      _origRenderAll(skip);
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ state, items, b27State, b27Fixed, seasons, sbMonths, sbFixed, sbDepr })); } catch (e) {}
     };
     const _origReset = document.getElementById("resetBtn").onclick;
