@@ -5269,15 +5269,16 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       const cyCost = sy(fixedTotal + totAvail * clOcc * marginalV);
       const gapClr = selProfit >= 0 ? "var(--success)" : "var(--error)";
       const selTag = `${fmtP(occ)} · ${selProfit >= 0 ? "赚" : "亏"}¥${(Math.abs(selProfit) / 10000).toFixed(1)}万`;
-      const selXAlign = cx > W - 125 ? "end" : "start";
-      const selTextX = cx > W - 125 ? cx - 9 : cx + 9;
-      const selTextY = Math.max(padT + 14, Math.min(cyRev, cyCost) - 7);
+      const selTagW = Math.max(88, selTag.length * 6.8 + 14);
+      const selTagX = cx > W - padR - selTagW - 10 ? cx - selTagW - 8 : cx + 8;
+      const selTagY = Math.max(padT + 4, Math.min(cyRev, cyCost) - 26);
       const probeHtml = `
         <line x1="${cx.toFixed(1)}" y1="${padT}" x2="${cx.toFixed(1)}" y2="${(padT + ih).toFixed(1)}" stroke="var(--foreground)" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.55" />
         <line x1="${cx.toFixed(1)}" y1="${cyRev.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${cyCost.toFixed(1)}" stroke="${gapClr}" stroke-width="3.5" stroke-linecap="round" opacity="0.7" />
         <circle cx="${cx.toFixed(1)}" cy="${cyCost.toFixed(1)}" r="4" fill="var(--card)" stroke="var(--error)" stroke-width="2" />
         <circle cx="${cx.toFixed(1)}" cy="${cyRev.toFixed(1)}" r="5" fill="var(--success)" stroke="var(--card)" stroke-width="1.8" />
-        <text x="${selTextX.toFixed(1)}" y="${selTextY.toFixed(1)}" text-anchor="${selXAlign}" font-size="11" font-weight="600" fill="${gapClr}">${selTag}</text>
+        <rect x="${selTagX.toFixed(1)}" y="${selTagY.toFixed(1)}" width="${selTagW.toFixed(1)}" height="20" rx="10" fill="var(--card)" fill-opacity="0.94" stroke="${gapClr}" stroke-width="1" />
+        <text x="${(selTagX + selTagW / 2).toFixed(1)}" y="${(selTagY + 13.5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${gapClr}">${selTag}</text>
       `;
 
       // 顶部精致图例
@@ -6826,8 +6827,15 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
     };
     document.getElementById("be-apply-btn").onclick = applyBeProbeToSandbox;
 
-    document.getElementById("sb-occ-scale").oninput = e => { sbOccScale = Number(e.target.value); beProbeCustom = false; renderAll(); };
-    document.getElementById("sb-adr-delta").oninput = e => { sbAdrDelta = Number(e.target.value); beProbeCustom = false; renderAll(); };
+    function resetSbTargetHint() {
+      const hintEl = document.getElementById("sb-target-hint");
+      if (hintEl) {
+        hintEl.className = "text-[11px] text-[var(--muted-foreground)] leading-relaxed";
+        hintEl.textContent = "支持任意填写；按当前 1–12 月淡旺季结构与均价自动反算各月出租率，全站严格同步。";
+      }
+    }
+    document.getElementById("sb-occ-scale").oninput = e => { sbOccScale = Number(e.target.value); beProbeCustom = false; resetSbTargetHint(); renderAll(); };
+    document.getElementById("sb-adr-delta").oninput = e => { sbAdrDelta = Number(e.target.value); beProbeCustom = false; resetSbTargetHint(); renderAll(); };
     document.getElementById("sb-fixed").oninput = e => {
       const v = parseFloat(e.target.value);
       if (!isNaN(v) && v >= 0) { sbFixed = v; sbFixedLinked = false; renderAll(); }
@@ -6936,6 +6944,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
         const k = btn.dataset.preset;
         sbMonths = SB_PRESETS[k].map(x => ({ ...x }));
         sbOccScale = 100; sbAdrDelta = 0; beProbeCustom = false;
+        resetSbTargetHint();
         document.getElementById("sb-occ-scale").value = 100;
         document.getElementById("sb-adr-delta").value = 0;
         document.querySelectorAll(".sb-preset").forEach(b => {
