@@ -32,7 +32,7 @@
     input[type="number"]::-webkit-inner-spin-button { opacity: 0.4; }
     .num { font-variant-numeric: tabular-nums; }
     @media print {
-      header button, header label, nav, #cat-filters, #mx-rev-filters, .sb-preset, #addItemBtn { display: none !important; }
+      header button, header label, nav, #cat-filters, #mx-rev-filters, .sb-preset, #addItemBtn, #mx-reset-btn { display: none !important; }
       body { background: #ffffff !important; }
       section.hidden { display: block !important; page-break-before: always; }
     }
@@ -44,7 +44,7 @@
     <header class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[var(--border)]">
       <div class="space-y-1 min-w-0">
         <h1 class="text-lg sm:text-xl font-semibold tracking-tight">海春暖院民宿｜2026 变动成本测算表</h1>
-        <p class="text-xs text-[var(--muted-foreground)]">独立网页版看板 · 支持出租率/保本沙盘、分月 ADR 拆解与配置导出，修改自动保存在本机</p>
+        <p class="text-xs text-[var(--muted-foreground)]">独立网页版看板 · 支持全明细实时编辑、保本沙盘与系统定价推荐，修改自动保存在本机</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <button onclick="window.print()" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
@@ -74,14 +74,14 @@
       <button data-tab="season" class="tab-btn px-3.5 py-1.5 text-xs font-medium rounded-md transition cursor-pointer">
         3. 淡旺季对比
       </button>
-      <button data-tab="ctrip" class="tab-btn px-3.5 py-1.5 text-xs font-medium rounded-md transition cursor-pointer">
-        4. 2025/2026 携程财务数据
-      </button>
       <button data-tab="budget27" class="tab-btn px-3.5 py-1.5 text-xs font-medium rounded-md transition cursor-pointer">
-        5. 2027年50万年度预算
+        4. 2027年50万年度预算
       </button>
       <button data-tab="matrix" class="tab-btn px-3.5 py-1.5 text-xs font-medium rounded-md transition cursor-pointer">
-        6. 房价×营收情景对比
+        5. 房价×营收情景对比
+      </button>
+      <button data-tab="ctrip" class="tab-btn px-3.5 py-1.5 text-xs font-medium rounded-md transition cursor-pointer">
+        6. 2025/2026 携程财务数据
       </button>
     </nav>
 
@@ -570,22 +570,75 @@
 
     <!-- ==================== TAB 5: 房价×营收情景对比 ==================== -->
     <section id="tab-matrix" class="hidden space-y-5">
-      <!-- 顶部三条核心洞见 -->
+      <!-- 系统智能定价推荐面板 -->
+      <div class="bg-[var(--card)] border-2 border-[var(--primary)]/40 rounded-lg p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 text-xs font-semibold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">系统定价推荐</span>
+            <h2 class="text-sm font-semibold">我们定多少价格最合适？（基于你的成本结构 + 25/26年携程实测）</h2>
+          </div>
+          <span id="mx-rec-target-lbl" class="text-xs text-[var(--muted-foreground)]">按最高目标 50 万到手测算</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-md bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="text-[var(--muted-foreground)]">推荐全年平均到手价（核心区）</div>
+            <div id="mx-rec-adr" class="text-lg font-bold num text-[var(--primary)]">¥700 ~ ¥750</div>
+            <div id="mx-rec-ota" class="text-[var(--muted-foreground)]">对应携程挂牌卖价约 ¥748 ~ ¥802</div>
+          </div>
+          <div class="p-3 rounded-md bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="text-[var(--muted-foreground)]">为什么推荐这个价格？</div>
+            <div id="mx-rec-why" class="text-xs leading-relaxed text-[var(--foreground)]">旺季出租率 56%–60% 最稳妥，净利可达 21.0–21.5 万</div>
+          </div>
+          <div class="p-3 rounded-md bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="text-[var(--muted-foreground)]">分季节可执行价格带（到手价）</div>
+            <div class="space-y-0.5 num text-[var(--foreground)]">
+              <div>旺季(7/8月)：<span class="font-semibold text-[var(--primary)]">¥740–800</span>（挂牌 ¥800–860）</div>
+              <div>平季(5/6/9/10)：<span class="font-semibold">¥620–680</span>（挂牌 ¥660–730）</div>
+              <div>淡季(4/11月)：<span class="font-semibold">¥520–580</span>（守住毛利底线）</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 手动输入区：自定义 3 档营收 × 4 档均价 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold">自定义对比参数（直接修改任意营收或均价，下表与图表实时重算）</h2>
+          <button id="mx-reset-btn" type="button" class="px-2.5 py-1 text-xs rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer">恢复默认 40/45/50万 × 600~750</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="flex flex-wrap items-center gap-2 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
+            <span class="text-[var(--muted-foreground)] font-medium">年营收目标(万元)：</span>
+            <input id="mx-r0" type="number" step="1" class="mx-cfg w-16 text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+            <input id="mx-r1" type="number" step="1" class="mx-cfg w-16 text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+            <input id="mx-r2" type="number" step="1" class="mx-cfg w-16 text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+          </div>
+          <div class="flex flex-wrap items-center gap-2 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
+            <span class="text-[var(--muted-foreground)] font-medium">平均到手价(元)：</span>
+            <input id="mx-a0" type="number" step="10" class="mx-cfg w-16 text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+            <input id="mx-a1" type="number" step="10" class="mx-cfg w-16 text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+            <input id="mx-a2" type="number" step="10" class="mx-cfg w-16 text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+            <input id="mx-a3" type="number" step="10" class="mx-cfg w-16 text-right num font-semibold bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 顶部三条对比洞见 -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-1">
-          <div class="text-xs text-[var(--muted-foreground)]">同做 50 万：750 均价 vs 600 均价</div>
+          <div id="mx-ins-1-lbl" class="text-xs text-[var(--muted-foreground)]">最高营收下：最高价 vs 最低价</div>
           <div id="mx-ins-1" class="text-lg font-bold num text-[var(--success)]">多赚 ¥19,197 · 少卖 167 间夜</div>
-          <div class="text-xs text-[var(--muted-foreground)]">少接待约 333 人次，旺季出租率压力降 14%</div>
+          <div class="text-xs text-[var(--muted-foreground)]">少接待约 333 人次，变动成本直接省下同等金额</div>
         </div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-1">
-          <div class="text-xs text-[var(--muted-foreground)]">提价威力：45万@750 vs 40万@600</div>
+          <div id="mx-ins-2-lbl" class="text-xs text-[var(--muted-foreground)]">提价威力：中档@高价 vs 低档@低价</div>
           <div id="mx-ins-2" class="text-lg font-bold num text-[var(--primary)]">少卖 67 间夜 · 多赚 ¥57,679</div>
           <div class="text-xs text-[var(--muted-foreground)]">稳住品质和房价，远比低价冲量划算</div>
         </div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-1">
-          <div class="text-xs text-[var(--muted-foreground)]">保本门槛差距（750 vs 600 均价）</div>
+          <div id="mx-ins-3-lbl" class="text-xs text-[var(--muted-foreground)]">保本门槛差距（高价 vs 低价）</div>
           <div id="mx-ins-3" class="text-lg font-bold num text-[var(--warning)]">328 间夜 vs 429 间夜</div>
-          <div class="text-xs text-[var(--muted-foreground)]">均价高 150 元，少卖 101 间夜就能保本</div>
+          <div class="text-xs text-[var(--muted-foreground)]">高均价少卖百余间夜即可过盈亏平衡线</div>
         </div>
       </div>
 
@@ -593,25 +646,25 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-semibold">平均房价（600/650/700/750）× 年到手营收（40万/45万/50万）全维度对比</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">实时联动第一页单间夜变动成本与第 4 页固定费用（20.2 万）；旺季 5 个月按 5/7/8/9/10 月占全年 78% 间夜推算。</p>
+            <h2 class="text-sm font-semibold">不同均价带来的收入、成本、间夜与净利变化对比表</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">实时联动第 1 页单间夜变动成本与第 4 页固定费用；「对比最低价」展示同营收下提价省下的变动成本与多赚净利。</p>
           </div>
           <div id="mx-rev-filters" class="flex gap-1.5"></div>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-xs border-collapse min-w-[920px]">
+          <table class="w-full text-xs border-collapse min-w-[980px]">
             <thead>
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                 <th class="text-left py-2 pr-2 font-medium">年营收目标</th>
                 <th class="text-right py-2 px-2 font-medium">均价(元)</th>
                 <th class="text-right py-2 px-2 font-medium">需售间夜</th>
                 <th class="text-right py-2 px-2 font-medium">全年出租率</th>
-                <th class="text-right py-2 px-2 font-medium">营业11月出租率</th>
                 <th class="text-right py-2 px-2 font-medium">旺季5月估出租率</th>
                 <th class="text-right py-2 px-2 font-medium">变动成本(元)</th>
                 <th class="text-right py-2 px-2 font-medium">单房全成本</th>
                 <th class="text-right py-2 px-2 font-medium">预计净利(元)</th>
                 <th class="text-right py-2 px-2 font-medium">净利率</th>
+                <th class="text-right py-2 px-2 font-medium">同营收对比最低价</th>
                 <th class="text-center py-2 pl-2 font-medium">保本间夜 / 保本营收</th>
               </tr>
             </thead>
@@ -1084,6 +1137,8 @@
       </svg>`;
     }
 
+    let mxRevsW = [40, 45, 50];
+    let mxAdrs = [600, 650, 700, 750];
     let mxRevFilter = "全部";
     function renderMatrix(catTotals) {
       const pureV = ["早餐", "观光车票", "布草洗涤+运费", "一次性耗材", "洗护用品", "迷你吧", "矿泉水", "伴手礼"]
@@ -1091,11 +1146,17 @@
       const n26 = state.adr > 0 ? state.rev26 / state.adr : 444.82;
       const utilInc = Math.max(0, (catTotals["水电"] || 0) - 6000 / n26);
       const fixTot = b27Fixed.reduce((s, r) => s + r.bud, 0);
-      const revs = [400000, 450000, 500000];
-      const adrs = [600, 650, 700, 750];
+      const revs = [...mxRevsW].filter(x => x > 0).sort((a, b) => a - b).map(w => w * 10000);
+      const adrs = [...mxAdrs].filter(x => x > 0).sort((a, b) => a - b);
+      if (!revs.length || !adrs.length) return;
+
+      // 同步输入框数值
+      [0, 1, 2].forEach(i => { const el = document.getElementById("mx-r" + i); if (el && document.activeElement !== el) el.value = mxRevsW[i]; });
+      [0, 1, 2, 3].forEach(i => { const el = document.getElementById("mx-a" + i); if (el && document.activeElement !== el) el.value = mxAdrs[i]; });
 
       // Filter pills
-      const opts = ["全部", "40万", "45万", "50万"];
+      const opts = ["全部", ...revs.map(r => (r / 10000) + "万")];
+      if (!opts.includes(mxRevFilter)) mxRevFilter = "全部";
       document.getElementById("mx-rev-filters").innerHTML = opts.map(o => {
         const on = o === mxRevFilter;
         return `<button data-mrf="${o}" class="mrf-btn px-2.5 py-1 text-xs rounded-full border transition cursor-pointer ${
@@ -1109,75 +1170,101 @@
 
       const rows = [];
       revs.forEach(rev => {
+        const baseAdr = adrs[0];
+        const baseN = rev / baseAdr;
+        const baseVar = 6000 + (pureV + utilInc) * baseN;
+        const baseProfit = rev - baseVar - fixTot;
         adrs.forEach(adr => {
           const n = rev / adr;
           const occ12 = n / 2190;
-          const occ11 = n / 2004;
           const peakOcc = (n * 0.78) / 924;
           const varTot = 6000 + (pureV + utilInc) * n;
           const totCost = varTot + fixTot;
           const fullUnit = totCost / n;
           const profit = rev - totCost;
           const pm = profit / rev;
-          const beN = (fixTot + 6000) / (adr - (pureV + utilInc));
+          const beN = adr > (pureV + utilInc) ? (fixTot + 6000) / (adr - (pureV + utilInc)) : 0;
           const beR = beN * adr;
-          rows.push({ rev, revLbl: (rev / 10000) + "万", adr, n, occ12, occ11, peakOcc, varTot, totCost, fullUnit, profit, pm, beN, beR });
+          const diffProfit = profit - baseProfit;
+          const diffN = baseN - n;
+          rows.push({ rev, revLbl: (rev / 10000) + "万", adr, n, occ12, peakOcc, varTot, totCost, fullUnit, profit, pm, beN, beR, diffProfit, diffN, isBase: adr === baseAdr });
         });
       });
 
       const findR = (r, a) => rows.find(x => x.rev === r && x.adr === a);
-      const p50_750 = findR(500000, 750), p50_600 = findR(500000, 600);
-      const p45_750 = findR(450000, 750), p40_600 = findR(400000, 600);
-      document.getElementById("mx-ins-1").textContent = `多赚 ¥${fmt0(p50_750.profit - p50_600.profit)} · 少卖 ${Math.round(p50_600.n - p50_750.n)} 间夜`;
-      document.getElementById("mx-ins-2").textContent = `少卖 ${Math.round(p40_600.n - p45_750.n)} 间夜 · 多赚 ¥${fmt0(p45_750.profit - p40_600.profit)}`;
-      document.getElementById("mx-ins-3").textContent = `${Math.round(p50_750.beN)} 间夜 vs ${Math.round(p50_600.beN)} 间夜`;
+      const topR = revs[revs.length - 1], midR = revs[Math.floor(revs.length / 2)], lowR = revs[0];
+      const hiA = adrs[adrs.length - 1], loA = adrs[0];
+      const pTopHi = findR(topR, hiA), pTopLo = findR(topR, loA);
+      const pMidHi = findR(midR, hiA), pLowLo = findR(lowR, loA);
+
+      document.getElementById("mx-ins-1-lbl").textContent = `同做 ${topR/10000}万：${hiA}均价 vs ${loA}均价`;
+      document.getElementById("mx-ins-1").textContent = `多赚 ¥${fmt0(pTopHi.profit - pTopLo.profit)} · 少卖 ${Math.round(pTopLo.n - pTopHi.n)} 间夜`;
+      document.getElementById("mx-ins-2-lbl").textContent = `提价威力：${midR/10000}万@${hiA} vs ${lowR/10000}万@${loA}`;
+      document.getElementById("mx-ins-2").textContent = `${pLowLo.n >= pMidHi.n ? "少卖 " + Math.round(pLowLo.n - pMidHi.n) : "多卖 " + Math.round(pMidHi.n - pLowLo.n)} 间夜 · 多赚 ¥${fmt0(pMidHi.profit - pLowLo.profit)}`;
+      document.getElementById("mx-ins-3-lbl").textContent = `保本门槛差距（${hiA} vs ${loA} 均价）`;
+      document.getElementById("mx-ins-3").textContent = `${Math.round(pTopHi.beN)} 间夜 vs ${Math.round(pTopLo.beN)} 间夜`;
+
+      // 系统智能定价推荐：在最高营收目标下，兼顾旺季 55%~62% 舒适出租率与利润最大化
+      const idealAdrLow = Math.max(650, Math.round((topR * 0.78 / (924 * 0.60)) / 10) * 10);
+      const idealAdrHigh = Math.max(idealAdrLow + 50, Math.round((topR * 0.78 / (924 * 0.54)) / 10) * 10);
+      const recN_low = topR / idealAdrHigh, recN_high = topR / idealAdrLow;
+      const recProfLow = topR - (6000 + (pureV + utilInc) * recN_high + fixTot);
+      const recProfHigh = topR - (6000 + (pureV + utilInc) * recN_low + fixTot);
+      document.getElementById("mx-rec-target-lbl").textContent = `按目标 ${topR/10000} 万到手 · 6 间房舒适负载(旺季出租率 54%–60%)测算`;
+      document.getElementById("mx-rec-adr").textContent = `¥${idealAdrLow} ~ ¥${idealAdrHigh}`;
+      document.getElementById("mx-rec-ota").textContent = `对应携程挂牌卖价约 ¥${Math.round(idealAdrLow / 0.937)} ~ ¥${Math.round(idealAdrHigh / 0.937)}（按实测 6.3% 差额折算）`;
+      document.getElementById("mx-rec-why").textContent = `需售 ${Math.round(recN_low)}–${Math.round(recN_high)} 间夜，旺季压力可控，预计净利 ¥${(recProfLow/10000).toFixed(1)}–${(recProfHigh/10000).toFixed(1)} 万（比定 ¥${loA} 多赚且少接待约 ${Math.max(0, Math.round(pTopLo.n - recN_high))} 间夜）`;
 
       const vis = rows.filter(r => mxRevFilter === "全部" || r.revLbl === mxRevFilter);
       document.getElementById("mx-body").innerHTML = vis.map(r => {
-        const hi = r.rev === 500000 && r.adr === 700;
+        const hi = r.adr >= idealAdrLow && r.adr <= idealAdrHigh && r.rev === topR;
         const peakColor = r.peakOcc >= 0.65 ? "text-[var(--error)] font-semibold" : (r.peakOcc >= 0.55 ? "text-[var(--warning)] font-medium" : "text-[var(--success)]");
+        const cmpHtml = r.isBase
+          ? `<span class="text-[var(--muted-foreground)]">基准</span>`
+          : `<span class="text-[var(--success)] font-medium">+¥${fmt0(r.diffProfit)}</span> <span class="text-[var(--muted-foreground)]">/ 省${Math.round(r.diffN)}间</span>`;
         return `<tr class="border-b border-[var(--border)]/60 ${hi ? 'bg-[var(--success)]/10' : 'hover:bg-[var(--secondary)]/30'}">
-          <td class="py-2 pr-2 font-semibold whitespace-nowrap">${r.revLbl}${hi ? ' <span class="text-[var(--success)] text-xs">★基准</span>' : ''}</td>
+          <td class="py-2 pr-2 font-semibold whitespace-nowrap">${r.revLbl}${hi ? ' <span class="text-[var(--success)] text-xs">★推荐</span>' : ''}</td>
           <td class="py-2 px-2 text-right num font-semibold text-[var(--primary)]">¥${r.adr}</td>
           <td class="py-2 px-2 text-right num">${r.n.toFixed(1)}</td>
           <td class="py-2 px-2 text-right num">${fmtP(r.occ12)}</td>
-          <td class="py-2 px-2 text-right num">${fmtP(r.occ11)}</td>
           <td class="py-2 px-2 text-right num ${peakColor}">${fmtP(r.peakOcc)}</td>
           <td class="py-2 px-2 text-right num">${fmt0(r.varTot)}</td>
           <td class="py-2 px-2 text-right num text-[var(--muted-foreground)]">¥${r.fullUnit.toFixed(1)}</td>
           <td class="py-2 px-2 text-right num font-bold text-[var(--success)]">¥${fmt0(r.profit)}</td>
           <td class="py-2 px-2 text-right num font-semibold text-[var(--success)]">${fmtP(r.pm)}</td>
+          <td class="py-2 px-2 text-right num whitespace-nowrap">${cmpHtml}</td>
           <td class="py-2 pl-2 text-center num text-[var(--muted-foreground)] whitespace-nowrap">${Math.round(r.beN)} 间 / ${(r.beR/10000).toFixed(1)}万</td>
         </tr>`;
       }).join("");
 
-      // Grouped SVG bar chart: 3 revenue groups x 4 ADR bars
+      // Grouped SVG bar chart
       const W = 720, H = 220, padL = 48, padR = 16, padT = 26, padB = 34;
       const innerW = W - padL - padR, innerH = H - padT - padB;
-      const maxP = 240000;
+      const maxP = Math.max(240000, ...rows.map(r => r.profit * 1.15));
       const colors = ["var(--chart-4)", "var(--chart-3)", "var(--chart-1)", "var(--chart-2)"];
-      const grpW = innerW / 3;
-      const barW = 32, gap = 8;
-      const grid = [0, 60000, 120000, 180000, 240000].map(v => {
+      const grpW = innerW / revs.length;
+      const barW = Math.min(34, (grpW - 24) / adrs.length), gap = 6;
+      const yStep = Math.ceil(maxP / 4 / 50000) * 50000;
+      const grid = [0, yStep, yStep * 2, yStep * 3, yStep * 4].filter(v => v <= maxP).map(v => {
         const y = padT + innerH - (v / maxP) * innerH;
         return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,3" />
                 <text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--muted-foreground)">${v === 0 ? "0" : (v/10000) + "万"}</text>`;
       }).join("");
       const bars = revs.map((rev, gi) => {
-        const gx = padL + gi * grpW + (grpW - (4 * barW + 3 * gap)) / 2;
+        const gx = padL + gi * grpW + (grpW - (adrs.length * barW + (adrs.length - 1) * gap)) / 2;
         const gBars = adrs.map((adr, ai) => {
           const item = findR(rev, adr);
           const bh = Math.max(0, (item.profit / maxP) * innerH);
           const x = gx + ai * (barW + gap);
           const y = padT + innerH - bh;
-          return `<rect x="${x}" y="${y.toFixed(1)}" width="${barW}" height="${bh.toFixed(1)}" rx="3" fill="${colors[ai]}" opacity="0.9"></rect>
+          return `<rect x="${x}" y="${y.toFixed(1)}" width="${barW}" height="${bh.toFixed(1)}" rx="3" fill="${colors[ai % colors.length]}" opacity="0.9"></rect>
                   <text x="${x + barW/2}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">${(item.profit/10000).toFixed(1)}w</text>`;
         }).join("");
         return gBars + `<text x="${padL + gi * grpW + grpW / 2}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">年营收 ${rev/10000} 万</text>`;
       }).join("");
       const legend = adrs.map((adr, ai) => {
         const lx = padL + ai * 96;
-        return `<rect x="${lx}" y="4" width="10" height="10" rx="2" fill="${colors[ai]}"></rect>
+        return `<rect x="${lx}" y="4" width="10" height="10" rx="2" fill="${colors[ai % colors.length]}"></rect>
                 <text x="${lx + 14}" y="13" font-size="11" fill="var(--muted-foreground)">均价 ¥${adr}</text>`;
       }).join("");
       document.getElementById("mx-chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[560px] h-auto">${legend}${grid}${bars}</svg>`;
@@ -1386,6 +1473,23 @@
       e.target.value = "";
     };
 
+    [0, 1, 2].forEach(i => {
+      document.getElementById("mx-r" + i).oninput = e => {
+        const v = parseFloat(e.target.value);
+        if (!isNaN(v) && v > 0) { mxRevsW[i] = v; renderAll(); }
+      };
+    });
+    [0, 1, 2, 3].forEach(i => {
+      document.getElementById("mx-a" + i).oninput = e => {
+        const v = parseFloat(e.target.value);
+        if (!isNaN(v) && v > 150) { mxAdrs[i] = v; renderAll(); }
+      };
+    });
+    document.getElementById("mx-reset-btn").onclick = () => {
+      mxRevsW = [40, 45, 50]; mxAdrs = [600, 650, 700, 750]; mxRevFilter = "全部";
+      renderAll();
+    };
+
     document.getElementById("sb-occ-scale").oninput = e => { sbOccScale = Number(e.target.value); renderAll(); };
     document.getElementById("sb-adr-delta").oninput = e => { sbAdrDelta = Number(e.target.value); renderAll(); };
     document.getElementById("sb-fixed").oninput = e => { const v = parseFloat(e.target.value); if (!isNaN(v) && v >= 0) { sbFixed = v; renderAll(); } };
@@ -1439,7 +1543,7 @@
     document.querySelectorAll(".tab-btn").forEach(b => (b.onclick = () => setTab(b.dataset.tab)));
 
 
-    const STORAGE_KEY = "haichun_dashboard_v3";
+    const STORAGE_KEY = "haichun_dashboard_v4";
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       if (saved) {
@@ -1451,6 +1555,8 @@
         if (Array.isArray(saved.sbMonths) && saved.sbMonths.length === 12) sbMonths = saved.sbMonths;
         if (typeof saved.sbFixed === "number") sbFixed = saved.sbFixed;
         if (typeof saved.sbDepr === "number") sbDepr = saved.sbDepr;
+        if (Array.isArray(saved.mxRevsW)) mxRevsW = saved.mxRevsW;
+        if (Array.isArray(saved.mxAdrs)) mxAdrs = saved.mxAdrs;
         document.getElementById("b27-rev").value = b27State.rev;
         document.getElementById("b27-adr").value = b27State.adr;
         document.getElementById("sb-fixed").value = sbFixed;
@@ -1460,16 +1566,17 @@
     const _origRenderAll = renderAll;
     renderAll = function (skip) {
       _origRenderAll(skip);
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ state, items, b27State, b27Fixed, seasons, sbMonths, sbFixed, sbDepr })); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ state, items, b27State, b27Fixed, seasons, sbMonths, sbFixed, sbDepr, mxRevsW, mxAdrs })); } catch (e) {}
     };
     const _origReset = document.getElementById("resetBtn").onclick;
     document.getElementById("resetBtn").onclick = () => {
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      mxRevsW = [40, 45, 50]; mxAdrs = [600, 650, 700, 750]; mxRevFilter = "全部";
       _origReset();
     };
 
     syncInputs();
-    setTab("sandbox");
+    setTab("matrix");
     renderAll();
     renderCtrip();
   </script>
