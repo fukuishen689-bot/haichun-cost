@@ -1500,7 +1500,7 @@
               <span class="font-semibold text-[var(--foreground)]">部门直接成本</span>
               <span class="px-1.5 py-0.5 rounded bg-[var(--warning)]/12 text-[var(--warning)] text-[10px] font-medium">随入住变动</span>
             </div>
-            <p class="text-[var(--muted-foreground)] leading-relaxed">有客人入住才发生的变动成本，对应海春暖院：客房耗材与洗护、布草洗涤与运费、早餐与客用饮品、离店伴手礼、客用接送与车票。</p>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">有客人入住才发生的变动成本，对应海春暖院：客房耗材与洗护、布草洗涤与运费、早餐食材、客房饮品与迷你吧、离店伴手礼、客用接送与车票。</p>
           </div>
 
           <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
@@ -1831,7 +1831,7 @@
 
     const FIN_ACCOUNTS = {
       out: {
-        "主营业务成本": ["客房耗材与洗护", "布草洗涤与运费", "早餐与客用饮品", "离店伴手礼", "客用接送与车票", "客房水电能耗"],
+        "主营业务成本": ["客房耗材与洗护", "布草洗涤与运费", "早餐食材", "客房饮品与迷你吧", "离店伴手礼", "客用接送与车票", "客房水电能耗"],
         "销售与推广费用": ["OTA推广与佣金", "营销与物料设计"],
         "管理与固定费用": ["人工工资与福利", "场地房租", "日常维保与消杀", "低值易耗与补货", "办公通讯与杂费"],
         "资本性支出(CapEx)": ["家电家具购置", "装修与庭院改造"],
@@ -1842,8 +1842,9 @@
     };
     const LEGACY_EXP_MAP = {
       "水电费": { group: "主营业务成本", cat: "客房水电能耗" },
-      "早餐食材": { group: "主营业务成本", cat: "早餐与客用饮品" },
-      "客用餐饮与伴手礼": { group: "主营业务成本", cat: "早餐与客用饮品" },
+      "早餐食材": { group: "主营业务成本", cat: "早餐食材" },
+      "客用餐饮与伴手礼": { group: "主营业务成本", cat: "早餐食材" },
+      "早餐与客用饮品": { group: "主营业务成本", cat: "早餐食材" },
       "布草洗涤与运费": { group: "主营业务成本", cat: "布草洗涤与运费" },
       "耗材与洗护采购": { group: "主营业务成本", cat: "客房耗材与洗护" },
       "观光车票": { group: "主营业务成本", cat: "客用接送与车票" },
@@ -1877,10 +1878,10 @@
           cat = cat || "办公通讯与杂费";
         }
       }
-      // 兼容旧版合并科目「客用餐饮与伴手礼」平滑迁移至「早餐与客用饮品」
-      if (dir === "out" && cat === "客用餐饮与伴手礼") {
+      // 兼容旧版合并科目「客用餐饮与伴手礼」「早餐与客用饮品」平滑迁移至「早餐食材」
+      if (dir === "out" && (cat === "客用餐饮与伴手礼" || cat === "早餐与客用饮品")) {
         group = "主营业务成本";
-        cat = "早餐与客用饮品";
+        cat = "早餐食材";
       }
       return {
         id: Number(r.id) || fallbackId || Date.now(),
@@ -1896,7 +1897,7 @@
     const SAMPLE_EXPENSES = [
       { id: 1, month: 7, day: 1, dir: "out", group: "管理与固定费用", cat: "人工工资与福利", amount: 9500, note: "上月工资与福利发放" },
       { id: 2, month: 7, day: 3, dir: "out", group: "主营业务成本", cat: "客房水电能耗", amount: 2450, note: "上月电费缴费" },
-      { id: 3, month: 7, day: 5, dir: "out", group: "主营业务成本", cat: "早餐与客用饮品", amount: 680, note: "本周早餐食材、鲜奶与矿泉水" },
+      { id: 3, month: 7, day: 5, dir: "out", group: "主营业务成本", cat: "早餐食材", amount: 680, note: "本周早餐食材与鲜奶" },
       { id: 4, month: 7, day: 6, dir: "out", group: "主营业务成本", cat: "布草洗涤与运费", amount: 520, note: "洗涤厂周结+船运" },
       { id: 5, month: 7, day: 6, dir: "in", group: "其他业务收入", cat: "私房菜/餐饮加餐", amount: 860, note: "住客预订海鲜晚餐" },
     ];
@@ -3099,10 +3100,11 @@
 
       const cConsumables = ((catTotals["一次性耗材"] || 0) + (catTotals["洗护用品"] || 0)) * nights;
       const cLinen = (catTotals["布草洗涤+运费"] || 0) * nights;
-      const cBreakfast = ((catTotals["早餐"] || 0) + (catTotals["矿泉水"] || 0) + (catTotals["迷你吧"] || 0)) * nights;
+      const cBreakfast = (catTotals["早餐"] || 0) * nights;
+      const cDrinks = ((catTotals["矿泉水"] || 0) + (catTotals["迷你吧"] || 0)) * nights;
       const cGift = (catTotals["伴手礼"] || 0) * nights;
       const cShuttle = (catTotals["观光车票"] || 0) * nights;
-      const deptDirect = cConsumables + cLinen + cBreakfast + cGift + cShuttle;
+      const deptDirect = cConsumables + cLinen + cBreakfast + cDrinks + cGift + cShuttle;
       const deptProfit = rev - deptDirect;
 
       const customFix = b27Fixed.filter(r => r.custom).reduce((s, r) => s + (Number(r.bud) || 0), 0);
@@ -3125,16 +3127,16 @@
 
       return {
         rev, roomRev: rev,
-        cConsumables, cLinen, cBreakfast, cGift, cShuttle, deptDirect, deptProfit,
+        cConsumables, cLinen, cBreakfast, cDrinks, cGift, cShuttle, deptDirect, deptProfit,
         ag, rent, sm, utilities, pomec, opexTotal,
         gop, depr, netProfit, capex, netCash,
       };
     }
 
-    const USALI_DEPT_CATS = new Set(["客房耗材与洗护", "布草洗涤与运费", "早餐与客用饮品", "离店伴手礼", "客用接送与车票"]);
+    const USALI_DEPT_CATS = new Set(["客房耗材与洗护", "布草洗涤与运费", "早餐食材", "客房饮品与迷你吧", "离店伴手礼", "客用接送与车票"]);
     function calcPnL(roomRev, logs, deprAmt = 0) {
       let otherRev = 0;
-      let cConsumables = 0, cLinen = 0, cBreakfast = 0, cGift = 0, cShuttle = 0;
+      let cConsumables = 0, cLinen = 0, cBreakfast = 0, cDrinks = 0, cGift = 0, cShuttle = 0;
       let ag = 0, rent = 0, sm = 0, utilities = 0, pomec = 0, capex = 0;
       logs.forEach(r => {
         const amt = Number(r.amount) || 0;
@@ -3150,8 +3152,10 @@
           cConsumables += amt;
         } else if (r.cat === "布草洗涤与运费") {
           cLinen += amt;
-        } else if (r.cat === "早餐与客用饮品" || r.cat === "客用餐饮与伴手礼") {
+        } else if (r.cat === "早餐食材" || r.cat === "早餐与客用饮品" || r.cat === "客用餐饮与伴手礼") {
           cBreakfast += amt;
+        } else if (r.cat === "客房饮品与迷你吧") {
+          cDrinks += amt;
         } else if (r.cat === "离店伴手礼") {
           cGift += amt;
         } else if (r.cat === "客用接送与车票") {
@@ -3168,7 +3172,7 @@
         }
       });
       const totalRev = roomRev + otherRev;
-      const deptDirect = cConsumables + cLinen + cBreakfast + cGift + cShuttle;
+      const deptDirect = cConsumables + cLinen + cBreakfast + cDrinks + cGift + cShuttle;
       const deptProfit = totalRev - deptDirect;
       const opexTotal = ag + rent + sm + utilities + pomec;
       const gop = deptProfit - opexTotal;
@@ -3178,7 +3182,7 @@
       const totalOut = deptDirect + opexTotal + capex;
       return {
         roomRev, otherRev, totalRev,
-        cConsumables, cLinen, cBreakfast, cGift, cShuttle, deptDirect, deptProfit,
+        cConsumables, cLinen, cBreakfast, cDrinks, cGift, cShuttle, deptDirect, deptProfit,
         ag, rent, sm, utilities, pomec, opexTotal,
         gop, depr, netProfit, capex, netCash,
         totalOut,
@@ -3275,7 +3279,8 @@
         { lbl: "二、减：部门直接成本", mv: -mPnl.deptDirect, yv: -yPnl.deptDirect, bv: -bud27.deptDirect, isExp: true, ref: "10%–15%" },
         { lbl: "　其中：客房耗材与洗护", mv: -mPnl.cConsumables, yv: -yPnl.cConsumables, bv: -bud27.cConsumables, sub: true, isExp: true, ref: "—" },
         { lbl: "　其中：布草洗涤与运费", mv: -mPnl.cLinen, yv: -yPnl.cLinen, bv: -bud27.cLinen, sub: true, isExp: true, ref: "—" },
-        { lbl: "　其中：早餐与客用饮品", mv: -mPnl.cBreakfast, yv: -yPnl.cBreakfast, bv: -bud27.cBreakfast, sub: true, isExp: true, ref: "—" },
+        { lbl: "　其中：早餐食材", mv: -mPnl.cBreakfast, yv: -yPnl.cBreakfast, bv: -bud27.cBreakfast, sub: true, isExp: true, ref: "—" },
+        { lbl: "　其中：客房饮品与迷你吧", mv: -mPnl.cDrinks, yv: -yPnl.cDrinks, bv: -bud27.cDrinks, sub: true, isExp: true, ref: "—" },
         { lbl: "　其中：离店伴手礼", mv: -mPnl.cGift, yv: -yPnl.cGift, bv: -bud27.cGift, sub: true, isExp: true, ref: "—" },
         { lbl: "　其中：客用接送与车票", mv: -mPnl.cShuttle, yv: -yPnl.cShuttle, bv: -bud27.cShuttle, sub: true, isExp: true, ref: "—" },
         { lbl: "三、部门经营利润（一 − 二）", mv: mPnl.deptProfit, yv: yPnl.deptProfit, bv: bud27.deptProfit, bold: true, signedPct: true, hi: "bg-[var(--secondary)]/55", ref: "85%–90%" },
