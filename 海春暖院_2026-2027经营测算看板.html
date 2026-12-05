@@ -1337,21 +1337,22 @@
           </div>
         </div>
 
-        <!-- 海春暖院｜民宿经营损益表（USALI 简版·含房租口径） -->
+        <!-- 海春暖院｜酒店标准损益表（USALI 简版·含房租口径） -->
         <div class="pt-1">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <h3 class="text-xs font-semibold text-[var(--foreground)]">海春暖院｜民宿经营损益表（USALI 简版 · 含房租口径）</h3>
-            <span id="pnl-tbl-tag" class="text-[11px] text-[var(--muted-foreground)]">单位：人民币元 · 含房租与折旧联动 · 支持打印/存PDF</span>
+            <h3 class="text-xs font-semibold text-[var(--foreground)]">海春暖院｜酒店标准损益表（USALI 简版 · 含房租口径）</h3>
+            <span id="pnl-tbl-tag" class="text-[11px] text-[var(--muted-foreground)]">单位：人民币元 · 利润表与现金流分离 · 联动 2027 全年预算</span>
           </div>
           <div class="overflow-x-auto">
-            <table class="w-full text-xs border-collapse min-w-[660px]">
+            <table class="w-full text-xs border-collapse min-w-[760px]">
               <thead>
                 <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                   <th class="text-left py-2 pr-2 font-medium">财报科目</th>
                   <th id="pnl-th-mo" class="text-right py-2 px-2 font-medium">本月实际</th>
                   <th class="text-right py-2 px-2 font-medium">占本月营收</th>
                   <th class="text-right py-2 px-2 font-medium">全年累计</th>
-                  <th class="text-right py-2 px-2 font-medium">占全年营收</th>
+                  <th class="text-right py-2 px-2 font-medium">2027全年预算</th>
+                  <th class="text-right py-2 px-2 font-medium">预算执行率</th>
                   <th class="text-right py-2 pl-2 font-medium">行业参考</th>
                 </tr>
               </thead>
@@ -1867,6 +1868,7 @@
         };
       });
 
+      lastCatTotals = catTotals;
       renderBudget27(catTotals);
       renderFixedDetail(skipDetailRebuild);
       renderMatrix(catTotals);
@@ -2819,9 +2821,64 @@
       "资本性支出(CapEx)": "bg-[var(--error)]/15 text-[var(--error)]",
     };
 
+    let lastCatTotals = null;
+    function getCostCatTotals() {
+      if (lastCatTotals) return lastCatTotals;
+      const t = {};
+      CATS.forEach(c => (t[c] = 0));
+      items.forEach(it => {
+        const up = itemUnitPrice(it);
+        const cf = coef(it.basis, state.ppl, state.stay);
+        t[it.cat] = (t[it.cat] || 0) + up * it.qty * cf;
+      });
+      return t;
+    }
+
+    function calcUSALIBudget27(catTotals, deprYear = 0) {
+      const rev = Math.max(0, Number(b27State.rev) || 0);
+      const adr = Number(b27State.adr) || 0;
+      const nights = adr > 0 ? rev / adr : 0;
+      const n26 = state.adr > 0 ? state.rev26 / state.adr : 444.82;
+      const utilInc = Math.max(0, (catTotals["水电"] || 0) - 6000 / n26);
+
+      const cConsumables = ((catTotals["一次性耗材"] || 0) + (catTotals["洗护用品"] || 0)) * nights;
+      const cLinen = (catTotals["布草洗涤+运费"] || 0) * nights;
+      const cFnb = ((catTotals["早餐"] || 0) + (catTotals["迷你吧"] || 0) + (catTotals["矿泉水"] || 0) + (catTotals["伴手礼"] || 0)) * nights;
+      const cShuttle = (catTotals["观光车票"] || 0) * nights;
+      const deptDirect = cConsumables + cLinen + cFnb + cShuttle;
+      const deptProfit = rev - deptDirect;
+
+      const customFix = b27Fixed.filter(r => r.custom).reduce((s, r) => s + (Number(r.bud) || 0), 0);
+      const ag = (b27Fixed[0] ? Number(b27Fixed[0].bud) || 0 : 0)
+        + (b27Fixed[3] ? Number(b27Fixed[3].bud) || 0 : 0)
+        + (b27Fixed[6] ? Number(b27Fixed[6].bud) || 0 : 0)
+        + customFix;
+      const rent = b27Fixed[1] ? Number(b27Fixed[1].bud) || 0 : 0;
+      const sm = b27Fixed[5] ? Number(b27Fixed[5].bud) || 0 : 0;
+      const utilities = 6000 + utilInc * nights;
+      const pomec = (b27Fixed[2] ? Number(b27Fixed[2].bud) || 0 : 0)
+        + (b27Fixed[7] ? Number(b27Fixed[7].bud) || 0 : 0);
+      const opexTotal = ag + rent + sm + utilities + pomec;
+
+      const gop = deptProfit - opexTotal;
+      const depr = Math.max(0, Number(deprYear) || 0);
+      const netProfit = gop - depr;
+      const capex = b27Fixed[4] ? Number(b27Fixed[4].bud) || 0 : 0;
+      const netCash = gop - capex;
+
+      return {
+        rev, roomRev: rev,
+        cConsumables, cLinen, cFnb, cShuttle, deptDirect, deptProfit,
+        ag, rent, sm, utilities, pomec, opexTotal,
+        gop, depr, netProfit, capex, netCash,
+      };
+    }
+
     const USALI_DEPT_CATS = new Set(["客房耗材与洗护", "布草洗涤与运费", "客用餐饮与伴手礼", "客用接送与车票"]);
     function calcPnL(roomRev, logs, deprAmt = 0) {
-      let otherRev = 0, deptDirect = 0, ag = 0, rent = 0, sm = 0, utilities = 0, pomec = 0, capex = 0;
+      let otherRev = 0;
+      let cConsumables = 0, cLinen = 0, cFnb = 0, cShuttle = 0;
+      let ag = 0, rent = 0, sm = 0, utilities = 0, pomec = 0, capex = 0;
       logs.forEach(r => {
         const amt = Number(r.amount) || 0;
         if (r.dir === "in" || r.group === "其他业务收入") {
@@ -2832,8 +2889,16 @@
           sm += amt;
         } else if (r.cat === "客房水电能耗") {
           utilities += amt;
-        } else if (USALI_DEPT_CATS.has(r.cat) || r.group === "主营业务成本") {
-          deptDirect += amt;
+        } else if (r.cat === "客房耗材与洗护") {
+          cConsumables += amt;
+        } else if (r.cat === "布草洗涤与运费") {
+          cLinen += amt;
+        } else if (r.cat === "客用餐饮与伴手礼") {
+          cFnb += amt;
+        } else if (r.cat === "客用接送与车票") {
+          cShuttle += amt;
+        } else if (r.group === "主营业务成本") {
+          cConsumables += amt;
         } else if (r.cat === "场地房租") {
           rent += amt;
         } else if (r.cat === "日常维保与消杀") {
@@ -2844,18 +2909,19 @@
         }
       });
       const totalRev = roomRev + otherRev;
+      const deptDirect = cConsumables + cLinen + cFnb + cShuttle;
       const deptProfit = totalRev - deptDirect;
       const opexTotal = ag + rent + sm + utilities + pomec;
       const gop = deptProfit - opexTotal;
-      const netCash = gop - capex;
       const depr = Math.max(0, Number(deprAmt) || 0);
       const netProfit = gop - depr;
+      const netCash = gop - capex;
       const totalOut = deptDirect + opexTotal + capex;
       return {
         roomRev, otherRev, totalRev,
-        deptDirect, deptProfit,
+        cConsumables, cLinen, cFnb, cShuttle, deptDirect, deptProfit,
         ag, rent, sm, utilities, pomec, opexTotal,
-        gop, capex, netCash, depr, netProfit,
+        gop, depr, netProfit, capex, netCash,
         totalOut,
       };
     }
@@ -2940,25 +3006,31 @@
       cashEl.className = "text-lg font-bold num mt-1 " + (cur.netCash >= 0 ? "text-[var(--success)]" : "text-[var(--error)]");
       document.getElementById("usali-cash-sub").textContent = `净现率 ${pctOf(cur.netCash, cur.totalRev)}`;
 
-      // 海春暖院｜民宿经营损益表（USALI 简版·含房租口径）
+      // 海春暖院｜酒店标准损益表（USALI 简版·含房租口径）+ 2027 全年预算对比
       document.getElementById("pnl-th-mo").textContent = `${m}月实际`;
+      const bud27 = calcUSALIBudget27(getCostCatTotals(), deprYear);
       const pnlRows = [
-        { lbl: "一、营业总收入", mv: mPnl.totalRev, yv: yPnl.totalRev, bold: true, ref: "100%" },
-        { lbl: "　其中：客房业务收入（联动每日台账）", mv: mPnl.roomRev, yv: yPnl.roomRev, sub: true, ref: "—" },
-        { lbl: "　其中：其他业务收入（餐饮/零售等）", mv: mPnl.otherRev, yv: yPnl.otherRev, sub: true, ref: "—" },
-        { lbl: "二、减：部门直接成本（耗材/洗涤/餐饮/接送）", mv: -mPnl.deptDirect, yv: -yPnl.deptDirect, neg: true, ref: "10%–15%" },
-        { lbl: "三、部门经营利润（Departmental Profit）", mv: mPnl.deptProfit, yv: yPnl.deptProfit, bold: true, signedPct: true, hi: "bg-[var(--secondary)]/55", ref: "85%–90%" },
-        { lbl: "四、减：营业与固定费用（含房租）", mv: -mPnl.opexTotal, yv: -yPnl.opexTotal, neg: true, ref: "45%–60%" },
-        { lbl: "　其中：行政与总务 (A&G)", mv: -mPnl.ag, yv: -yPnl.ag, sub: true, ref: "人工 20%–28%" },
-        { lbl: "　其中：场地房租 (Rent)", mv: -mPnl.rent, yv: -yPnl.rent, sub: true, ref: "10%–20%" },
-        { lbl: "　其中：市场与营销 (S&M)", mv: -mPnl.sm, yv: -yPnl.sm, sub: true, ref: "2%–5%" },
-        { lbl: "　其中：能源费用 (Utilities)", mv: -mPnl.utilities, yv: -yPnl.utilities, sub: true, ref: "4%–8%" },
-        { lbl: "　其中：工程维保 (POMEC)", mv: -mPnl.pomec, yv: -yPnl.pomec, sub: true, ref: "2%–4%" },
-        { lbl: "五、经营利润 / GOP（已扣房租）", mv: mPnl.gop, yv: yPnl.gop, bold: true, signedPct: true, gopCheck: true, hi: "bg-[var(--primary)]/8", ref: "25%–40%" },
-        { lbl: "六、减：资本性支出 (CapEx)", mv: -mPnl.capex, yv: -yPnl.capex, neg: true, ref: "—" },
-        { lbl: "　→ 实际现金净结余（GOP − CapEx）", mv: mPnl.netCash, yv: yPnl.netCash, bold: true, signedPct: true, colorSign: true, hi: "bg-[var(--secondary)]/40", ref: "—" },
-        { lbl: "七、减：装修折旧与摊销 (D&A，联动沙盘)", mv: -mPnl.depr, yv: -yPnl.depr, neg: true, ref: "按摊销期" },
-        { lbl: "　→ 经营净利润（GOP − 折旧摊销）", mv: mPnl.netProfit, yv: yPnl.netProfit, bold: true, signedPct: true, colorSign: true, hi: "bg-[var(--success)]/10", ref: "15%–25%" },
+        { lbl: "一、营业总收入", mv: mPnl.totalRev, yv: yPnl.totalRev, bv: bud27.rev, bold: true, ref: "100%" },
+        { lbl: "　其中：客房业务收入（联动每日台账）", mv: mPnl.roomRev, yv: yPnl.roomRev, bv: bud27.roomRev, sub: true, ref: "—" },
+        { lbl: "　其中：其他业务收入（餐饮/零售等）", mv: mPnl.otherRev, yv: yPnl.otherRev, bv: null, sub: true, ref: "—" },
+        { lbl: "二、减：部门直接成本", mv: -mPnl.deptDirect, yv: -yPnl.deptDirect, bv: -bud27.deptDirect, isExp: true, ref: "10%–15%" },
+        { lbl: "　其中：客房耗材与洗护", mv: -mPnl.cConsumables, yv: -yPnl.cConsumables, bv: -bud27.cConsumables, sub: true, isExp: true, ref: "—" },
+        { lbl: "　其中：布草洗涤与运费", mv: -mPnl.cLinen, yv: -yPnl.cLinen, bv: -bud27.cLinen, sub: true, isExp: true, ref: "—" },
+        { lbl: "　其中：客用餐饮与伴手礼", mv: -mPnl.cFnb, yv: -yPnl.cFnb, bv: -bud27.cFnb, sub: true, isExp: true, ref: "—" },
+        { lbl: "　其中：客用接送与车票", mv: -mPnl.cShuttle, yv: -yPnl.cShuttle, bv: -bud27.cShuttle, sub: true, isExp: true, ref: "—" },
+        { lbl: "三、部门经营利润（一 − 二）", mv: mPnl.deptProfit, yv: yPnl.deptProfit, bv: bud27.deptProfit, bold: true, signedPct: true, hi: "bg-[var(--secondary)]/55", ref: "85%–90%" },
+        { lbl: "四、减：营业与固定费用（含房租）", mv: -mPnl.opexTotal, yv: -yPnl.opexTotal, bv: -bud27.opexTotal, isExp: true, ref: "45%–60%" },
+        { lbl: "　其中：行政与总务 (A&G)", mv: -mPnl.ag, yv: -yPnl.ag, bv: -bud27.ag, sub: true, isExp: true, ref: "人工 20%–28%" },
+        { lbl: "　其中：场地房租 (Rent)", mv: -mPnl.rent, yv: -yPnl.rent, bv: -bud27.rent, sub: true, isExp: true, ref: "10%–20%" },
+        { lbl: "　其中：市场与营销 (S&M)", mv: -mPnl.sm, yv: -yPnl.sm, bv: -bud27.sm, sub: true, isExp: true, ref: "2%–5%" },
+        { lbl: "　其中：能源费用 (Utilities)", mv: -mPnl.utilities, yv: -yPnl.utilities, bv: -bud27.utilities, sub: true, isExp: true, ref: "4%–8%" },
+        { lbl: "　其中：工程维保 (POMEC)", mv: -mPnl.pomec, yv: -yPnl.pomec, bv: -bud27.pomec, sub: true, isExp: true, ref: "2%–4%" },
+        { lbl: "五、经营利润 / GOP（已扣房租，三 − 四）", mv: mPnl.gop, yv: yPnl.gop, bv: bud27.gop, bold: true, signedPct: true, gopCheck: true, hi: "bg-[var(--primary)]/8", ref: "25%–40%" },
+        { lbl: "六、减：装修折旧与摊销 (D&A，联动沙盘)", mv: -mPnl.depr, yv: -yPnl.depr, bv: bud27.depr > 0 ? -bud27.depr : null, isExp: true, ref: "按摊销期" },
+        { lbl: "七、经营净利润 (Net Profit，五 − 六)", mv: mPnl.netProfit, yv: yPnl.netProfit, bv: bud27.netProfit, bold: true, signedPct: true, colorSign: true, hi: "bg-[var(--success)]/10", ref: "15%–25%" },
+        { sectionHeader: "附：现金流调节（利润表与资本性支出分离核算）" },
+        { lbl: "减：资本性支出 (CapEx，家电家具/装修改造)", mv: -mPnl.capex, yv: -yPnl.capex, bv: -bud27.capex, isExp: true, ref: "—" },
+        { lbl: "实际现金净结余（GOP − CapEx）", mv: mPnl.netCash, yv: yPnl.netCash, bv: bud27.netCash, bold: true, signedPct: true, colorSign: true, hi: "bg-[var(--secondary)]/45", ref: "—" },
       ];
       const fmtSigned = v => (v < 0 ? "-¥" : "¥") + fmt0(Math.abs(v));
       const gopClr = (val, rev) => {
@@ -2966,7 +3038,7 @@
         const r = val / rev;
         return r < 0 ? "text-[var(--error)]" : (r < 0.25 ? "text-[var(--warning)]" : "text-[var(--success)]");
       };
-      const fmtCellPct = (val, rev, signed, checkGop) => {
+      const fmtMoPct = (val, rev, signed, checkGop) => {
         if (rev <= 0) return "—";
         const ratio = (signed ? val : Math.abs(val)) / rev;
         const txt = fmtP(ratio);
@@ -2977,17 +3049,42 @@
         }
         return txt;
       };
+      const fmtBudExec = (yv, bv, isExp) => {
+        if (bv === null || bv === undefined) return `<span class="text-[var(--muted-foreground)]">—</span>`;
+        if (Math.abs(bv) < 1e-6) {
+          return (isExp && Math.abs(yv) > 0)
+            ? `<span class="text-[var(--error)] font-semibold">超支</span>`
+            : `<span class="text-[var(--muted-foreground)]">—</span>`;
+        }
+        if (isExp) {
+          const exec = Math.abs(yv) / Math.abs(bv);
+          const over = exec > 1;
+          return over
+            ? `<span class="text-[var(--error)] font-semibold">${fmtP(exec)} 超支</span>`
+            : `<span class="text-[var(--muted-foreground)]">${fmtP(exec)}</span>`;
+        }
+        const exec = yv / bv;
+        const cls = exec >= 1 ? "text-[var(--success)] font-semibold" : (exec < 0 ? "text-[var(--error)]" : "text-[var(--muted-foreground)]");
+        return `<span class="${cls}">${fmtP(exec)}</span>`;
+      };
       document.getElementById("pnl-table-body").innerHTML = pnlRows.map(r => {
+        if (r.sectionHeader) {
+          return `<tr class="border-t-2 border-[var(--border)] bg-[var(--background)]">
+            <td colspan="7" class="py-2 pr-2 text-[11px] font-semibold text-[var(--muted-foreground)] tracking-wide">${r.sectionHeader}</td>
+          </tr>`;
+        }
         const mClr = r.gopCheck ? gopClr(r.mv, mPnl.totalRev)
           : (r.colorSign ? (r.mv >= 0 ? "text-[var(--success)]" : "text-[var(--error)]") : (r.sub ? "text-[var(--muted-foreground)]" : ""));
         const yClr = r.gopCheck ? gopClr(r.yv, yPnl.totalRev)
           : (r.colorSign ? (r.yv >= 0 ? "text-[var(--success)]" : "text-[var(--error)]") : (r.sub ? "text-[var(--muted-foreground)]" : ""));
+        const budTxt = (r.bv === null || r.bv === undefined) ? "—" : fmtSigned(r.bv);
         return `<tr class="border-b border-[var(--border)]/60 ${r.hi || ""} ${r.bold ? "font-semibold" : ""}">
           <td class="py-2 pr-2 ${r.sub ? "text-[var(--muted-foreground)]" : ""}">${r.lbl}</td>
           <td class="py-2 px-2 text-right num ${mClr}">${fmtSigned(r.mv)}</td>
-          <td class="py-2 px-2 text-right num text-[var(--muted-foreground)]">${fmtCellPct(r.mv, mPnl.totalRev, r.signedPct, r.gopCheck)}</td>
+          <td class="py-2 px-2 text-right num text-[var(--muted-foreground)]">${fmtMoPct(r.mv, mPnl.totalRev, r.signedPct, r.gopCheck)}</td>
           <td class="py-2 px-2 text-right num ${yClr}">${fmtSigned(r.yv)}</td>
-          <td class="py-2 px-2 text-right num text-[var(--muted-foreground)]">${fmtCellPct(r.yv, yPnl.totalRev, r.signedPct, r.gopCheck)}</td>
+          <td class="py-2 px-2 text-right num text-[var(--muted-foreground)]">${budTxt}</td>
+          <td class="py-2 px-2 text-right num whitespace-nowrap">${fmtBudExec(r.yv, r.bv, r.isExp)}</td>
           <td class="py-2 pl-2 text-right text-[11px] text-[var(--muted-foreground)] whitespace-nowrap">${r.ref || "—"}</td>
         </tr>`;
       }).join("");
@@ -3473,7 +3570,7 @@
     const VALID_TABS = ["live", "expense", "cost", "sandbox", "season", "budget27", "matrix", "ctrip"];
     const TAB_META = {
       live:     ["每日经营与调价", "逐日录入营收与售出间数，自动触发智能预警、预算追赶与动态调价测算"],
-      expense:  ["财务收支与利润表", "民宿精简版 USALI 经营财报（含房租口径），联动 OCC/ADR/RevPAR/GOPPAR、现金结余与折旧净利润"],
+      expense:  ["财务收支与利润表", "酒店标准损益表（USALI 简版 · 含房租口径），利润表与现金流分离，实时对比 2027 全年预算执行率"],
       cost:     ["成本底盘（变动+固定）", "一站式维护单间夜变动成本与月/年固定成本明细，修改自动联动预算、保本与收支红线"],
       sandbox:  ["保本与分月沙盘", "调节全年出租率、均价、固定费用与装修折旧，实时查看保本点与 1–12 月目标"],
       season:   ["淡旺季对比", "基于 7/8 月旺季、5/6/9/10 月平季、4/11 月淡季真实到手价与连住晚数对比毛利"],
