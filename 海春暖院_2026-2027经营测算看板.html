@@ -188,7 +188,7 @@
       #sidebar, #mobileHeader, #mobileBackdrop, #moreMenuPanel, #moreMenuBtnDesktop, #moreMenuBtnMobile,
       #cat-filters, #mx-rev-filters, .sb-preset, #addItemBtn, #addFixedBtn, #mx-reset-btn, #sb-sync-btn,
       #sb-goto-fixed-btn, #lv-delta-reset, #lv-add-day, #lv-add-zero, #lv-load-sample, #lv-clear-month,
-      #exp-add-btn, #exp-clear-month, #exp-cat-filters, #exp-scope-m, #exp-scope-y, #cost-sub-nav { display: none !important; }
+      #exp-add-btn, #exp-clear-month, #exp-cat-filters, #exp-scope-m, #exp-scope-y, #cost-sub-nav, .guide-jump { display: none !important; }
       body { background: #ffffff !important; }
       main { padding: 0 !important; max-width: 100% !important; }
       main > div { max-width: 100% !important; }
@@ -294,6 +294,13 @@
             <button data-tab="ctrip" class="tab-btn">
               <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
               <span>携程历史数据</span>
+            </button>
+          </div>
+          <div class="my-2 border-t border-[var(--border)]"></div>
+          <div class="space-y-0.5">
+            <button data-tab="guide" class="tab-btn">
+              <svg class="w-4 h-4 shrink-0 opacity-75" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              <span>使用说明与词典</span>
             </button>
           </div>
         </nav>
@@ -1445,6 +1452,249 @@
         </div>
       </div>
     </section>
+
+    <!-- ==================== TAB 9: 财务词典与使用说明 ==================== -->
+    <section id="tab-guide" class="hidden space-y-5">
+      <!-- 板块 1：酒店财报核心名词解释（大白话 + 对应海春暖院实际支出） -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl space-y-4">
+        <div>
+          <h2 class="text-sm font-semibold">一、酒店财报核心名词解释（大白话 + 海春暖院对照）</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">对照国际酒店 USALI 财报口径与海春暖院日常记账科目，看懂每一个指标背后的真实含义</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[var(--foreground)]">OCC（出租率）</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--primary)]/10 text-[var(--primary)] text-[10px] font-medium">核心经营指标</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">售出间夜 ÷ 可售间夜（6 间房 × 当月天数或全年 365 天），衡量客房被住满的程度。</p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[var(--foreground)]">ADR（平均房价）</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--primary)]/10 text-[var(--primary)] text-[10px] font-medium">核心经营指标</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">客房总收入 ÷ 售出间夜，反映真实到手成交价与品牌溢价能力。</p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[var(--foreground)]">RevPAR（每间可售房收入）</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--primary)]/10 text-[var(--primary)] text-[10px] font-medium">营收效率第一指标</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed"><span class="font-medium text-[var(--foreground)]">OCC × ADR</span>（或 客房总收入 ÷ 可售间夜），综合反映“卖得满不满”和“卖得贵不贵”，是酒店业衡量房源赚钱效率的第一核心指标。</p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[var(--foreground)]">GOPPAR（单房经营毛利）</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--success)]/12 text-[var(--success)] text-[10px] font-medium">单房赚钱能力</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed"><span class="font-medium text-[var(--foreground)]">GOP ÷ 可售间夜</span>，扣除全部运营成本与房租后，每间房每天净创造的经营毛利。</p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[var(--foreground)]">部门直接成本</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--warning)]/12 text-[var(--warning)] text-[10px] font-medium">随入住变动</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">有客人入住才发生的变动成本，对应海春暖院：客房耗材与洗护、布草洗涤与运费、早餐与客用饮品、离店伴手礼、客用接送与车票。</p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[var(--foreground)]">行政与总务 (A&amp;G)</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)] text-[10px] font-medium">管理与人力</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">维持民宿日常运转的管理与人力费用，包含：人工工资与福利、办公通讯与杂费、低值易耗与小件补货。</p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[var(--foreground)]">市场与营销 (S&amp;M)</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)] text-[10px] font-medium">获客与推广</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">获客与渠道费用，包含：OTA 推广费、额外佣金、宣传物料与设计费。</p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[var(--foreground)]">能源费用 (Utilities)</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)] text-[10px] font-medium">全店水电</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">全店水费、电费（含淡季基础底耗 6,000 元/年，以及旺季空调与热水增量）。</p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[var(--foreground)]">工程维保 (POMEC)</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)] text-[10px] font-medium">维保与防锈</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">日常水电维修、海岛高盐高湿防锈保养、消杀及台风季应急突发维修。</p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[var(--foreground)]">GOP（经营毛利 · 含房租口径）</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--success)]/12 text-[var(--success)] text-[10px] font-medium">核心盈利指标</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">营业总收入 − 部门直接成本 − 营业与固定费用（含房租），考核民宿日常运营的真实赚钱能力。</p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[var(--foreground)]">资本性支出 (CapEx)</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--error)]/12 text-[var(--error)] text-[10px] font-medium">现金流调节</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">买空调/冰箱等大件家电、庭院改造、硬装翻新等大额资产投入。不计入当月营业利润，单独在表底现金流中扣减。</p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[var(--foreground)]">折旧与摊销 (D&amp;A)</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)] text-[10px] font-medium">回本进度衡量</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">前期建店装修总投入 ÷ 租期年数（联动「保本与分月沙盘」年折旧参数），用来衡量项目真实的长期回本进度。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 板块 2：精品民宿健康指标红线对照表（6–15 间房到手口径） -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">二、精品民宿健康指标红线对照表（6–15 间房到手口径）</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">对比「财务收支与利润表」中的占营收比例，快速定位超标项与盈利短板</p>
+          </div>
+          <span class="text-[11px] text-[var(--muted-foreground)]">基于精品海岛民宿经营基准</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse min-w-[600px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="text-left py-2 pr-2 font-medium">指标 / 科目</th>
+                <th class="text-center py-2 px-2 font-medium">行业健康区间</th>
+                <th class="text-center py-2 px-2 font-medium">警戒红线</th>
+                <th class="text-left py-2 pl-2 font-medium">经营诊断说明</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]/60">
+              <tr>
+                <td class="py-2.5 pr-2 font-medium">部门直接成本占比</td>
+                <td class="py-2.5 px-2 text-center num"><span class="px-2 py-0.5 rounded bg-[var(--success)]/10 text-[var(--success)] font-medium">10% – 15%</span></td>
+                <td class="py-2.5 px-2 text-center num"><span class="px-2 py-0.5 rounded bg-[var(--error)]/10 text-[var(--error)] font-semibold">&gt; 18%</span></td>
+                <td class="py-2.5 pl-2 text-[var(--muted-foreground)]">超过说明耗材、赠送伴手礼或布草洗涤成本偏高</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-medium">人工成本占比</td>
+                <td class="py-2.5 px-2 text-center num"><span class="px-2 py-0.5 rounded bg-[var(--success)]/10 text-[var(--success)] font-medium">20% – 28%</span></td>
+                <td class="py-2.5 px-2 text-center num"><span class="px-2 py-0.5 rounded bg-[var(--error)]/10 text-[var(--error)] font-semibold">&gt; 30%</span></td>
+                <td class="py-2.5 pl-2 text-[var(--muted-foreground)]">小体量民宿需控制淡季人手，旺季善用兼职弹性排班</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-medium">能源费用 (水电)</td>
+                <td class="py-2.5 px-2 text-center num"><span class="px-2 py-0.5 rounded bg-[var(--success)]/10 text-[var(--success)] font-medium">4% – 8%</span></td>
+                <td class="py-2.5 px-2 text-center num"><span class="px-2 py-0.5 rounded bg-[var(--error)]/10 text-[var(--error)] font-semibold">&gt; 10%</span></td>
+                <td class="py-2.5 pl-2 text-[var(--muted-foreground)]">海岛夏冬空调负荷大，日常做好退房断电，控制在 6% 内为佳</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-medium">市场与营销 (S&amp;M)</td>
+                <td class="py-2.5 px-2 text-center num"><span class="px-2 py-0.5 rounded bg-[var(--success)]/10 text-[var(--success)] font-medium">2% – 5%</span></td>
+                <td class="py-2.5 px-2 text-center num"><span class="px-2 py-0.5 rounded bg-[var(--error)]/10 text-[var(--error)] font-semibold">&gt; 8%</span></td>
+                <td class="py-2.5 pl-2 text-[var(--muted-foreground)]">仅指到手口径外的额外投流、推广与物料设计费</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-medium">工程维保 (POMEC)</td>
+                <td class="py-2.5 px-2 text-center num"><span class="px-2 py-0.5 rounded bg-[var(--success)]/10 text-[var(--success)] font-medium">2% – 4%</span></td>
+                <td class="py-2.5 px-2 text-center num"><span class="px-2 py-0.5 rounded bg-[var(--error)]/10 text-[var(--error)] font-semibold">&gt; 6%</span></td>
+                <td class="py-2.5 pl-2 text-[var(--muted-foreground)]">海岛高盐高湿，需留足防锈保养与台风季应急预备金</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-medium">场地房租占比</td>
+                <td class="py-2.5 px-2 text-center num"><span class="px-2 py-0.5 rounded bg-[var(--success)]/10 text-[var(--success)] font-medium">10% – 20%</span></td>
+                <td class="py-2.5 px-2 text-center num"><span class="px-2 py-0.5 rounded bg-[var(--error)]/10 text-[var(--error)] font-semibold">&gt; 25%</span></td>
+                <td class="py-2.5 pl-2 text-[var(--muted-foreground)]">房租占比越低，淡季与停航期的现金流抗风险能力越强</td>
+              </tr>
+              <tr class="bg-[var(--primary)]/5 font-semibold">
+                <td class="py-2.5 pr-2">GOP 率（含房租口径）</td>
+                <td class="py-2.5 px-2 text-center num"><span class="px-2 py-0.5 rounded bg-[var(--success)]/15 text-[var(--success)]">25% – 40%</span></td>
+                <td class="py-2.5 px-2 text-center num"><span class="px-2 py-0.5 rounded bg-[var(--error)]/15 text-[var(--error)]">&lt; 20%</span></td>
+                <td class="py-2.5 pl-2 font-normal text-[var(--foreground)]">核心盈利红线，全年能稳定在 35% 以上属优秀水平</td>
+              </tr>
+              <tr class="bg-[var(--secondary)]/45 font-semibold">
+                <td class="py-2.5 pr-2">经营净利润率（含折旧）</td>
+                <td class="py-2.5 px-2 text-center num"><span class="px-2 py-0.5 rounded bg-[var(--success)]/15 text-[var(--success)]">15% – 25%</span></td>
+                <td class="py-2.5 px-2 text-center num"><span class="px-2 py-0.5 rounded bg-[var(--error)]/15 text-[var(--error)]">&lt; 10%</span></td>
+                <td class="py-2.5 pl-2 font-normal text-[var(--foreground)]">扣除装修折旧后的真实净利，常规精品民宿合理回本周期为 3–5 年</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 板块 3：看板日常使用节奏指南（三步上手） -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl space-y-4">
+        <div>
+          <h2 class="text-sm font-semibold">三、看板日常使用节奏指南（三步上手）</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">平时只看前两个「实时经营」页面即可闭环运转，底盘测算页按季微调，不增加日常工作量</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-[11px] font-bold shrink-0">1</span>
+                <div>
+                  <div class="font-semibold text-[var(--foreground)]">每天（1 分钟）</div>
+                  <div class="text-[11px] text-[var(--muted-foreground)]">记房态营收 + 随手记流水</div>
+                </div>
+              </div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">打开「每日经营与调价」录入当天售出间数和到手营收，顺眼看顶部智能预警与一句话诊断；当天有买菜、缴费、耗材采购或餐饮副业入账，切到「财务收支与利润表」记一笔流水。</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button type="button" data-goto="live" class="guide-jump px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">前往每日经营 →</button>
+              <button type="button" data-goto="expense" class="guide-jump px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">前往记流水 →</button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-[11px] font-bold shrink-0">2</span>
+                <div>
+                  <div class="font-semibold text-[var(--foreground)]">每月（10 分钟）</div>
+                  <div class="text-[11px] text-[var(--muted-foreground)]">看 USALI 报表 + 打印备份</div>
+                </div>
+              </div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">月底在「财务收支与利润表」核对酒店标准 USALI 损益表，对比各科目 2027 预算执行率与行业参考区间；点击右上角「更多 ▾ → 打印 / 存 PDF」留档，并「导出配置 (JSON)」做本地备份。</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button type="button" data-goto="expense" class="guide-jump px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">查看 USALI 损益表 →</button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-lg bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-[11px] font-bold shrink-0">3</span>
+                <div>
+                  <div class="font-semibold text-[var(--foreground)]">每季 / 换季（15 分钟）</div>
+                  <div class="text-[11px] text-[var(--muted-foreground)]">按需微调底盘与年度目标</div>
+                </div>
+              </div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">仅当耗材涨价、人工调整、房租变动或需要重设年度营收目标时，才需进入「成本底盘」「保本与分月沙盘」「2027年度预算」修改底层参数，全站自动实时联动。</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button type="button" data-goto="cost" class="guide-jump px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">成本底盘 →</button>
+              <button type="button" data-goto="budget27" class="guide-jump px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">年度预算 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
       </div>
     </main>
   </div>
@@ -1581,7 +1831,7 @@
 
     const FIN_ACCOUNTS = {
       out: {
-        "主营业务成本": ["客房耗材与洗护", "布草洗涤与运费", "客用餐饮与伴手礼", "客用接送与车票", "客房水电能耗"],
+        "主营业务成本": ["客房耗材与洗护", "布草洗涤与运费", "早餐与客用饮品", "离店伴手礼", "客用接送与车票", "客房水电能耗"],
         "销售与推广费用": ["OTA推广与佣金", "营销与物料设计"],
         "管理与固定费用": ["人工工资与福利", "场地房租", "日常维保与消杀", "低值易耗与补货", "办公通讯与杂费"],
         "资本性支出(CapEx)": ["家电家具购置", "装修与庭院改造"],
@@ -1592,11 +1842,12 @@
     };
     const LEGACY_EXP_MAP = {
       "水电费": { group: "主营业务成本", cat: "客房水电能耗" },
-      "早餐食材": { group: "主营业务成本", cat: "客用餐饮与伴手礼" },
+      "早餐食材": { group: "主营业务成本", cat: "早餐与客用饮品" },
+      "客用餐饮与伴手礼": { group: "主营业务成本", cat: "早餐与客用饮品" },
       "布草洗涤与运费": { group: "主营业务成本", cat: "布草洗涤与运费" },
       "耗材与洗护采购": { group: "主营业务成本", cat: "客房耗材与洗护" },
       "观光车票": { group: "主营业务成本", cat: "客用接送与车票" },
-      "伴手礼与迷你吧": { group: "主营业务成本", cat: "客用餐饮与伴手礼" },
+      "伴手礼与迷你吧": { group: "主营业务成本", cat: "离店伴手礼" },
       "人工工资与福利": { group: "管理与固定费用", cat: "人工工资与福利" },
       "房租": { group: "管理与固定费用", cat: "场地房租" },
       "日常维保与消杀": { group: "管理与固定费用", cat: "日常维保与消杀" },
@@ -1626,6 +1877,11 @@
           cat = cat || "办公通讯与杂费";
         }
       }
+      // 兼容旧版合并科目「客用餐饮与伴手礼」平滑迁移至「早餐与客用饮品」
+      if (dir === "out" && cat === "客用餐饮与伴手礼") {
+        group = "主营业务成本";
+        cat = "早餐与客用饮品";
+      }
       return {
         id: Number(r.id) || fallbackId || Date.now(),
         month: Math.min(12, Math.max(1, Number(r.month) || 7)),
@@ -1640,7 +1896,7 @@
     const SAMPLE_EXPENSES = [
       { id: 1, month: 7, day: 1, dir: "out", group: "管理与固定费用", cat: "人工工资与福利", amount: 9500, note: "上月工资与福利发放" },
       { id: 2, month: 7, day: 3, dir: "out", group: "主营业务成本", cat: "客房水电能耗", amount: 2450, note: "上月电费缴费" },
-      { id: 3, month: 7, day: 5, dir: "out", group: "主营业务成本", cat: "客用餐饮与伴手礼", amount: 680, note: "本周早餐食材与鲜奶" },
+      { id: 3, month: 7, day: 5, dir: "out", group: "主营业务成本", cat: "早餐与客用饮品", amount: 680, note: "本周早餐食材、鲜奶与矿泉水" },
       { id: 4, month: 7, day: 6, dir: "out", group: "主营业务成本", cat: "布草洗涤与运费", amount: 520, note: "洗涤厂周结+船运" },
       { id: 5, month: 7, day: 6, dir: "in", group: "其他业务收入", cat: "私房菜/餐饮加餐", amount: 860, note: "住客预订海鲜晚餐" },
     ];
@@ -2843,9 +3099,10 @@
 
       const cConsumables = ((catTotals["一次性耗材"] || 0) + (catTotals["洗护用品"] || 0)) * nights;
       const cLinen = (catTotals["布草洗涤+运费"] || 0) * nights;
-      const cFnb = ((catTotals["早餐"] || 0) + (catTotals["迷你吧"] || 0) + (catTotals["矿泉水"] || 0) + (catTotals["伴手礼"] || 0)) * nights;
+      const cBreakfast = ((catTotals["早餐"] || 0) + (catTotals["矿泉水"] || 0) + (catTotals["迷你吧"] || 0)) * nights;
+      const cGift = (catTotals["伴手礼"] || 0) * nights;
       const cShuttle = (catTotals["观光车票"] || 0) * nights;
-      const deptDirect = cConsumables + cLinen + cFnb + cShuttle;
+      const deptDirect = cConsumables + cLinen + cBreakfast + cGift + cShuttle;
       const deptProfit = rev - deptDirect;
 
       const customFix = b27Fixed.filter(r => r.custom).reduce((s, r) => s + (Number(r.bud) || 0), 0);
@@ -2868,16 +3125,16 @@
 
       return {
         rev, roomRev: rev,
-        cConsumables, cLinen, cFnb, cShuttle, deptDirect, deptProfit,
+        cConsumables, cLinen, cBreakfast, cGift, cShuttle, deptDirect, deptProfit,
         ag, rent, sm, utilities, pomec, opexTotal,
         gop, depr, netProfit, capex, netCash,
       };
     }
 
-    const USALI_DEPT_CATS = new Set(["客房耗材与洗护", "布草洗涤与运费", "客用餐饮与伴手礼", "客用接送与车票"]);
+    const USALI_DEPT_CATS = new Set(["客房耗材与洗护", "布草洗涤与运费", "早餐与客用饮品", "离店伴手礼", "客用接送与车票"]);
     function calcPnL(roomRev, logs, deprAmt = 0) {
       let otherRev = 0;
-      let cConsumables = 0, cLinen = 0, cFnb = 0, cShuttle = 0;
+      let cConsumables = 0, cLinen = 0, cBreakfast = 0, cGift = 0, cShuttle = 0;
       let ag = 0, rent = 0, sm = 0, utilities = 0, pomec = 0, capex = 0;
       logs.forEach(r => {
         const amt = Number(r.amount) || 0;
@@ -2893,8 +3150,10 @@
           cConsumables += amt;
         } else if (r.cat === "布草洗涤与运费") {
           cLinen += amt;
-        } else if (r.cat === "客用餐饮与伴手礼") {
-          cFnb += amt;
+        } else if (r.cat === "早餐与客用饮品" || r.cat === "客用餐饮与伴手礼") {
+          cBreakfast += amt;
+        } else if (r.cat === "离店伴手礼") {
+          cGift += amt;
         } else if (r.cat === "客用接送与车票") {
           cShuttle += amt;
         } else if (r.group === "主营业务成本") {
@@ -2909,7 +3168,7 @@
         }
       });
       const totalRev = roomRev + otherRev;
-      const deptDirect = cConsumables + cLinen + cFnb + cShuttle;
+      const deptDirect = cConsumables + cLinen + cBreakfast + cGift + cShuttle;
       const deptProfit = totalRev - deptDirect;
       const opexTotal = ag + rent + sm + utilities + pomec;
       const gop = deptProfit - opexTotal;
@@ -2919,7 +3178,7 @@
       const totalOut = deptDirect + opexTotal + capex;
       return {
         roomRev, otherRev, totalRev,
-        cConsumables, cLinen, cFnb, cShuttle, deptDirect, deptProfit,
+        cConsumables, cLinen, cBreakfast, cGift, cShuttle, deptDirect, deptProfit,
         ag, rent, sm, utilities, pomec, opexTotal,
         gop, depr, netProfit, capex, netCash,
         totalOut,
@@ -3016,7 +3275,8 @@
         { lbl: "二、减：部门直接成本", mv: -mPnl.deptDirect, yv: -yPnl.deptDirect, bv: -bud27.deptDirect, isExp: true, ref: "10%–15%" },
         { lbl: "　其中：客房耗材与洗护", mv: -mPnl.cConsumables, yv: -yPnl.cConsumables, bv: -bud27.cConsumables, sub: true, isExp: true, ref: "—" },
         { lbl: "　其中：布草洗涤与运费", mv: -mPnl.cLinen, yv: -yPnl.cLinen, bv: -bud27.cLinen, sub: true, isExp: true, ref: "—" },
-        { lbl: "　其中：客用餐饮与伴手礼", mv: -mPnl.cFnb, yv: -yPnl.cFnb, bv: -bud27.cFnb, sub: true, isExp: true, ref: "—" },
+        { lbl: "　其中：早餐与客用饮品", mv: -mPnl.cBreakfast, yv: -yPnl.cBreakfast, bv: -bud27.cBreakfast, sub: true, isExp: true, ref: "—" },
+        { lbl: "　其中：离店伴手礼", mv: -mPnl.cGift, yv: -yPnl.cGift, bv: -bud27.cGift, sub: true, isExp: true, ref: "—" },
         { lbl: "　其中：客用接送与车票", mv: -mPnl.cShuttle, yv: -yPnl.cShuttle, bv: -bud27.cShuttle, sub: true, isExp: true, ref: "—" },
         { lbl: "三、部门经营利润（一 − 二）", mv: mPnl.deptProfit, yv: yPnl.deptProfit, bv: bud27.deptProfit, bold: true, signedPct: true, hi: "bg-[var(--secondary)]/55", ref: "85%–90%" },
         { lbl: "四、减：营业与固定费用（含房租）", mv: -mPnl.opexTotal, yv: -yPnl.opexTotal, bv: -bud27.opexTotal, isExp: true, ref: "45%–60%" },
@@ -3567,7 +3827,7 @@
     };
 
     // Tabs（支持记住上次停留的 Tab + 侧边栏选中态 + 移动端抽屉）
-    const VALID_TABS = ["live", "expense", "cost", "sandbox", "season", "budget27", "matrix", "ctrip"];
+    const VALID_TABS = ["live", "expense", "cost", "sandbox", "season", "budget27", "matrix", "ctrip", "guide"];
     const TAB_META = {
       live:     ["每日经营与调价", "逐日录入营收与售出间数，自动触发智能预警、预算追赶与动态调价测算"],
       expense:  ["财务收支与利润表", "酒店标准损益表（USALI 简版 · 含房租口径），利润表与现金流分离，实时对比 2027 全年预算执行率"],
@@ -3577,6 +3837,7 @@
       budget27: ["2027年度预算", "50 万到手营收年度预算编制，区分变动成本单间夜红线与固定费用年度上限"],
       matrix:   ["房价×营收情景", "自定义多档均价与营收目标对比，内置系统智能定价推荐与分季节价格带"],
       ctrip:    ["携程历史数据", "2025 与 2026 年携程 eBooking 分月经营与实际到手结算复盘"],
+      guide:    ["使用说明与词典", "酒店财报核心名词大白话释义、精品民宿健康红线对照与日常三步使用节奏"],
     };
     const sidebarEl = document.getElementById("sidebar");
     const backdropEl = document.getElementById("mobileBackdrop");
@@ -3609,6 +3870,7 @@
       try { localStorage.setItem("haichun_last_tab", activeTab); } catch (e) {}
     }
     document.querySelectorAll(".tab-btn").forEach(b => (b.onclick = () => setTab(b.dataset.tab)));
+    document.querySelectorAll(".guide-jump").forEach(b => (b.onclick = () => { setTab(b.dataset.goto); window.scrollTo({ top: 0, behavior: "smooth" }); }));
 
     const STORAGE_KEY = "haichun_dashboard_v7";
     function saveAllState() {
