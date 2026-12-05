@@ -1066,10 +1066,43 @@ dialog.zkb-scope { border-radius:14px 14px 0 0 }
 dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans); font-size: 15px; line-height: 1.6; }
 @media (max-width:640px){ dialog.zkb-scope { margin: auto 0 0; } }
 .zkb-scope button:focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; box-shadow: none; }
-.zkb-scope .cal td button.empty-cell { background: transparent; color: transparent; border-left: none; cursor: pointer; }
-.zkb-scope .cal td button.empty-cell:hover { background: var(--z-gold-soft); }
-.zkb-scope .rm.empty-rm { cursor: pointer; }
-.zkb-scope .rm.empty-rm:hover { border-color: var(--z-gold-2); }
+.zkb-scope .cal td button.empty-cell { background: transparent; color: transparent; border-left: none; cursor: pointer; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; transition: background-color 140ms ease, color 140ms ease; }
+.zkb-scope .cal td button.empty-cell:hover { background: var(--z-gold-soft); color: var(--z-sand); }
+.zkb-scope .cal td.we-cell { background: rgba(176, 141, 87, 0.055); }
+.zkb-scope .cal td.td-cell { background: rgba(176, 141, 87, 0.1); }
+.zkb-scope .cal th.room { box-shadow: 2px 0 8px -2px rgba(27, 42, 58, 0.12), 1px 0 0 var(--z-line); }
+.zkb-scope .rm.empty-rm { cursor: pointer; transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease; }
+.zkb-scope .rm.empty-rm:hover { border-color: var(--z-gold-2); border-left-color: var(--z-gold); box-shadow: 0 4px 14px rgba(27, 42, 58, 0.07); }
+.zkb-scope .rm-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.zkb-scope .rm-free { font-size: 11px; color: var(--z-mute); background: var(--z-soft); padding: 1px 7px; border-radius: 999px; letter-spacing: .04em; white-space: nowrap; }
+.zkb-scope .rm-desc { font-size: 12px; color: var(--z-mute); margin-top: 6px; line-height: 1.4; }
+/* 统一温润圆角与桌面端精致按钮体量（保留原版海军蓝 + 香槟金配色） */
+.zkb-scope, dialog.zkb-scope { --z-r: 14px; }
+.zkb-scope .lede { margin: 0 0 14px; }
+.zkb-scope button, .zkb-scope input, .zkb-scope select, .zkb-scope textarea { border-radius: 10px; }
+.zkb-scope .pill, .zkb-scope .stamp, .zkb-scope .debt, .zkb-scope .itag { border-radius: 6px; }
+.zkb-scope .daynav { gap: 6px; }
+.zkb-scope .daynav button.sm, .zkb-scope .daynav input { border-radius: 10px; min-height: 36px; padding: 5px 12px; font-size: 13px; }
+.zkb-scope .bcard.mini { padding: 12px 16px; }
+.zkb-scope .bcard.mini .bempty button.sm.pri { min-height: 34px; padding: 6px 14px; font-size: 13px; border-radius: 999px; }
+.zkb-scope .hero-sum.todo button { transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease; }
+.zkb-scope .hero-sum.todo button:hover { border-color: var(--z-gold-2); box-shadow: 0 4px 14px rgba(27, 42, 58, 0.06); }
+@media (min-width: 768px) {
+  .zkb-scope .hero-photo.slim { height: 120px; }
+  .zkb-scope .hero-photo.slim .hero-date { left: 20px; bottom: 16px; }
+  .zkb-scope .hero-photo.slim .hero-date b { font-size: 28px; }
+}
+@media (min-width: 641px) {
+  dialog.zkb-scope { width: min(700px, calc(100vw - 32px)); border-radius: 16px; }
+  .zkb-scope .dlg-h { padding: 16px 20px; }
+  .zkb-scope .dlg-b { padding: 16px 20px; gap: 14px; }
+  .zkb-scope .dlg-f { padding: 12px 20px; box-shadow: 0 -4px 14px rgba(27, 42, 58, 0.045); }
+  .zkb-scope .dlg-f button { flex: 0 0 auto; min-height: 40px; padding: 8px 18px; font-size: 14px; }
+}
+@media (max-width: 640px) {
+  dialog.zkb-scope { border-radius: 18px 18px 0 0; }
+  .zkb-scope .dlg-f { box-shadow: 0 -4px 14px rgba(27, 42, 58, 0.05); }
+}
 .zkb-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); background: var(--z-navy, #1b2a3a); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; z-index: 60; max-width: 90vw; box-shadow: 0 6px 20px rgba(0,0,0,.22); }
 @media (min-width: 1024px) { .zkb-toast { bottom: 28px; } }
 .zkb-toast[hidden] { display: none !important; }
@@ -3598,9 +3631,9 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       if (inHouse.length || curIn) h += `<section class="sec" id="secHouse"><div class="sec-h"><h3>在住客人</h3><span>当前在住 ${curIn} 间${leaving ? '（含待离店 ' + leaving + ' 间）' : ''}</span></div>${inHouse.length ? '' : '<div class="empty">在住客人都在「当日离店」里</div>'}<div class="list">${inHouse.map(g => zkbHouseCard(g, d)).join('')}</div></section>`;
       if (tasks.length) h += `<section class="sec"><div class="sec-h"><h3>其他到期事项</h3><span>含过期未完成</span></div><div class="list">${tasks.map(({ r, t, i }) => `<div class="row"><div class="main"><div class="t">${t.priority === '重要' ? '<em class="imp">重要</em>' : ''}${zkbEsc(t.text)}</div><div class="m">${zkbEsc(r.name)} · ${zkbEsc(r.room)} · ${t.due < d ? '已过期 ' + zkbCn(t.due) : '当日'}</div></div><div class="r"><button type="button" class="sm" data-done="${zkbEsc(r.id)}" data-ti="${i}">完成</button></div></div>`).join('')}</div></section>`;
       if (pend.length) h += `<section class="sec"><div class="sec-h"><h3>待确认的预订</h3><span>不占房，确认后改成已预订</span></div><div class="list">${pend.map(g => zkbLedgerRow(g)).join('')}</div></section>`;
-      h += `<section class="sec"><div class="sec-h"><h3>当晚预订房态</h3><span class="muted small">已预订 ${stay.length}/6 间 · 已到店 ${checkedIn}</span></div><div class="rooms6">${ZKB_ROOMS.map(([n]) => {
+      h += `<section class="sec"><div class="sec-h"><h3>当晚预订房态</h3><span class="muted small">已预订 ${stay.length}/6 间 · 已到店 ${checkedIn}</span></div><div class="rooms6">${ZKB_ROOMS.map(([n, desc]) => {
         const r = stay.find(x => x.room === n);
-        if (!r) return `<div class="rm empty-rm" data-new-room="${zkbEsc(n)}" data-new-date="${zkbEsc(d)}" role="button" tabindex="0"><b>${n}</b><div class="gs">未预订</div></div>`;
+        if (!r) return `<div class="rm empty-rm" data-new-room="${zkbEsc(n)}" data-new-date="${zkbEsc(d)}" role="button" tabindex="0"><div class="rm-top"><b>${n}</b><span class="rm-free">未预订</span></div><div class="rm-desc">${zkbEsc(desc)}</div></div>`;
         const st = r.status === '已入住' ? '<span class="ok">已到店</span>' : `<span>${r.checkin === zkbToday() ? '本日入住' : zkbCn(r.checkin) + '入住'}</span><span class="warnTxt">待到店</span>`;
         const nx = r.checkout === zkbAddDays(d, 1) ? zkbNextOf(r) : null;
         const svt = zkbSvcPendTag(r);
@@ -3611,7 +3644,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
 
     function zkbViewCalendar() {
       const ds = [...Array(14)].map((_, i) => zkbAddDays(zkbCalStart, i)), t = zkbToday();
-      let h = `<h2>房态日历</h2><p class="lede">同一间房日期重叠会拦下；离店当天可以安排下一位入住；点空白格快捷新增预订。</p>
+      let h = `<p class="lede">同一间房日期重叠会拦下；离店当天可以安排下一位入住；点空白格快捷新增预订。</p>
         <div class="daynav"><button type="button" class="sm" data-cal="-7">前一周</button><input type="date" id="zkb-calPick" value="${zkbEsc(zkbCalStart)}" aria-label="起始日期"><button type="button" class="sm" data-cal="7">后一周</button>${zkbCalStart === t ? '' : '<button type="button" class="sm" data-cal="0">从今天看</button>'}</div>
         <div class="cal-wrap"><table class="cal"><thead><tr><th class="room"></th>${ds.map((d, i) => {
           const w = new Date(d + 'T00:00:00').getDay();
@@ -3620,15 +3653,17 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       ZKB_ROOMS.forEach(([n]) => {
         h += `<tr><th class="room">${n}</th>`;
         ds.forEach((d, i) => {
+          const w = new Date(d + 'T00:00:00').getDay();
+          const tdCls = d === t ? ' class="td-cell"' : ((w === 0 || w === 6) ? ' class="we-cell"' : '');
           const r = zkbLive().find(x => ZKB_ACTIVE.includes(x.status) && x.room === n && x.checkin <= d && x.checkout > d);
           if (!r) {
-            h += `<td><button type="button" class="empty-cell" data-new-room="${zkbEsc(n)}" data-new-date="${zkbEsc(d)}" title="新增 ${n} ${d} 预订" aria-label="新增 ${n} ${d} 预订">+</button></td>`;
+            h += `<td${tdCls}><button type="button" class="empty-cell" data-new-room="${zkbEsc(n)}" data-new-date="${zkbEsc(d)}" title="新增 ${n} ${d} 预订" aria-label="新增 ${n} ${d} 预订">+</button></td>`;
             return;
           }
           const first = r.checkin === d || i === 0;
           const cs = r.status === '已预订' ? 'wait' : (r.status === '已退房' ? 'gone' : '');
           const lab = r.status === '已预订' ? '待到店' : zkbStl(r.status);
-          h += `<td><button type="button" class="${first ? '' : 'cont'} ${cs}" data-open="${zkbEsc(r.id)}" aria-label="${zkbEsc(n + ' ' + zkbCn(d) + ' ' + r.name + ' ' + lab)}">${first ? `<span class="cn">${zkbEsc(r.name)}</span><span class="cs">${lab}</span>` : ''}</button></td>`;
+          h += `<td${tdCls}><button type="button" class="${first ? '' : 'cont'} ${cs}" data-open="${zkbEsc(r.id)}" aria-label="${zkbEsc(n + ' ' + zkbCn(d) + ' ' + r.name + ' ' + lab)}">${first ? `<span class="cn">${zkbEsc(r.name)}</span><span class="cs">${lab}</span>` : ''}</button></td>`;
         });
         h += '</tr>';
       });
@@ -3652,7 +3687,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       const orders = zkbGroupOrders(rows).sort((a, b) => b[0].checkin.localeCompare(a[0].checkin) || zkbRoomIdx(a[0].room) - zkbRoomIdx(b[0].room));
       const trash = zkbAll.filter(r => r.deleted).sort((a, b) => (b.deletedAt || '').localeCompare(a.deletedAt || ''));
 
-      let h = `<h2>预订台账</h2><p class="lede">一单可以包含多间房；收款按整单记，不会重复计算。</p>
+      let h = `<p class="lede">一单可以包含多间房；收款按整单记，不会重复计算。</p>
         <div class="filters"><input id="zkb-fq" placeholder="搜称呼、电话、房间、订单号、备注" value="${zkbEsc(zkbFilt.q)}" aria-label="搜索">
         <select id="zkb-fs" aria-label="状态"><option value="">全部状态</option>${ZKB_STATUSES.map(s => `<option value="${s}"${zkbFilt.status === s ? ' selected' : ''}>${zkbStl(s)}</option>`).join('')}</select>
         <select id="zkb-fc" aria-label="渠道"><option value="">全部渠道</option>${ZKB_CHANNELS.map(s => `<option${zkbFilt.channel === s ? ' selected' : ''}>${s}</option>`).join('')}</select>
@@ -3671,7 +3706,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
     function zkbViewMore() {
       const l = zkbLastBackup();
       const trash = zkbAll.filter(r => r.deleted).length;
-      return `<h2>更多</h2><div class="list menu">
+      return `<div class="list menu">
         <button type="button" class="row mrow" data-zkb-more="stats"><div class="main"><div class="t">经营概览</div><div class="m">本月间夜、住宿房费、各房表现、预订渠道</div></div><span class="chev">›</span></button>
         <button type="button" class="row mrow" data-zkb-more="backup"><div class="main"><div class="t">备份与导出</div><div class="m">${l ? '上次备份 ' + zkbCn(l.slice(0, 10)) : '还没有备份过'} · 对账表 · 回收站${trash ? ' ' + trash + ' 条' : ''}</div></div><span class="chev">›</span></button>
       </div><p class="note">所有登记同步驱动「经营看板」与「财务收支与利润表」，同时支持右上角开启 Supabase 多手机云端同步。</p>`;
