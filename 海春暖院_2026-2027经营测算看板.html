@@ -325,6 +325,7 @@
 
     @media print {
       #sidebar, #mobileHeader, #mobileBottomNav, #mobileBackdrop, #moreMenuPanel, #moreMenuBtnDesktop, #moreMenuBtnMobile,
+      #cloudBadgeDesktop, #cloudBadgeMobile, #cloudModal, #cloudConflictModal,
       #cat-filters, #mx-rev-filters, .sb-preset, #addItemBtn, #addFixedBtn, #mx-reset-btn, #sb-sync-btn,
       #sb-goto-fixed-btn, #lv-delta-reset, #lv-add-day, #lv-add-zero, #lv-load-sample, #lv-clear-month,
       #exp-add-btn, #exp-clear-month, #exp-cat-filters, #exp-scope-m, #exp-scope-y, #cost-sub-nav, .guide-jump { display: none !important; }
@@ -351,6 +352,9 @@
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
+      <button id="cloudBadgeMobile" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium rounded-full border border-[var(--border)]/80 bg-[var(--card)] text-[var(--muted-foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+        <span class="status-dot bg-slate-400"></span><span>本地模式</span>
+      </button>
       <button id="moreMenuBtnMobile" type="button" class="px-3 py-1.5 text-xs font-medium rounded-full border border-[var(--border)]/80 bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
         更多 ▾
       </button>
@@ -380,7 +384,12 @@
   </nav>
 
   <!-- 全局共享右上角「更多」下拉菜单 -->
-  <div id="moreMenuPanel" class="hidden fixed top-14 right-3.5 lg:top-16 lg:right-8 z-50 w-44 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg py-1.5 text-xs">
+  <div id="moreMenuPanel" class="hidden fixed top-14 right-3.5 lg:top-16 lg:right-8 z-50 w-48 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg py-1.5 text-xs">
+    <button id="cloudMenuBtn" type="button" class="w-full px-3.5 py-2 text-left hover:bg-[var(--secondary)] text-[var(--foreground)] flex items-center justify-between cursor-pointer">
+      <span>云端多端同步设置</span>
+      <span class="text-[10px] text-[var(--muted-foreground)]">Supabase</span>
+    </button>
+    <div class="my-1 border-t border-[var(--border)]"></div>
     <button id="exportBtn" type="button" class="w-full px-3.5 py-2 text-left hover:bg-[var(--secondary)] text-[var(--foreground)] flex items-center justify-between cursor-pointer">
       <span>导出配置 (JSON)</span>
     </button>
@@ -397,10 +406,85 @@
     </button>
   </div>
 
+  <!-- Supabase 云端多端同步 & 口令解锁弹窗 -->
+  <div id="cloudModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-xl p-5 space-y-4 text-xs">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="text-sm font-semibold text-[var(--foreground)]">云端多端同步（Supabase）</h3>
+          <p class="text-[11px] text-[var(--muted-foreground)] mt-0.5">多台手机与电脑实时共享同一份账本，口令在云端服务端加密校验</p>
+        </div>
+        <button id="cloudModalClose" type="button" class="p-1 rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- 当前连接状态条 -->
+      <div id="cloudModalStatus" class="px-3.5 py-2.5 rounded-xl bg-[var(--background)] text-[var(--muted-foreground)] leading-relaxed">
+        当前为本地离线模式，修改仅保存在本机浏览器。
+      </div>
+
+      <!-- 表单字段 -->
+      <div class="space-y-2.5">
+        <div id="cloudCredFields" class="space-y-2.5">
+          <label class="flex flex-col gap-1">
+            <span class="text-[11px] text-[var(--muted-foreground)]">Supabase Project URL</span>
+            <input id="cloud-url" type="text" placeholder="https://xxxx.supabase.co" class="w-full h-9 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-[11px] text-[var(--muted-foreground)]">Supabase Publishable / Anon Key</span>
+            <input id="cloud-key" type="text" placeholder="sb_publishable_... 或 eyJ..." class="w-full h-9 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+          </label>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="text-[11px] text-[var(--muted-foreground)]">店长访问口令（必填，服务端 SHA-256 校验）</span>
+          <input id="cloud-pass" type="password" placeholder="输入访问口令解锁云端账本" class="w-full h-9 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="text-[11px] text-[var(--muted-foreground)]">本机设备名称（方便查看哪台手机最后改账）</span>
+          <input id="cloud-dev" type="text" placeholder="如：老板手机 / 店长iPhone / 前台电脑" class="w-full h-9 px-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+        </label>
+      </div>
+
+      <div id="cloudModalErr" class="hidden px-3 py-2 rounded-xl bg-[var(--error)]/10 text-[var(--error)] font-medium"></div>
+
+      <!-- 操作按钮组 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div class="flex items-center gap-1.5">
+          <button id="cloudPullNowBtn" type="button" class="hidden btn-ghost rounded-full">立即拉取最新</button>
+          <button id="cloudPushNowBtn" type="button" class="hidden btn-ghost rounded-full">强制上传本机</button>
+          <button id="cloudLockBtn" type="button" class="hidden btn-ghost-danger rounded-full">锁定退出</button>
+        </div>
+        <button id="cloudConnectBtn" type="button" class="h-9 px-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer ml-auto">连接并同步</button>
+      </div>
+
+      <!-- 快捷分享其他手机（不带口令） -->
+      <div id="cloudShareBox" class="hidden pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2">
+        <span class="text-[11px] text-[var(--muted-foreground)]">发给其他手机打开，只需输口令即可直连</span>
+        <button id="cloudCopyLinkBtn" type="button" class="px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--foreground)] font-medium hover:opacity-85 cursor-pointer shrink-0">复制连接链接</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 云端版本冲突确认弹窗（防止两部手机同时记账互相覆盖） -->
+  <div id="cloudConflictModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-xl p-5 space-y-3.5 text-xs">
+      <div class="flex items-center gap-2 text-[var(--warning)] font-semibold text-sm">
+        <span class="status-dot bg-[var(--warning)]"></span>
+        <span>检测到另一台设备刚更新了账本</span>
+      </div>
+      <p id="cloudConflictMsg" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+      <div class="flex flex-col gap-2 pt-1">
+        <button id="cloudUseRemoteBtn" type="button" class="w-full h-9 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">拉取云端最新数据（推荐）</button>
+        <button id="cloudForceLocalBtn" type="button" class="w-full h-9 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-medium hover:bg-[var(--secondary)] cursor-pointer">以本机为准覆盖云端</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 移动端抽屉遮罩 -->
   <div id="mobileBackdrop" class="hidden fixed inset-0 z-30 bg-black/30 backdrop-blur-[1px] lg:hidden"></div>
 
-  <div class="w-full flex flex-col lg:flex-row overflow-x-hidden">
+  <div class="w-full flex flex-col lg:flex-row overflow-x-clip">
     <!-- 左侧固定侧边栏 -->
     <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-60 -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:self-start lg:h-screen bg-[var(--card)] border-r border-[var(--border)] flex flex-col justify-between transition-transform duration-200 shrink-0">
       <div class="overflow-y-auto flex-1">
@@ -472,7 +556,7 @@
       <!-- 侧边栏底部精简状态提示 -->
       <div class="px-4 py-3 border-t border-[var(--border)] bg-[var(--card)]">
         <div class="text-[11px] text-[var(--muted-foreground)]">东极岛 · 庙子湖 · 6 间客房</div>
-        <div class="text-[11px] text-[var(--muted-foreground)]/80 mt-0.5">所有修改自动保存至本机</div>
+        <div id="sidebarSyncHint" class="text-[11px] text-[var(--muted-foreground)]/80 mt-0.5">所有修改自动保存至本机</div>
       </div>
     </aside>
 
@@ -485,8 +569,11 @@
             <h1 id="pageTitle" class="text-xl sm:text-2xl font-semibold tracking-tight">每日经营与调价</h1>
             <p id="pageSubtitle" class="text-xs text-[var(--muted-foreground)]/80 mt-1">逐日录入营收与售出间数，自动触发智能预警与动态调价测算</p>
           </div>
-          <div class="hidden lg:flex items-center gap-3 shrink-0">
+          <div class="hidden lg:flex items-center gap-2.5 shrink-0">
             <span class="text-xs text-[var(--muted-foreground)]/80">东极岛 · 庙子湖 · 6 间客房</span>
+            <button id="cloudBadgeDesktop" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full border border-[var(--border)]/80 bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--muted-foreground)] cursor-pointer">
+              <span class="status-dot bg-slate-400"></span><span>本地模式</span>
+            </button>
             <button id="moreMenuBtnDesktop" type="button" class="px-3.5 py-1.5 text-xs font-medium rounded-full border border-[var(--border)]/80 bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)] cursor-pointer">
               更多 ▾
             </button>
@@ -4252,36 +4339,379 @@
     document.querySelectorAll(".guide-jump").forEach(b => (b.onclick = () => { setTab(b.dataset.goto); window.scrollTo({ top: 0, behavior: "smooth" }); }));
 
     const STORAGE_KEY = "haichun_dashboard_v7";
+    const CLOUD_CFG_KEY = "haichun_cloud_cfg_v1";
+    // 建好 Supabase 项目后，将 Project URL 与 Publishable/Anon Key 填入此处，
+    // 其他手机打开网址后无需任何配置，只需输入口令即可直接联网同步！
+    const PRESET_CLOUD = { url: "", anonKey: "" };
+
+    function buildStatePayload() {
+      return {
+        state, items, b27State, b27Fixed, seasons, sbMonths, sbFixed, sbFixedLinked, sbDepr,
+        mxRevsW, mxAdrs, liveState, expenseLogs, expMonth, activeTab
+      };
+    }
+
+    function applyStatePayload(saved) {
+      if (!saved || typeof saved !== "object") return false;
+      if (saved.state) state = { ...state, ...saved.state };
+      if (Array.isArray(saved.items)) items = saved.items;
+      if (saved.b27State) b27State = { ...b27State, ...saved.b27State };
+      if (Array.isArray(saved.b27Fixed)) b27Fixed = saved.b27Fixed;
+      if (Array.isArray(saved.seasons)) seasons = saved.seasons;
+      if (Array.isArray(saved.sbMonths) && saved.sbMonths.length === 12) sbMonths = saved.sbMonths;
+      if (typeof saved.sbFixed === "number") sbFixed = saved.sbFixed;
+      if (typeof saved.sbFixedLinked === "boolean") sbFixedLinked = saved.sbFixedLinked;
+      if (typeof saved.sbDepr === "number") sbDepr = saved.sbDepr;
+      if (Array.isArray(saved.mxRevsW)) mxRevsW = saved.mxRevsW;
+      if (Array.isArray(saved.mxAdrs)) mxAdrs = saved.mxAdrs;
+      if (saved.liveState) liveState = { ...liveState, ...saved.liveState };
+      if (Array.isArray(saved.expenseLogs)) expenseLogs = saved.expenseLogs.map((r, i) => normalizeExpenseLog(r, i + 1)).filter(Boolean);
+      if (typeof saved.expMonth === "number") expMonth = saved.expMonth;
+      document.getElementById("b27-rev").value = b27State.rev;
+      document.getElementById("b27-adr").value = b27State.adr;
+      document.getElementById("sb-fixed").value = sbFixed;
+      document.getElementById("sb-depr").value = sbDepr;
+      return true;
+    }
+
+    // ---------- Supabase 云端同步引擎（服务端口令校验 + 乐观锁防冲突 + 离线兜底） ----------
+    let cloudCfg = { url: "", anonKey: "", passcode: "", device: "", version: null, lastSyncAt: "" };
+    let cloudState = { status: "local", busy: false, dirty: false, timer: null, conflictData: null, applyingRemote: false };
+
+    function loadCloudCfg() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || "null");
+        if (raw && typeof raw === "object") cloudCfg = { ...cloudCfg, ...raw };
+      } catch (e) {}
+      // 支持通过网址参数免填 URL 和 Key（口令绝不通过 URL 传递）
+      try {
+        const sp = new URLSearchParams(window.location.search);
+        const qUrl = sp.get("sb_url"), qKey = sp.get("sb_key");
+        if (qUrl && qKey) {
+          cloudCfg.url = qUrl.trim().replace(/\/+$/, "");
+          cloudCfg.anonKey = qKey.trim();
+          saveCloudCfg();
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+          }
+        }
+      } catch (e) {}
+      if (!cloudCfg.url && PRESET_CLOUD.url) cloudCfg.url = PRESET_CLOUD.url.trim().replace(/\/+$/, "");
+      if (!cloudCfg.anonKey && PRESET_CLOUD.anonKey) cloudCfg.anonKey = PRESET_CLOUD.anonKey.trim();
+      if (!cloudCfg.device) {
+        const ua = navigator.userAgent || "";
+        cloudCfg.device = /iPhone|iPad/i.test(ua) ? "苹果手机" : (/Android/i.test(ua) ? "安卓手机" : "电脑端");
+      }
+    }
+    function saveCloudCfg() {
+      try { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg)); } catch (e) {}
+    }
+    function hasCloudEndpoint() { return Boolean(cloudCfg.url && cloudCfg.anonKey); }
+    function isCloudReady() { return Boolean(hasCloudEndpoint() && cloudCfg.passcode); }
+    function fmtSyncTime(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return "";
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}:${String(d.getSeconds()).padStart(2, "0")}`;
+    }
+
+    function updateCloudUI() {
+      const bDesk = document.getElementById("cloudBadgeDesktop");
+      const bMob = document.getElementById("cloudBadgeMobile");
+      const hint = document.getElementById("sidebarSyncHint");
+      let dot = "bg-slate-400", text = "本地模式", mobText = "本地", cls = "text-[var(--muted-foreground)]", sideTxt = "所有修改自动保存至本机";
+      if (cloudState.status === "syncing") {
+        dot = "bg-indigo-500 animate-pulse"; text = "同步中..."; mobText = "同步中"; cls = "text-indigo-600"; sideTxt = "正在与云端同步...";
+      } else if (cloudState.status === "synced") {
+        const t = fmtSyncTime(cloudCfg.lastSyncAt);
+        dot = "bg-[var(--success)]"; text = t ? `云端已同步 · ${t}` : "云端已同步"; mobText = "已同步"; cls = "text-[var(--success)]";
+        sideTxt = t ? `云端已同步（${t}）` : "云端多端实时同步中";
+      } else if (cloudState.status === "dirty") {
+        dot = "bg-[var(--warning)]"; text = "待上传云端"; mobText = "待同步"; cls = "text-[var(--warning)]"; sideTxt = "本地已保存，等待联网同步";
+      } else if (cloudState.status === "error") {
+        dot = "bg-[var(--error)]"; text = "同步异常（点重试）"; mobText = "离线"; cls = "text-[var(--error)]"; sideTxt = "网络异常，修改已暂存本机";
+      } else if (hasCloudEndpoint() && !cloudCfg.passcode) {
+        dot = "bg-[var(--warning)]"; text = "输入口令解锁云端"; mobText = "解锁云端"; cls = "text-[var(--warning)]"; sideTxt = "点击右上角输口令同步云端";
+      }
+      if (bDesk) {
+        bDesk.className = `inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full border border-[var(--border)]/80 bg-[var(--card)] hover:bg-[var(--secondary)] cursor-pointer ${cls}`;
+        bDesk.innerHTML = `<span class="status-dot ${dot}"></span><span>${text}</span>`;
+      }
+      if (bMob) {
+        bMob.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium rounded-full border border-[var(--border)]/80 bg-[var(--card)] hover:bg-[var(--secondary)] cursor-pointer ${cls}`;
+        bMob.innerHTML = `<span class="status-dot ${dot}"></span><span>${mobText}</span>`;
+      }
+      if (hint) hint.textContent = sideTxt;
+    }
+
+    async function callSupabaseRpc(fnName, body) {
+      const url = `${cloudCfg.url.replace(/\/+$/, "")}/rest/v1/rpc/${fnName}`;
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": cloudCfg.anonKey,
+          "Authorization": `Bearer ${cloudCfg.anonKey}`,
+        },
+        body: JSON.stringify(body),
+      });
+      if (!resp.ok) {
+        const errTxt = await resp.text().catch(() => "");
+        throw new Error(`HTTP ${resp.status}${errTxt ? ": " + errTxt.slice(0, 120) : ""}`);
+      }
+      return resp.json();
+    }
+
+    async function cloudPull(silent = false) {
+      if (!isCloudReady() || cloudState.busy) return false;
+      cloudState.busy = true;
+      cloudState.status = "syncing";
+      updateCloudUI();
+      try {
+        const res = await callSupabaseRpc("haichun_pull", { p_passcode: cloudCfg.passcode });
+        if (!res || !res.ok) {
+          if (res && res.error === "INVALID_PASSCODE") {
+            cloudCfg.passcode = "";
+            saveCloudCfg();
+            cloudState.status = "locked";
+            updateCloudUI();
+            if (!silent) showCloudModal("访问口令不正确，请重新输入。");
+            return false;
+          }
+          throw new Error((res && res.error) || "云端返回异常");
+        }
+        const remoteVer = Number(res.version) || 0;
+        const remotePayload = res.payload;
+        const hasRemoteData = remotePayload && typeof remotePayload === "object" && Object.keys(remotePayload).length > 0;
+        if (remoteVer === 0 || !hasRemoteData) {
+          // 云端尚为空，自动把当前本机账本推上云端初始化
+          cloudCfg.version = remoteVer;
+          cloudState.busy = false;
+          return await cloudPush(true);
+        }
+        cloudCfg.version = remoteVer;
+        cloudCfg.lastSyncAt = res.updated_at || new Date().toISOString();
+        saveCloudCfg();
+        cloudState.applyingRemote = true;
+        applyStatePayload(remotePayload);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(buildStatePayload())); } catch (e) {}
+        syncInputs();
+        syncExpCatOptions();
+        _origRenderAll(false);
+        cloudState.applyingRemote = false;
+        cloudState.dirty = false;
+        cloudState.status = "synced";
+        updateCloudUI();
+        return true;
+      } catch (err) {
+        cloudState.applyingRemote = false;
+        cloudState.status = "error";
+        updateCloudUI();
+        if (!silent) showCloudModal(`拉取云端失败：${err.message || "请检查网络或配置"}`);
+        return false;
+      } finally {
+        cloudState.busy = false;
+      }
+    }
+
+    async function cloudPush(force = false) {
+      if (!isCloudReady()) return false;
+      if (cloudState.busy) { cloudState.dirty = true; return false; }
+      cloudState.busy = true;
+      cloudState.status = "syncing";
+      updateCloudUI();
+      try {
+        const payload = buildStatePayload();
+        const res = await callSupabaseRpc("haichun_push", {
+          p_passcode: cloudCfg.passcode,
+          p_payload: payload,
+          p_expected_version: force ? null : cloudCfg.version,
+          p_device: cloudCfg.device || "",
+          p_force: Boolean(force),
+        });
+        if (!res) throw new Error("空响应");
+        if (res.conflict) {
+          cloudState.conflictData = res;
+          cloudState.status = "dirty";
+          updateCloudUI();
+          const t = fmtSyncTime(res.updated_at) || "刚才";
+          const by = res.updated_by ? `「${res.updated_by}」` : "另一台设备";
+          document.getElementById("cloudConflictMsg").textContent = `${by} 在 ${t} 提交了更新的版本（v${res.version}）。为避免覆盖彼此的记账，请选择保留哪一份数据：`;
+          document.getElementById("cloudConflictModal").classList.remove("hidden");
+          return false;
+        }
+        if (!res.ok) {
+          if (res.error === "INVALID_PASSCODE") {
+            cloudCfg.passcode = "";
+            saveCloudCfg();
+            cloudState.status = "locked";
+            updateCloudUI();
+            showCloudModal("云端口令已变更或失效，请重新输入新口令。");
+            return false;
+          }
+          throw new Error(res.error || "保存失败");
+        }
+        cloudCfg.version = Number(res.version) || (Number(cloudCfg.version) || 0) + 1;
+        cloudCfg.lastSyncAt = res.updated_at || new Date().toISOString();
+        saveCloudCfg();
+        cloudState.dirty = false;
+        cloudState.status = "synced";
+        updateCloudUI();
+        return true;
+      } catch (err) {
+        cloudState.dirty = true;
+        cloudState.status = "error";
+        updateCloudUI();
+        return false;
+      } finally {
+        cloudState.busy = false;
+      }
+    }
+
+    function scheduleCloudPush() {
+      if (!isCloudReady() || cloudState.applyingRemote) return;
+      cloudState.dirty = true;
+      if (cloudState.status !== "syncing") {
+        cloudState.status = "dirty";
+        updateCloudUI();
+      }
+      clearTimeout(cloudState.timer);
+      cloudState.timer = setTimeout(() => { cloudPush(false); }, 1200);
+    }
+
+    function showCloudModal(errMsg = "") {
+      const modal = document.getElementById("cloudModal");
+      const hasPreset = Boolean(PRESET_CLOUD.url && PRESET_CLOUD.anonKey);
+      document.getElementById("cloud-url").value = cloudCfg.url || "";
+      document.getElementById("cloud-key").value = cloudCfg.anonKey || "";
+      document.getElementById("cloud-pass").value = cloudCfg.passcode || "";
+      document.getElementById("cloud-dev").value = cloudCfg.device || "";
+      document.getElementById("cloudCredFields").classList.toggle("hidden", hasPreset);
+      const errEl = document.getElementById("cloudModalErr");
+      if (errMsg) { errEl.textContent = errMsg; errEl.classList.remove("hidden"); }
+      else { errEl.classList.add("hidden"); }
+      const stEl = document.getElementById("cloudModalStatus");
+      const ready = isCloudReady();
+      document.getElementById("cloudPullNowBtn").classList.toggle("hidden", !ready);
+      document.getElementById("cloudPushNowBtn").classList.toggle("hidden", !ready);
+      document.getElementById("cloudLockBtn").classList.toggle("hidden", !ready);
+      document.getElementById("cloudShareBox").classList.toggle("hidden", !hasCloudEndpoint());
+      if (ready && cloudState.status === "synced") {
+        stEl.textContent = `已连接云端账本（版本 v${cloudCfg.version || 1} · 最近同步 ${fmtSyncTime(cloudCfg.lastSyncAt) || "刚刚"}）。所有修改自动同步至其他手机。`;
+      } else if (hasCloudEndpoint()) {
+        stEl.textContent = "已识别海春暖院云端地址，请输入店长访问口令解锁并同步最新账本。";
+      } else {
+        stEl.textContent = "当前为本机离线模式。填入你的 Supabase Project URL、Publishable Key 与访问口令，即可开启多手机实时同步。";
+      }
+      modal.classList.remove("hidden");
+    }
+    function closeCloudModal() { document.getElementById("cloudModal").classList.add("hidden"); }
+
+    document.getElementById("cloudBadgeDesktop").onclick = () => showCloudModal();
+    document.getElementById("cloudBadgeMobile").onclick = () => showCloudModal();
+    document.getElementById("cloudMenuBtn").onclick = () => { closeMoreMenu(); showCloudModal(); };
+    document.getElementById("cloudModalClose").onclick = closeCloudModal;
+    document.getElementById("cloudModal").addEventListener("click", e => { if (e.target.id === "cloudModal") closeCloudModal(); });
+    document.getElementById("cloudConnectBtn").onclick = async () => {
+      const url = (document.getElementById("cloud-url").value || PRESET_CLOUD.url || "").trim().replace(/\/+$/, "");
+      const key = (document.getElementById("cloud-key").value || PRESET_CLOUD.anonKey || "").trim();
+      const pass = document.getElementById("cloud-pass").value.trim();
+      const dev = document.getElementById("cloud-dev").value.trim();
+      const errEl = document.getElementById("cloudModalErr");
+      if (!url || !key) { errEl.textContent = "请先填写 Supabase Project URL 和 Publishable/Anon Key。"; errEl.classList.remove("hidden"); return; }
+      if (!pass) { errEl.textContent = "请输入访问口令。"; errEl.classList.remove("hidden"); return; }
+      errEl.classList.add("hidden");
+      cloudCfg.url = url;
+      cloudCfg.anonKey = key;
+      cloudCfg.passcode = pass;
+      cloudCfg.device = dev || cloudCfg.device;
+      saveCloudCfg();
+      const btn = document.getElementById("cloudConnectBtn");
+      btn.textContent = "验证并同步中...";
+      btn.disabled = true;
+      const ok = await cloudPull(false);
+      btn.textContent = "连接并同步";
+      btn.disabled = false;
+      if (ok) closeCloudModal();
+    };
+    document.getElementById("cloudPullNowBtn").onclick = async () => {
+      const ok = await cloudPull(false);
+      if (ok) closeCloudModal();
+    };
+    document.getElementById("cloudPushNowBtn").onclick = async () => {
+      const ok = await cloudPush(true);
+      if (ok) closeCloudModal();
+    };
+    document.getElementById("cloudLockBtn").onclick = () => {
+      cloudCfg.passcode = "";
+      cloudCfg.version = null;
+      saveCloudCfg();
+      cloudState.status = hasCloudEndpoint() ? "locked" : "local";
+      updateCloudUI();
+      closeCloudModal();
+    };
+    document.getElementById("cloudCopyLinkBtn").onclick = async () => {
+      if (!hasCloudEndpoint()) return;
+      const base = `${window.location.origin}${window.location.pathname}`;
+      const shareUrl = (PRESET_CLOUD.url && PRESET_CLOUD.anonKey)
+        ? base
+        : `${base}?sb_url=${encodeURIComponent(cloudCfg.url)}&sb_key=${encodeURIComponent(cloudCfg.anonKey)}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        const btn = document.getElementById("cloudCopyLinkBtn");
+        btn.textContent = "已复制链接";
+        setTimeout(() => (btn.textContent = "复制连接链接"), 2000);
+      } catch (e) {
+        prompt("复制下方链接发给其他手机（对方打开后只需输口令）：", shareUrl);
+      }
+    };
+    document.getElementById("cloudUseRemoteBtn").onclick = () => {
+      const c = cloudState.conflictData;
+      if (c && c.payload) {
+        cloudCfg.version = Number(c.version) || cloudCfg.version;
+        cloudCfg.lastSyncAt = c.updated_at || new Date().toISOString();
+        saveCloudCfg();
+        cloudState.applyingRemote = true;
+        applyStatePayload(c.payload);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(buildStatePayload())); } catch (e) {}
+        syncInputs();
+        syncExpCatOptions();
+        _origRenderAll(false);
+        cloudState.applyingRemote = false;
+        cloudState.dirty = false;
+        cloudState.status = "synced";
+        updateCloudUI();
+      }
+      document.getElementById("cloudConflictModal").classList.add("hidden");
+    };
+    document.getElementById("cloudForceLocalBtn").onclick = async () => {
+      document.getElementById("cloudConflictModal").classList.add("hidden");
+      await cloudPush(true);
+    };
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && isCloudReady() && !cloudState.dirty && !cloudState.busy) {
+        cloudPull(true);
+      }
+    });
+    window.addEventListener("online", () => {
+      if (isCloudReady()) {
+        if (cloudState.dirty) cloudPush(false);
+        else cloudPull(true);
+      }
+    });
+
     function saveAllState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          state, items, b27State, b27Fixed, seasons, sbMonths, sbFixed, sbFixedLinked, sbDepr, mxRevsW, mxAdrs, liveState, expenseLogs, expMonth, activeTab
-        }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(buildStatePayload()));
       } catch (e) {}
+      scheduleCloudPush();
     }
     try {
       const rawSaved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("haichun_dashboard_v6");
       const saved = JSON.parse(rawSaved || "null");
       if (saved) {
-        if (saved.state) state = { ...state, ...saved.state };
-        if (Array.isArray(saved.items)) items = saved.items;
-        if (saved.b27State) b27State = { ...b27State, ...saved.b27State };
-        if (Array.isArray(saved.b27Fixed)) b27Fixed = saved.b27Fixed;
-        if (Array.isArray(saved.seasons)) seasons = saved.seasons;
-        if (Array.isArray(saved.sbMonths) && saved.sbMonths.length === 12) sbMonths = saved.sbMonths;
-        if (typeof saved.sbFixed === "number") sbFixed = saved.sbFixed;
-        if (typeof saved.sbFixedLinked === "boolean") sbFixedLinked = saved.sbFixedLinked;
-        if (typeof saved.sbDepr === "number") sbDepr = saved.sbDepr;
-        if (Array.isArray(saved.mxRevsW)) mxRevsW = saved.mxRevsW;
-        if (Array.isArray(saved.mxAdrs)) mxAdrs = saved.mxAdrs;
-        if (saved.liveState) liveState = { ...liveState, ...saved.liveState };
-        if (Array.isArray(saved.expenseLogs)) expenseLogs = saved.expenseLogs.map((r, i) => normalizeExpenseLog(r, i + 1)).filter(Boolean);
-        if (typeof saved.expMonth === "number") expMonth = saved.expMonth;
+        applyStatePayload(saved);
         if (saved.activeTab && VALID_TABS.includes(saved.activeTab)) activeTab = saved.activeTab;
-        document.getElementById("b27-rev").value = b27State.rev;
-        document.getElementById("b27-adr").value = b27State.adr;
-        document.getElementById("sb-fixed").value = sbFixed;
-        document.getElementById("sb-depr").value = sbDepr;
       }
       const lastT = localStorage.getItem("haichun_last_tab");
       if (lastT && VALID_TABS.includes(lastT)) activeTab = lastT;
@@ -4297,12 +4727,19 @@
       _origReset();
     };
 
+    loadCloudCfg();
     syncInputs();
     syncExpCatOptions();
     setCostSubTab("var");
     setTab(activeTab);
-    renderAll();
+    _origRenderAll();
     renderCtrip();
+    updateCloudUI();
+    if (isCloudReady()) {
+      cloudPull(true);
+    } else if (hasCloudEndpoint()) {
+      showCloudModal();
+    }
   </script>
 </body>
 </html>
