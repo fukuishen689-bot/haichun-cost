@@ -4,9 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>海春暖院｜经营财务看板</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta name="theme-color" content="#F7F5F0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="海春暖院" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
-        :root {
+            :root {
       --background: #F7F5F0;
       --card: #FFFFFF;
       --sidebar-bg: #FCFBF9;
@@ -1156,6 +1163,11 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
 
   <!-- 全局共享右上角「更多」下拉菜单 -->
   <div id="moreMenuPanel" class="hidden fixed top-14 right-3.5 lg:top-16 lg:right-8 z-50 w-52 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg py-1.5 text-xs">
+    <button id="pwaInstallBtn" type="button" class="w-full px-3.5 py-2 text-left hover:bg-[var(--secondary)] text-[var(--foreground)] font-medium flex items-center justify-between cursor-pointer">
+      <span>安装到桌面 (App)</span>
+      <span id="pwaInstallTag" class="text-[10px] text-[var(--success)]">独立应用</span>
+    </button>
+    <div id="pwaInstallSep" class="my-1 border-t border-[var(--border)]"></div>
     <button id="cloudMenuBtn" type="button" class="w-full px-3.5 py-2 text-left hover:bg-[var(--secondary)] text-[var(--foreground)] flex items-center justify-between cursor-pointer">
       <span>云端多端同步设置</span>
       <span class="text-[10px] text-[var(--muted-foreground)]">Supabase</span>
@@ -8085,6 +8097,75 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
     } else if (hasCloudEndpoint()) {
       showCloudModal();
     }
+
+    // ==================== PWA 独立应用注册与桌面安装引导 ====================
+    (function initPWA() {
+      const btn = document.getElementById("pwaInstallBtn");
+      const sep = document.getElementById("pwaInstallSep");
+      const tag = document.getElementById("pwaInstallTag");
+      let deferredPrompt = null;
+
+      function isStandaloneMode() {
+        return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
+          || window.navigator.standalone === true;
+      }
+
+      function hideInstallEntry() {
+        if (btn) btn.classList.add("hidden");
+        if (sep) sep.classList.add("hidden");
+      }
+
+      if (isStandaloneMode()) {
+        hideInstallEntry();
+      } else if (window.matchMedia) {
+        const mq = window.matchMedia("(display-mode: standalone)");
+        if (mq.addEventListener) {
+          mq.addEventListener("change", (e) => { if (e.matches) hideInstallEntry(); });
+        }
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (tag) tag.textContent = "一键安装";
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredPrompt = null;
+        hideInstallEntry();
+      });
+
+      if (btn) {
+        btn.addEventListener("click", async () => {
+          closeMoreMenu();
+          if (deferredPrompt) {
+            try {
+              deferredPrompt.prompt();
+              const choice = await deferredPrompt.userChoice;
+              deferredPrompt = null;
+              if (choice && choice.outcome === "accepted") hideInstallEntry();
+            } catch (_) {}
+            return;
+          }
+          const ua = navigator.userAgent || "";
+          const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+          const isMacSafari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(ua) && /Macintosh/i.test(ua);
+          if (isIOS) {
+            alert("请点击浏览器底部「分享」按钮，选择「添加到主屏幕」即可像 App 一样全屏使用");
+          } else if (isMacSafari) {
+            alert("请点击浏览器顶部菜单栏「文件 → 添加到程序坞」，即可像独立 App 一样全屏使用");
+          } else {
+            alert("请点击浏览器地址栏右侧的安装图标，或在浏览器菜单中选择「安装应用 / 添加到主屏幕」即可独立全屏运行");
+          }
+        });
+      }
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+        });
+      }
+    })();
   </script>
 </body>
 </html>
