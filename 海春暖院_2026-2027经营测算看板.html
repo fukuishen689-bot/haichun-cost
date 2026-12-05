@@ -326,6 +326,7 @@
     @media print {
       #sidebar, #mobileHeader, #mobileBottomNav, #mobileBackdrop, #moreMenuPanel, #moreMenuBtnDesktop, #moreMenuBtnMobile,
       #cloudBadgeDesktop, #cloudBadgeMobile, #cloudModal, #cloudConflictModal,
+      #saveNowBtnDesktop, #saveNowBtnMobile, #saveToast,
       #cat-filters, #mx-rev-filters, .sb-preset, #addItemBtn, #addFixedBtn, #mx-reset-btn, #sb-sync-btn,
       #sb-goto-fixed-btn, #lv-delta-reset, #lv-add-day, #lv-add-zero, #lv-load-sample, #lv-clear-month,
       #exp-add-btn, #exp-clear-month, #exp-cat-filters, #exp-scope-m, #exp-scope-y, #cost-sub-nav, .guide-jump { display: none !important; }
@@ -352,6 +353,9 @@
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
+      <button id="saveNowBtnMobile" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+        <span>保存</span>
+      </button>
       <button id="cloudBadgeMobile" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium rounded-full border border-[var(--border)]/80 bg-[var(--card)] text-[var(--muted-foreground)] hover:bg-[var(--secondary)] cursor-pointer">
         <span class="status-dot bg-slate-400"></span><span>本地模式</span>
       </button>
@@ -481,6 +485,14 @@
     </div>
   </div>
 
+  <!-- 自动/手动保存轻提示（Toast） -->
+  <div id="saveToast" class="pointer-events-none fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all duration-200">
+    <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-900/92 text-white text-xs font-medium shadow-lg backdrop-blur">
+      <span class="status-dot bg-emerald-400"></span>
+      <span id="saveToastText">已自动保存</span>
+    </div>
+  </div>
+
   <!-- 移动端抽屉遮罩 -->
   <div id="mobileBackdrop" class="hidden fixed inset-0 z-30 bg-black/30 backdrop-blur-[1px] lg:hidden"></div>
 
@@ -569,8 +581,12 @@
             <h1 id="pageTitle" class="text-xl sm:text-2xl font-semibold tracking-tight">每日经营与调价</h1>
             <p id="pageSubtitle" class="text-xs text-[var(--muted-foreground)]/80 mt-1">逐日录入营收与售出间数，自动触发智能预警与动态调价测算</p>
           </div>
-          <div class="hidden lg:flex items-center gap-2.5 shrink-0">
-            <span class="text-xs text-[var(--muted-foreground)]/80">东极岛 · 庙子湖 · 6 间客房</span>
+          <div class="hidden lg:flex items-center gap-2 shrink-0">
+            <span class="text-xs text-[var(--muted-foreground)]/80 mr-1">东极岛 · 庙子湖 · 6 间客房</span>
+            <button id="saveNowBtnDesktop" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>保存</span>
+            </button>
             <button id="cloudBadgeDesktop" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full border border-[var(--border)]/80 bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--muted-foreground)] cursor-pointer">
               <span class="status-dot bg-slate-400"></span><span>本地模式</span>
             </button>
@@ -4662,11 +4678,82 @@
       }
     });
 
+    let _bootDone = false;
+    let _toastHideTimer = null, _toastThrottleTimer = null, _btnResetTimer = null;
+    function nowClockStr() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}:${String(d.getSeconds()).padStart(2, "0")}`;
+    }
+    function showSaveToast(msg) {
+      const el = document.getElementById("saveToast");
+      const txt = document.getElementById("saveToastText");
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.remove("opacity-0", "translate-y-2");
+      el.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(_toastHideTimer);
+      _toastHideTimer = setTimeout(() => {
+        el.classList.remove("opacity-100", "translate-y-0");
+        el.classList.add("opacity-0", "translate-y-2");
+      }, 1700);
+    }
+    function flashSaveButtons() {
+      const bd = document.getElementById("saveNowBtnDesktop");
+      const bm = document.getElementById("saveNowBtnMobile");
+      if (bd) {
+        bd.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-full bg-[var(--success)] text-white cursor-pointer";
+        bd.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>已保存</span>`;
+      }
+      if (bm) {
+        bm.className = "inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium rounded-full bg-[var(--success)] text-white cursor-pointer";
+        bm.innerHTML = `<span>已保存 ✓</span>`;
+      }
+      clearTimeout(_btnResetTimer);
+      _btnResetTimer = setTimeout(() => {
+        if (bd) {
+          bd.className = "inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer";
+          bd.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>保存</span>`;
+        }
+        if (bm) {
+          bm.className = "inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer";
+          bm.innerHTML = `<span>保存</span>`;
+        }
+      }, 1800);
+    }
+    async function manualSaveNow() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(buildStatePayload()));
+      } catch (e) {}
+      flashSaveButtons();
+      if (isCloudReady()) {
+        clearTimeout(cloudState.timer);
+        showSaveToast("已存本机，正在同步云端...");
+        const ok = await cloudPush(false);
+        if (ok) showSaveToast(`已保存并同步至云端 · ${nowClockStr()}`);
+      } else {
+        showSaveToast(`已保存至本机 · ${nowClockStr()}`);
+      }
+    }
+    document.getElementById("saveNowBtnDesktop").onclick = manualSaveNow;
+    document.getElementById("saveNowBtnMobile").onclick = manualSaveNow;
+    document.addEventListener("keydown", e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        manualSaveNow();
+      }
+    });
+
     function saveAllState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(buildStatePayload()));
       } catch (e) {}
       scheduleCloudPush();
+      if (_bootDone && !cloudState.applyingRemote) {
+        clearTimeout(_toastThrottleTimer);
+        _toastThrottleTimer = setTimeout(() => {
+          showSaveToast(`已自动保存 · ${nowClockStr()}`);
+        }, 350);
+      }
     }
     try {
       const rawSaved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("haichun_dashboard_v6");
@@ -4697,6 +4784,7 @@
     _origRenderAll();
     renderCtrip();
     updateCloudUI();
+    _bootDone = true;
     if (isCloudReady()) {
       cloudPull(true);
     } else if (hasCloudEndpoint()) {
