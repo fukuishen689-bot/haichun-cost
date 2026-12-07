@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-title" content="海春暖院" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
-                        :root {
+                            :root {
       --background: #F7F5F0;
       --card: #FFFFFF;
       --sidebar-bg: #FCFBF9;
@@ -1166,6 +1166,10 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
     <button id="pwaInstallBtn" type="button" class="w-full px-3.5 py-2 text-left hover:bg-[var(--secondary)] text-[var(--foreground)] font-medium flex items-center justify-between cursor-pointer">
       <span>安装到桌面 (App)</span>
       <span id="pwaInstallTag" class="text-[10px] text-[var(--success)]">独立应用</span>
+    </button>
+    <button id="pwaRefreshBtn" type="button" class="w-full px-3.5 py-2 text-left hover:bg-[var(--secondary)] text-[var(--foreground)] flex items-center justify-between cursor-pointer">
+      <span>检查更新 / 刷新应用</span>
+      <span class="text-[10px] text-[var(--muted-foreground)] num">v12.07</span>
     </button>
     <div id="pwaInstallSep" class="my-1 border-t border-[var(--border)]"></div>
     <button id="cloudMenuBtn" type="button" class="w-full px-3.5 py-2 text-left hover:bg-[var(--secondary)] text-[var(--foreground)] flex items-center justify-between cursor-pointer">
@@ -9082,7 +9086,6 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
 
       function hideInstallEntry() {
         if (btn) btn.classList.add("hidden");
-        if (sep) sep.classList.add("hidden");
       }
 
       if (isStandaloneMode()) {
@@ -9130,9 +9133,44 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
         });
       }
 
+      const refreshBtn = document.getElementById("pwaRefreshBtn");
+      if (refreshBtn) {
+        refreshBtn.addEventListener("click", async () => {
+          closeMoreMenu();
+          showSaveToast("正在拉取最新版本...");
+          try {
+            if ("caches" in window) {
+              const keys = await caches.keys();
+              await Promise.all(keys.map(k => caches.delete(k)));
+            }
+            if ("serviceWorker" in navigator) {
+              const regs = await navigator.serviceWorker.getRegistrations();
+              await Promise.all(regs.map(r => r.update().catch(() => {})));
+            }
+          } catch (_) {}
+          const base = `${location.origin}${location.pathname}`;
+          location.replace(`${base}?v=${Date.now()}`);
+        });
+      }
+
       if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+        let swReloading = false;
+        const hadController = Boolean(navigator.serviceWorker.controller);
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (hadController && !swReloading) {
+            swReloading = true;
+            window.location.reload();
+          }
+        });
         window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+          navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" })
+            .then((reg) => {
+              reg.update().catch(() => {});
+              document.addEventListener("visibilitychange", () => {
+                if (document.visibilityState === "visible") reg.update().catch(() => {});
+              });
+            })
+            .catch(() => {});
         });
       }
     })();

@@ -1,5 +1,5 @@
-/* 海春暖院 · 经营财务系统 PWA 离线缓存脚本（联网优先 Network-First + 离线兜底） */
-const CACHE_NAME = "haichun-cost-pwa-v2";
+/* 海春暖院 · 经营财务系统 PWA 离线缓存脚本（联网优先 Network-First + 跳过旧 HTTP 缓存 + 离线兜底） */
+const CACHE_NAME = "haichun-cost-pwa-v3";
 
 const CORE_ASSETS = [
   "./",
@@ -17,7 +17,15 @@ const EXTERNAL_ASSETS = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      await cache.addAll(CORE_ASSETS);
+      // 强制绕过浏览器旧 HTTP 缓存拉取最新壳资源
+      await Promise.all(
+        CORE_ASSETS.map(async (url) => {
+          try {
+            const res = await fetch(new Request(url, { cache: "reload" }));
+            if (res && res.ok) await cache.put(url, res);
+          } catch (_) {}
+        })
+      );
       // 外部 Tailwind 脚本采用尽力预缓存，避免偶发跨域或弱网阻塞安装
       await Promise.all(
         EXTERNAL_ASSETS.map(async (url) => {
@@ -58,9 +66,16 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // 页面导航与同域静态壳强制向服务器做 ETag 校验（跳过 GitHub Pages 10 分钟强缓存）
+  const isNav = req.mode === "navigate";
+  const sameOrigin = url.origin === self.location.origin;
+  const netReq = (isNav || (sameOrigin && (url.pathname.endsWith(".html") || url.pathname.endsWith("/") || url.pathname.endsWith("manifest.json"))))
+    ? new Request(req, { cache: "no-cache" })
+    : req;
+
   // 联网优先（Network-First）：有网时优先获取最新代码并刷新缓存；断网/弱网时回退本地缓存
   event.respondWith(
-    fetch(req)
+    fetch(netReq)
       .then((res) => {
         if (res && (res.ok || res.type === "opaque")) {
           const copy = res.clone();
@@ -69,7 +84,6 @@ self.addEventListener("fetch", (event) => {
         return res;
       })
       .catch(async () => {
-        const isNav = req.mode === "navigate";
         const cached = await caches.match(req, { ignoreSearch: isNav });
         if (cached) return cached;
         if (isNav) {
