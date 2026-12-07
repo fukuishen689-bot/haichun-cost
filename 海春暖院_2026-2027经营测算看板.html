@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-title" content="海春暖院" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
-                    :root {
+                        :root {
       --background: #F7F5F0;
       --card: #FFFFFF;
       --sidebar-bg: #FCFBF9;
@@ -3646,6 +3646,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
     const ZKB_BACKUP_DAYS = 7;
 
     const zkbEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const escHtml = zkbEsc;
     const zkbPad = n => String(n).padStart(2, '0');
     function zkbToday() { const d = new Date(); return d.getFullYear() + '-' + zkbPad(d.getMonth() + 1) + '-' + zkbPad(d.getDate()); }
     function zkbAddDays(s, n) { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + zkbPad(d.getMonth() + 1) + '-' + zkbPad(d.getDate()); }
@@ -7628,7 +7629,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       const prevYear = y - 1;
       const prevAggY = getYearRevenueFromBookings(prevYear);
       const prevLogsY = expenseLogs.filter(x => (Number(x.year) || CUR_YEAR) === prevYear);
-      const useCtrip26Fallback = (prevYear === 2026 && prevAggY.soldNights === 0 && prevLogsY.length === 0);
+      const useCtrip26Fallback = (prevYear === 2026 && prevAggY.soldNights < 10);
       const trendSeries = [];
       for (let mo = 1; mo <= 12; mo++) {
         const curMoAgg = yAgg.monthly[mo - 1];
