@@ -1,5 +1,5 @@
 /* 海春暖院 · 经营财务系统 PWA 离线缓存脚本（联网优先 Network-First + 离线兜底） */
-const CACHE_NAME = "haichun-cost-pwa-v1";
+const CACHE_NAME = "haichun-cost-pwa-v2";
 
 const CORE_ASSETS = [
   "./",

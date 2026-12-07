@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-title" content="海春暖院" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
-                :root {
+                    :root {
       --background: #F7F5F0;
       --card: #FFFFFF;
       --sidebar-bg: #FCFBF9;
@@ -343,7 +343,7 @@
       #zkb-editor, #zkb-sheet, #zkb-detail, #zkb-toast, #addBookingBtnDesktop, #addBookingBtnMobile,
       #saveNowBtnDesktop, #saveNowBtnMobile, #saveToast,
       #cat-filters, #mx-rev-filters, .sb-preset, #addItemBtn, #addFixedBtn, #mx-reset-btn, #sb-sync-btn,
-      #sb-goto-fixed-btn, #lv-delta-reset, #pricing-sub-nav, #plan-sub-nav,
+      #sb-goto-fixed-btn, #lv-delta-reset, #lv-comm-cfg-toggle, #lv-ch-scope-m, #lv-ch-scope-y, #usali-ar-goto-list, .sb-sl-btn, #pricing-sub-nav, #plan-sub-nav,
       #exp-add-btn, #exp-clear-month, #exp-cat-filters, #exp-scope-m, #exp-scope-y, #cost-sub-nav, .guide-jump { display: none !important; }
       body { background: #ffffff !important; }
       main { padding: 0 !important; max-width: 100% !important; }
@@ -1732,8 +1732,22 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
                 <input id="sb-depr" type="number" step="5000" value="0" class="num font-medium bg-[var(--card)] border border-[var(--border)] rounded-lg px-2 py-1 text-right" />
               </label>
             </div>
+            <!-- 人工成本拆分为固定底薪 + 季节性弹性人工（可选） -->
+            <div class="p-2.5 rounded-xl bg-[var(--background)] space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="text-[var(--muted-foreground)]">其中：季节性/旺季弹性人工(元/年)</span>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-sl="0" class="sb-sl-btn px-2 py-0.5 rounded-full text-[10.5px] border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] cursor-pointer">全固定 0</button>
+                  <button type="button" data-sl="36000" class="sb-sl-btn px-2 py-0.5 rounded-full text-[10.5px] border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] cursor-pointer">旺季弹性 3.6万</button>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="sb-seasonal-labor" type="number" min="0" step="2000" value="0" class="flex-1 h-8 num font-medium bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 text-right" />
+                <span id="sb-labor-hint" class="text-[11px] text-[var(--muted-foreground)] num shrink-0">刚性固定 ¥20.2万</span>
+              </div>
+            </div>
             <p class="text-[11px] text-[var(--muted-foreground)]">
-              提示：填入「年装修折旧」（总装修投入 ÷ 租期年数）即可看到含回本摊销的真实保本出租率与净利。
+              提示：填入「年装修折旧」可看含回本摊销的净利；从固定费用中拆出「季节性弹性人工」后，淡季/闭店月不再硬摊旺季提成与临时工，保本线与淡季盈亏更贴近真实。
             </p>
           </div>
         </div>
@@ -1961,7 +1975,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-semibold tracking-tight">分月目标拆解</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">按 6 间房计算；月均固定成本 = 全年固定费用 ÷ 12（含水电底耗），可直观看出哪些淡季月份适合闭店止血。</p>
+            <p id="sb-month-desc" class="text-xs text-[var(--muted-foreground)] mt-0.5">按 6 间房计算；月均固定成本 = 全年固定费用 ÷ 12（含水电底耗），可直观看出哪些淡季月份适合闭店止血。</p>
           </div>
         </div>
         <div class="overflow-x-auto">
@@ -1977,7 +1991,8 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
                 <th class="text-right py-2 px-2 font-medium">预计营收(元)</th>
                 <th class="text-right py-2 px-2 font-medium">当月变动成本</th>
                 <th class="text-right py-2 px-2 font-medium">当月毛利贡献</th>
-                <th class="text-right py-2 pl-2 font-medium">扣月均固定后盈亏</th>
+                <th class="text-right py-2 px-2 font-medium">当月固定+弹性</th>
+                <th class="text-right py-2 pl-2 font-medium">当月预计盈亏</th>
               </tr>
             </thead>
             <tbody id="sb-month-body"></tbody>
@@ -2381,7 +2396,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
             <div id="lv-act-mrate" class="text-xs text-slate-400 num mt-1.5">毛利率 0.0%</div>
           </div>
           <div class="hero-tile">
-            <div class="text-xs text-slate-400">本月预算目标</div>
+            <div id="lv-bud-tile-lbl" class="text-xs text-slate-400">本月预算目标</div>
             <div id="lv-bud-rev" class="kpi-num num mt-1.5 text-white">¥0</div>
             <div id="lv-bud-nights" class="text-xs text-slate-400 num mt-1.5">预算 0 间夜</div>
           </div>
@@ -2461,8 +2476,14 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
             <span id="lv-pace-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-[var(--secondary)]">计算中</span>
           </div>
 
+          <!-- 闭店月友好说明横幅（闭店月自动显示，替代无意义的 0% 预算进度条） -->
+          <div id="lv-closed-banner" class="hidden tint-amber p-4 space-y-1.5 text-xs">
+            <div class="font-semibold text-[var(--foreground)]">本月闭店 · 仅统计月度固定成本</div>
+            <p id="lv-closed-desc" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+          </div>
+
           <!-- 时间 vs 营收双进度条 -->
-          <div class="space-y-2.5 text-xs">
+          <div id="lv-pace-bars" class="space-y-2.5 text-xs">
             <div class="space-y-1.5">
               <div class="flex justify-between">
                 <span class="text-[var(--muted-foreground)]">时间进度</span>
@@ -2485,7 +2506,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
           </div>
 
           <!-- 剩余天数追赶指标（明账柔和浅彩语义块，无边框） -->
-          <div class="grid grid-cols-2 gap-2.5 text-xs pt-1">
+          <div id="lv-pace-grid" class="grid grid-cols-2 gap-2.5 text-xs pt-1">
             <div class="tint-slate p-3.5">
               <div class="text-[var(--muted-foreground)]">剩余可售间夜</div>
               <div id="lv-rem-avail" class="text-base font-semibold num mt-1">0 间夜</div>
@@ -2596,6 +2617,106 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
           </table>
         </div>
       </div>
+
+      <!-- 新增模块：渠道结构、直订率与佣金核算 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-sm font-semibold tracking-tight">渠道结构与直订率分析</h2>
+              <span id="lv-ch-comm-badge" class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[var(--secondary)] text-[var(--muted-foreground)]">自动扣佣中</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]/80 mt-0.5">自动汇总住客登记的直订与 OTA 渠道占比、佣金成本与到手 ADR（佣金比例可随时自定，全站联动）</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)]/80 cursor-pointer select-none">
+              <input id="lv-comm-toggle" type="checkbox" checked class="accent-[var(--primary)] cursor-pointer" />
+              <span>按渠道自动扣佣</span>
+            </label>
+            <div class="inline-flex p-0.5 rounded-full bg-[var(--secondary)]">
+              <button id="lv-ch-scope-m" type="button" class="px-2.5 py-1 rounded-full font-medium cursor-pointer">本月</button>
+              <button id="lv-ch-scope-y" type="button" class="px-2.5 py-1 rounded-full font-medium cursor-pointer">全年累计</button>
+            </div>
+            <button id="lv-comm-cfg-toggle" type="button" class="btn-ghost rounded-full">佣金设置 ▾</button>
+          </div>
+        </div>
+
+        <!-- 可折叠渠道佣金比例设置条 -->
+        <div id="lv-comm-cfg-box" class="hidden p-3.5 rounded-xl bg-[var(--background)] space-y-2.5 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-medium text-[var(--foreground)]">各 OTA 渠道佣金扣除比例（%）—— 若平时直接按到手底价录单，取消勾选上方「按渠道自动扣佣」即可</span>
+            <button id="lv-comm-reset" type="button" class="text-[11px] text-[var(--primary)] hover:underline cursor-pointer">恢复默认比例</button>
+          </div>
+          <div id="lv-comm-inputs" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+        </div>
+
+        <!-- 3 格渠道核心指标 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <div class="tint-emerald p-3.5">
+            <div class="text-emerald-800/80">直订间夜占比（直订率）</div>
+            <div id="lv-ch-direct-pct" class="text-lg font-bold num mt-1 text-[var(--success)]">0.0%</div>
+            <div id="lv-ch-direct-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5 num">直订 0 间夜 · ¥0</div>
+          </div>
+          <div class="tint-amber p-3.5">
+            <div class="text-amber-800/80">OTA 平台间夜占比</div>
+            <div id="lv-ch-ota-pct" class="text-lg font-bold num mt-1 text-[var(--foreground)]">0.0%</div>
+            <div id="lv-ch-ota-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5 num">OTA 0 间夜 · 到手 ¥0</div>
+          </div>
+          <div class="tint-rose p-3.5">
+            <div class="text-rose-800/80">渠道佣金成本</div>
+            <div id="lv-ch-comm-amt" class="text-lg font-bold num mt-1 text-[var(--error)]">¥0</div>
+            <div id="lv-ch-comm-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5 num">占毛房费 0.0% · 退款 ¥0</div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse min-w-[680px]">
+            <thead>
+              <tr>
+                <th class="text-left">渠道</th>
+                <th class="text-center">类型</th>
+                <th class="text-right">订单数</th>
+                <th class="text-right">间夜 / 占比</th>
+                <th class="text-right">毛房费</th>
+                <th class="text-right">部分退款</th>
+                <th class="text-right">渠道佣金</th>
+                <th class="text-right">实际到手</th>
+                <th class="text-right">到手 ADR</th>
+              </tr>
+            </thead>
+            <tbody id="lv-ch-body"></tbody>
+            <tfoot id="lv-ch-foot"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- 新增模块：理论变动成本 vs 日常流水实际支出差异对照 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold tracking-tight">理论变动成本 vs 实际流水支出差异（对账自查）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]/80 mt-0.5">左侧按住客登记「真实人数（成人+儿童）与实际连住晚数」逐单精算应花成本；右侧取「日常收支流水」本月同科目实际记账，一眼发现损耗超支或漏记流水</p>
+          </div>
+          <span id="lv-var-diff-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[var(--secondary)] text-[var(--muted-foreground)] num">本月偏差 ¥0</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse min-w-[640px]">
+            <thead>
+              <tr>
+                <th class="text-left">变动成本科目</th>
+                <th class="text-right">理论应花（真实人数/晚数）</th>
+                <th class="text-right">流水实际记账</th>
+                <th class="text-right">差异（实记 − 理论）</th>
+                <th class="text-center">诊断提示</th>
+              </tr>
+            </thead>
+            <tbody id="lv-var-body"></tbody>
+            <tfoot id="lv-var-foot"></tfoot>
+          </table>
+        </div>
+        <div id="lv-var-note" class="px-3.5 py-2.5 rounded-xl bg-[var(--background)] text-[11.5px] text-[var(--muted-foreground)] leading-relaxed"></div>
+      </div>
     </section>
 
     <!-- ==================== TAB 2: 财务收支与利润表（民宿精简版 USALI 经营财报） ==================== -->
@@ -2671,6 +2792,39 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
         </div>
       </div>
 
+      <!-- 新增：客房资金对账条（应收 vs 实收 vs 待收尾款） -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">客房收款对账（应收 vs 实收）</h3>
+            <p id="usali-ar-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5">按入住夜口径对比客户净应付账单与实际回款，及时核对未收齐尾款</p>
+          </div>
+          <button id="usali-ar-goto-list" type="button" class="btn-ghost rounded-full text-xs">去住客簿核对尾款 →</button>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+          <div class="tint-slate p-3.5">
+            <div class="text-[var(--muted-foreground)]">账单净应收</div>
+            <div id="usali-ar-rec" class="text-lg font-bold num mt-1 text-[var(--foreground)]">¥0</div>
+            <div id="usali-ar-rec-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5 num">房费(扣退)+附加+违约金</div>
+          </div>
+          <div class="tint-emerald p-3.5">
+            <div class="text-emerald-800/80">实际已收净额</div>
+            <div id="usali-ar-paid" class="text-lg font-bold num mt-1 text-[var(--success)]">¥0</div>
+            <div id="usali-ar-paid-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5 num">已收款 − 已退款</div>
+          </div>
+          <div class="tint-amber p-3.5">
+            <div class="text-amber-800/80">待收尾款余额</div>
+            <div id="usali-ar-owe" class="text-lg font-bold num mt-1 text-[var(--warning)]">¥0</div>
+            <div id="usali-ar-owe-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5 num">0 笔待收尾款</div>
+          </div>
+          <div class="tint-indigo p-3.5">
+            <div class="text-indigo-700/80">资金回款率</div>
+            <div id="usali-ar-rate" class="text-lg font-bold num mt-1 text-[var(--foreground)]">—</div>
+            <div id="usali-ar-rate-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5 num">渠道扣佣 ¥0</div>
+          </div>
+        </div>
+      </div>
+
       <!-- 独立纯白大圆角卡：海春暖院｜酒店标准损益表（保持极简黑白灰专业财报感） -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2694,6 +2848,42 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
               </tr>
             </thead>
             <tbody id="pnl-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 新增：1–12 月营收 / GOP / 净利趋势与上年同比 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-sm font-semibold tracking-tight">1–12 月经营趋势与上年同比</h2>
+              <span id="exp-trend-yoy" class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[var(--secondary)] text-[var(--muted-foreground)] num">全年同比 —</span>
+            </div>
+            <p id="exp-trend-note" class="text-[11px] text-[var(--muted-foreground)] mt-0.5">展示 1–12 月总营收、上年同月对比、GOP 与经营净利；点击任意月份可快速切换上方明细</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] text-[var(--muted-foreground)]">
+            <span class="inline-flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-[#1C1917]"></span>当年营收</span>
+            <span class="inline-flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-[#D6D0C4]"></span>上年对比</span>
+            <span class="inline-flex items-center gap-1"><span class="inline-block w-3 h-0.5 bg-[#2F6F4E]"></span>GOP</span>
+            <span class="inline-flex items-center gap-1"><span class="inline-block w-3 h-0.5 bg-[#B47422]"></span>净利</span>
+          </div>
+        </div>
+        <div id="exp-trend-svg" class="w-full overflow-x-auto"></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-[11.5px] border-collapse min-w-[700px]">
+            <thead>
+              <tr>
+                <th class="text-left">月份</th>
+                <th class="text-right">售出间夜</th>
+                <th class="text-right">当年营收</th>
+                <th class="text-right">上年同月</th>
+                <th class="text-right">同比变化</th>
+                <th class="text-right">当月 GOP</th>
+                <th class="text-right">当月净利</th>
+              </tr>
+            </thead>
+            <tbody id="exp-trend-body"></tbody>
           </table>
         </div>
       </div>
@@ -3368,8 +3558,21 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
     let sbFixed = 202000;
     let sbFixedLinked = true;
     let sbDepr = 0;
+    let sbSeasonalLabor = 0;
     let sbOccScale = 100;
     let sbAdrDelta = 0;
+
+    function getMonthFixedCost(monthIdx) {
+      const seaPart = Math.max(0, Math.min(sbFixed, Number(sbSeasonalLabor) || 0));
+      const rigidFix = Math.max(0, sbFixed - seaPart);
+      const baseMonthly = (rigidFix + sbDepr) / 12;
+      if (seaPart <= 0) return { fixed: baseMonthly, seasonal: 0, total: baseMonthly };
+      const weights = sbMonths.map((mm, idx) => 6 * MONTH_DAYS[idx] * (Math.min(100, Math.max(0, mm.occ * (sbOccScale / 100))) / 100));
+      const totW = weights.reduce((a, b) => a + b, 0);
+      const w = totW > 0 ? (weights[monthIdx] || 0) / totW : (1 / 12);
+      const seaM = seaPart * w;
+      return { fixed: baseMonthly, seasonal: seaM, total: baseMonthly + seaM };
+    }
 
     // ---------- 日期纯本地工具（杜绝 UTC 时区偏移） ----------
     const TODAY_NOW = new Date();
@@ -3415,6 +3618,21 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
     const ZKB_ROOM_NAMES = ZKB_ROOMS.map(r => r[0]);
     const zkbRoomIdx = n => { const i = ZKB_ROOM_NAMES.indexOf(n); return i < 0 ? 99 : i; };
     const ZKB_CHANNELS = ['微信直订', '电话直订', '老客回头', '朋友介绍', '到店预订', '携程', '美团', '飞猪', '抖音', '其他'];
+    const ZKB_DIRECT_CHANNELS = ['微信直订', '电话直订', '老客回头', '朋友介绍', '到店预订'];
+    const DEFAULT_CHANNEL_COMM = {
+      '微信直订': 0, '电话直订': 0, '老客回头': 0, '朋友介绍': 0, '到店预订': 0,
+      '携程': 6.3, '美团': 10, '飞猪': 8, '抖音': 8, '其他': 0,
+    };
+    const ZKB_EXTRA_CATS = ['私房菜/餐饮加餐', '伴手礼/特产零售', '包车/船票代订', '延时退房/加床', '其他杂项'];
+    let commAutoDeduct = true;
+    let channelCommRates = { ...DEFAULT_CHANNEL_COMM };
+    let liveChannelScope = 'month';
+    const isDirectChannel = ch => ZKB_DIRECT_CHANNELS.includes(ch);
+    function getChannelCommRate(ch) {
+      if (!commAutoDeduct) return 0;
+      const pct = Number(channelCommRates[ch]);
+      return (isFinite(pct) && pct > 0) ? Math.min(0.5, pct / 100) : 0;
+    }
     const ZKB_STATUSES = ['已预订', '已入住', '已退房', '已取消', '待确认'];
     const ZKB_ACTIVE = ['已预订', '已入住', '已退房'];
     const ZKB_PICKUPS = ['需接船', '无需接船', '待确认', '已安排'];
@@ -3473,12 +3691,23 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
         reference: '', group: '', origin: '', guestType: '未记录',
         arrival: { date: '', time: '', port: '', ship: '', ticket: '待确认' },
         departure: { date: '', time: '', port: '', ship: '', ticket: '待确认' },
-        pickup: '需接船', arrivedAt: '', departedAt: '', notes: '', tasks: [],
+        pickup: '需接船', arrivedAt: '', departedAt: '', notes: '', tasks: [], extraCharges: [],
         deleted: false, deletedAt: '', createdAt: '', updatedAt: '',
       }, over || {});
       b.arrival = Object.assign({ date: '', time: '', port: '', ship: '', ticket: '待确认' }, b.arrival || {});
       b.departure = Object.assign({ date: '', time: '', port: '', ship: '', ticket: '待确认' }, b.departure || {});
       if (!Array.isArray(b.tasks)) b.tasks = [];
+      b.extraCharges = Array.isArray(b.extraCharges)
+        ? b.extraCharges
+            .filter(x => x && typeof x === 'object')
+            .map(x => ({
+              id: x.id || zkbNewId(),
+              cat: ZKB_EXTRA_CATS.includes(x.cat) ? x.cat : '其他杂项',
+              name: String(x.name || '').trim(),
+              amount: Math.max(0, Number(x.amount) || 0),
+              date: zkbDateOK(x.date) ? x.date : '',
+            }))
+        : [];
       return b;
     }
 
@@ -3576,11 +3805,13 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       const lv = g.filter(r => r.status !== '已取消');
       const missing = lv.some(r => r.amount == null);
       const amount = lv.reduce((a, r) => a + (zkbCents(r.amount) || 0), 0);
+      const extras = lv.reduce((a, r) => a + (r.extraCharges || []).reduce((s, e) => s + (zkbCents(e.amount) || 0), 0), 0);
       const paid = g.reduce((a, r) => a + (zkbCents(r.paid) || 0), 0);
       const refund = g.reduce((a, r) => a + (zkbCents(r.refund) || 0), 0);
       const net = paid - refund;
       const n = zkbNightsOf(g[0]);
-      return { rooms: g.length, nights: n, roomNights: n * g.length, amount: missing ? null : amount, known: amount, paid, refund, net, owe: missing ? null : amount - net, missing };
+      const total = missing ? null : (amount + extras);
+      return { rooms: g.length, nights: n, roomNights: n * g.length, amount: missing ? null : amount, extras, total, known: amount, paid, refund, net, owe: total == null ? null : total - net, missing };
     }
     function zkbPayState(s, status) {
       if (status === '已取消') return s.net > 0 ? ['待退款核对', 'p-bad'] : ['已取消', 'p-cancel'];
@@ -3597,59 +3828,258 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       return (r.pickup === '待确认' ? '接船待确认' : r.pickup) + ' · ' + (l.port || '出发港待确认') + ' · ' + (l.time ? t + l.time + ' 出发' : '时间待确认');
     }
 
-    // ---------- 核心数据桥接：直接由原版住客簿按「入住夜」精准拆分，自动驱动模块 2 & 模块 3 ----------
+    // ---------- 按每单真实人数（成人+儿童）与真实连住晚数精算单间夜变动成本（按 7 大财务科目归集） ----------
+    const VAR_CAT_TO_FIN = {
+      '洗护用品': '客房耗材与洗护',
+      '一次性耗材': '客房耗材与洗护',
+      '布草洗涤+运费': '布草洗涤与运费',
+      '早餐': '早餐食材',
+      '迷你吧': '客房饮品与迷你吧',
+      '矿泉水': '客房饮品与迷你吧',
+      '伴手礼': '离店伴手礼',
+      '观光车票': '客用接送与车票',
+      '水电': '客房水电能耗',
+    };
+    const THEO_VAR_CAT_KEYS = ['客房耗材与洗护', '布草洗涤与运费', '早餐食材', '客房饮品与迷你吧', '离店伴手礼', '客用接送与车票', '客房水电能耗'];
+    function emptyTheoVarCats() {
+      const o = {};
+      THEO_VAR_CAT_KEYS.forEach(k => (o[k] = 0));
+      return o;
+    }
+    function calcOrderNightlyVarCost(rec, nightsCount) {
+      const n = Math.max(1, Number(nightsCount) || zkbNightsOf(rec) || 1);
+      const adults = Number(rec.adults);
+      const children = Math.max(0, Number(rec.children) || 0);
+      const effPpl = Math.max(1, (isFinite(adults) && adults > 0 ? adults : 2) + children);
+      const cats = emptyTheoVarCats();
+      let total = 0;
+      (items || []).forEach(it => {
+        const up = typeof itemUnitPrice === 'function' ? itemUnitPrice(it) : (Number(it.price) || 0);
+        const once = up * (Number(it.qty) || 0);
+        let cf = 0;
+        if (it.basis === '每间夜') cf = 1;
+        else if (it.basis === '每次入住') cf = 1 / n;
+        else if (it.basis === '每人每晚') cf = effPpl;
+        else if (it.basis === '每人每次') cf = effPpl / n;
+        const perNightCost = once * cf;
+        total += perNightCost;
+        const finCat = VAR_CAT_TO_FIN[it.cat] || '客房耗材与洗护';
+        cats[finCat] = (cats[finCat] || 0) + perNightCost;
+      });
+      return { total, cats, effPpl, nights: n };
+    }
+
+    // ---------- 核心数据桥接：由住客簿按「入住夜」精准拆分，含部分退款冲减、渠道扣佣、附加消费、取消留存定金与真实变动成本 ----------
     function getDailyRevenueFromBookings(year, month) {
       const y = Number(year) || CUR_YEAR;
       const m = Math.min(12, Math.max(1, Number(month) || CUR_MONTH));
       const daysInMonth = getDaysInMonth(y, m);
       const dayMap = {};
       for (let d = 1; d <= daysInMonth; d++) {
-        dayMap[d] = { day: d, rooms: 0, rev: 0, bookings: [] };
+        dayMap[d] = { day: d, rooms: 0, grossRev: 0, refund: 0, comm: 0, rev: 0, realVarCost: 0, bookings: [] };
       }
+      const theoVarCats = emptyTheoVarCats();
+      const channels = {};
+      let orderExtraRev = 0, cancelFeeRev = 0;
+      let receivable = 0, received = 0, pendingOwe = 0;
+      const oweOrders = new Set();
+
+      const ensureCh = ch => {
+        const key = ch || '其他';
+        if (!channels[key]) {
+          channels[key] = {
+            channel: key, direct: isDirectChannel(key), commRate: getChannelCommRate(key),
+            orders: new Set(), nights: 0, grossRev: 0, refund: 0, comm: 0, netRev: 0,
+          };
+        }
+        return channels[key];
+      };
+
       zkbLive().forEach(r => {
+        const ch = r.channel || '其他';
+        // 1. 已取消订单：不计售出间夜，但若有留存定金/违约金（已收 - 已退 > 0），按入住日归属计入「其他业务收入」
+        if (r.status === '已取消') {
+          const forfeited = Math.max(0, (Number(r.paid) || 0) - (Number(r.refund) || 0));
+          if (forfeited > 0) {
+            const cd = parseYMD(r.checkin);
+            if (cd && cd.getFullYear() === y && (cd.getMonth() + 1) === m) {
+              cancelFeeRev += forfeited;
+              receivable += forfeited;
+              received += forfeited;
+            }
+          }
+          return;
+        }
+
         if (!ZKB_ACTIVE.includes(r.status)) return;
         const nights = zkbNightsOf(r);
         if (nights < 1) return;
-        const perNight = r.amount != null ? (Number(r.amount) || 0) / nights : 0;
+
+        // 2. 订单附加消费：按消费日期（未填则归入住日）自动汇入「其他业务收入」
+        let inMonthExtras = 0;
+        (r.extraCharges || []).forEach(ex => {
+          const amt = Math.max(0, Number(ex.amount) || 0);
+          if (amt <= 0) return;
+          const ed = parseYMD(ex.date || r.checkin);
+          if (ed && ed.getFullYear() === y && (ed.getMonth() + 1) === m) {
+            inMonthExtras += amt;
+            orderExtraRev += amt;
+          }
+        });
+
+        // 3. 房费收入口径：先冲减部分退款，再按渠道设置扣除佣金
+        const rawAmt = r.amount != null ? Math.max(0, Number(r.amount) || 0) : 0;
+        const refundAmt = Math.max(0, Number(r.refund) || 0);
+        const afterRefund = Math.max(0, rawAmt - refundAmt);
+        const commRate = getChannelCommRate(ch);
+        const commAmt = afterRefund * commRate;
+        const netRoomAmt = afterRefund - commAmt;
+
+        const grossPerN = rawAmt / nights;
+        const refundPerN = refundAmt / nights;
+        const commPerN = commAmt / nights;
+        const netPerN = netRoomAmt / nights;
+        const nightVar = calcOrderNightlyVarCost(r, nights);
+
+        let inMonthNights = 0;
         for (let i = 0; i < nights; i++) {
           const curStr = zkbAddDays(r.checkin, i);
           const cd = parseYMD(curStr);
           if (cd && cd.getFullYear() === y && (cd.getMonth() + 1) === m) {
             const dayNum = cd.getDate();
             if (dayMap[dayNum]) {
+              inMonthNights += 1;
               dayMap[dayNum].rooms += 1;
-              dayMap[dayNum].rev += perNight;
+              dayMap[dayNum].grossRev += grossPerN;
+              dayMap[dayNum].refund += refundPerN;
+              dayMap[dayNum].comm += commPerN;
+              dayMap[dayNum].rev += netPerN;
+              dayMap[dayNum].realVarCost += nightVar.total;
+              THEO_VAR_CAT_KEYS.forEach(k => { theoVarCats[k] += (nightVar.cats[k] || 0); });
               dayMap[dayNum].bookings.push({
                 id: r.id,
                 guestName: r.name,
                 roomId: r.room,
                 roomName: r.room,
-                channel: r.channel,
+                channel: ch,
                 status: zkbStl(r.status),
-                perNight,
+                perNight: netPerN,
+                grossPerNight: grossPerN,
+                commPerNight: commPerN,
+                adults: nightVar.effPpl,
+                nights,
                 checkIn: r.checkin,
                 checkOut: r.checkout,
               });
             }
           }
         }
+
+        if (inMonthNights > 0) {
+          const ratio = inMonthNights / nights;
+          const chRow = ensureCh(ch);
+          chRow.orders.add(zkbOkey(r));
+          chRow.nights += inMonthNights;
+          chRow.grossRev += rawAmt * ratio;
+          chRow.refund += refundAmt * ratio;
+          chRow.comm += commAmt * ratio;
+          chRow.netRev += netRoomAmt * ratio;
+
+          // 4. 应收 / 实收 / 待收对账（与住客簿一致：含扣退款后的净房费 + 本月附加消费）
+          const totalRecExtras = (r.extraCharges || []).reduce((s, ex) => s + Math.max(0, Number(ex.amount) || 0), 0);
+          const recTotalBill = rawAmt + totalRecExtras;
+          const recNetPaid = Math.max(0, (Number(r.paid) || 0) - refundAmt);
+          const mBill = afterRefund * ratio + inMonthExtras;
+          // 按本月账单占整单账单比例分摊已收（若无房费仅附加则直接对照）
+          const netBillWhole = Math.max(0, recTotalBill - refundAmt);
+          const mPaidShare = netBillWhole > 0 ? recNetPaid * Math.min(1, mBill / netBillWhole) : Math.min(mBill, recNetPaid);
+          const mPaidCapped = Math.min(mBill, mPaidShare);
+          const mOwe = Math.max(0, mBill - mPaidCapped);
+          receivable += mBill;
+          received += mPaidCapped;
+          pendingOwe += mOwe;
+          if (mOwe > 0.01) oweOrders.add(zkbOkey(r));
+        } else if (inMonthExtras > 0) {
+          // 跨月附加消费但本月无间夜
+          receivable += inMonthExtras;
+          const recNetPaid = Math.max(0, (Number(r.paid) || 0) - refundAmt);
+          const recTotalBill = Math.max(0, rawAmt + (r.extraCharges || []).reduce((s, ex) => s + Math.max(0, Number(ex.amount) || 0), 0) - refundAmt);
+          const mPaid = recTotalBill > 0 ? Math.min(inMonthExtras, recNetPaid * (inMonthExtras / recTotalBill)) : 0;
+          received += mPaid;
+          const mOwe = Math.max(0, inMonthExtras - mPaid);
+          pendingOwe += mOwe;
+          if (mOwe > 0.01) oweOrders.add(zkbOkey(r));
+        }
       });
+
       const days = Object.values(dayMap);
       const soldNights = days.reduce((s, r) => s + r.rooms, 0);
+      const grossRoomRev = days.reduce((s, r) => s + r.grossRev, 0);
+      const refundTotal = days.reduce((s, r) => s + r.refund, 0);
+      const commTotal = days.reduce((s, r) => s + r.comm, 0);
       const roomRev = days.reduce((s, r) => s + r.rev, 0);
-      return { year: y, month: m, daysInMonth, days, soldNights, roomRev, extraRev: 0 };
+      const realVarCost = days.reduce((s, r) => s + r.realVarCost, 0);
+      const extraRev = orderExtraRev + cancelFeeRev;
+      const channelList = Object.values(channels)
+        .map(c => ({ ...c, orderCount: c.orders.size }))
+        .sort((a, b) => b.netRev - a.netRev || b.nights - a.nights);
+
+      return {
+        year: y, month: m, daysInMonth, days,
+        soldNights, grossRoomRev, refundTotal, commTotal, roomRev,
+        orderExtraRev, cancelFeeRev, extraRev,
+        realVarCost, theoVarCats, channels: channelList,
+        receivable, received, pendingOwe, oweOrderCount: oweOrders.size,
+      };
     }
 
     function getYearRevenueFromBookings(year) {
       const y = Number(year) || CUR_YEAR;
-      let soldNights = 0, roomRev = 0, extraRev = 0;
+      let soldNights = 0, grossRoomRev = 0, refundTotal = 0, commTotal = 0, roomRev = 0;
+      let orderExtraRev = 0, cancelFeeRev = 0, extraRev = 0, realVarCost = 0;
+      let receivable = 0, received = 0, pendingOwe = 0, oweOrderCount = 0;
+      const theoVarCats = emptyTheoVarCats();
+      const chMap = {};
+      const monthly = [];
       for (let m = 1; m <= 12; m++) {
         const agg = getDailyRevenueFromBookings(y, m);
+        monthly.push(agg);
         soldNights += agg.soldNights;
+        grossRoomRev += agg.grossRoomRev;
+        refundTotal += agg.refundTotal;
+        commTotal += agg.commTotal;
         roomRev += agg.roomRev;
+        orderExtraRev += agg.orderExtraRev;
+        cancelFeeRev += agg.cancelFeeRev;
         extraRev += agg.extraRev;
+        realVarCost += agg.realVarCost;
+        receivable += agg.receivable;
+        received += agg.received;
+        pendingOwe += agg.pendingOwe;
+        oweOrderCount += agg.oweOrderCount;
+        THEO_VAR_CAT_KEYS.forEach(k => { theoVarCats[k] += (agg.theoVarCats[k] || 0); });
+        agg.channels.forEach(c => {
+          if (!chMap[c.channel]) {
+            chMap[c.channel] = {
+              channel: c.channel, direct: c.direct, commRate: c.commRate,
+              orderCount: 0, nights: 0, grossRev: 0, refund: 0, comm: 0, netRev: 0,
+            };
+          }
+          const t = chMap[c.channel];
+          t.orderCount += c.orderCount;
+          t.nights += c.nights;
+          t.grossRev += c.grossRev;
+          t.refund += c.refund;
+          t.comm += c.comm;
+          t.netRev += c.netRev;
+        });
       }
-      return { year: y, soldNights, roomRev, extraRev };
+      const channels = Object.values(chMap).sort((a, b) => b.netRev - a.netRev || b.nights - a.nights);
+      return {
+        year: y, soldNights, grossRoomRev, refundTotal, commTotal, roomRev,
+        orderExtraRev, cancelFeeRev, extraRev, realVarCost, theoVarCats, channels,
+        receivable, received, pendingOwe, oweOrderCount, monthly,
+      };
     }
 
     // ---------- 原版工作台 / 房态 / 预订 视图渲染函数 ----------
@@ -4350,7 +4780,20 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
         ${r.arrivedAt ? `<dt>到店</dt><dd>${zkbCn(r.arrivedAt.slice(0, 10))} ${zkbHm(r.arrivedAt)}</dd>` : ''}
         <dt>电话</dt><dd>${r.phone ? zkbEsc(r.phone) : '未记录'}</dd>
         <dt>房间</dt><dd>${g.map(x => `${zkbEsc(x.room)}：${x.adults} 位成人${x.children ? ' ' + x.children + ' 位儿童' : ''} · ${x.amount != null ? zkbYuan(zkbCents(x.amount)) + ' 元' : '金额待核对'}${x.nightlyRate != null && x.pricingMode === 'nightly' ? '（每晚 ' + zkbYuan(zkbCents(x.nightlyRate)) + '）' : ''}`).join('<br>')}</dd>
-        <dt>房费合计</dt><dd>${s.amount != null ? zkbYuan(s.amount) + ' 元' : '金额待核对' + (s.known ? '（已填 ' + zkbYuan(s.known) + ' 元）' : '')}</dd>
+        <dt>房费合计</dt><dd>${s.amount != null ? zkbYuan(s.amount) + ' 元' : '金额待核对' + (s.known ? '（已填 ' + zkbYuan(s.known) + ' 元）' : '')}${s.extras > 0 ? ' · 附加消费 <b>' + zkbYuan(s.extras) + ' 元</b>（自动计入其他业务收入）' : ''}</dd>
+        <dt>附加消费</dt><dd>${(() => {
+          const allEx = g.flatMap(x => (x.extraCharges || []).map(e => ({ ...e, recId: x.id })));
+          const listH = allEx.length
+            ? allEx.map(e => `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--z-line)"><span>${zkbEsc(e.cat)}${e.name ? ' · ' + zkbEsc(e.name) : ''}${e.date ? '（' + zkbCn(e.date) + '）' : ''}</span><span style="white-space:nowrap"><b>¥${Number(e.amount || 0).toFixed(0)}</b>${r0.deleted ? '' : ` <button type="button" class="sm" data-exdel="${e.recId}|${e.id}" style="padding:1px 6px;margin-left:4px">删</button>`}</span></div>`).join('')
+            : '<span class="muted">暂无（加餐、包车、伴手礼等可在此随手记，自动汇入财务其他业务收入）</span>';
+          const addH = r0.deleted || r.status === '已取消' ? '' : `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center">
+            <select id="zkb-dExCat" style="width:auto;flex:1 1 110px;padding:4px 6px;font-size:12px">${ZKB_EXTRA_CATS.map(c => `<option>${c}</option>`).join('')}</select>
+            <input id="zkb-dExAmt" type="number" inputmode="decimal" min="0" step="1" placeholder="金额(元)" style="width:82px;padding:4px 6px;font-size:12px">
+            <input id="zkb-dExName" placeholder="备注(如海鲜晚餐)" style="flex:1 1 110px;padding:4px 6px;font-size:12px">
+            <button type="button" class="sm pri" id="zkb-dExAdd">+ 记一笔</button>
+          </div>`;
+          return listH + addH;
+        })()}</dd>
         <dt>收款</dt><dd>已收 ${zkbYuan(s.paid)}${s.refund ? ' · 已退 ' + zkbYuan(s.refund) : ''}${s.owe != null ? (s.owe > 0 ? ` · <b class="owe">待收 ${zkbYuan(s.owe)}</b>` : s.owe < 0 ? ` · <span class="owe">多收 ${zkbYuan(-s.owe)}，请核对</span>` : ' · 已收齐') : ''}</dd>
         <dt>接船</dt><dd>${zkbEsc(zkbPickTxt(r))}</dd><dt>来程</dt><dd>${zkbEsc(zkbLegTxt(r.arrival))}</dd><dt>返程</dt><dd>${zkbEsc(zkbLegTxt(r.departure))}</dd>
         ${g.map(x => { const n = zkbNextOf(x); if (!n) return ''; const l = n.arrival; return `<dt>下一位</dt><dd>${zkbEsc(x.room)}：${zkbEsc(n.name)} · ${zkbCn(n.checkin)}入住 · ${l && l.time ? '船 ' + zkbEsc(l.time) : '船班时间待确认'}</dd>`; }).join('')}
@@ -4384,9 +4827,44 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
         })) zkbToast('整单状态已改为' + zkbStl(ns));
         zkbDrawDetail(id); renderAll();
       };
+      const dExAdd = document.getElementById('zkb-dExAdd');
+      if (dExAdd) dExAdd.onclick = () => {
+        const cat = (document.getElementById('zkb-dExCat')?.value || '其他杂项');
+        const amt = parseFloat(document.getElementById('zkb-dExAmt')?.value);
+        const name = (document.getElementById('zkb-dExName')?.value || '').trim();
+        if (!isFinite(amt) || amt <= 0) { zkbToast('请输入大于 0 的附加消费金额'); return; }
+        if (zkbTx(() => {
+          const x = zkbAll.find(y => y.id === r.id);
+          if (!x) return false;
+          if (!Array.isArray(x.extraCharges)) x.extraCharges = [];
+          x.extraCharges.push({ id: zkbNewId(), cat, name, amount: Math.round(amt * 100) / 100, date: r.checkin || zkbToday() });
+          x.updatedAt = zkbNowISO();
+        })) zkbToast('已记附加消费，自动汇入财务其他业务收入');
+        zkbDrawDetail(id); renderAll();
+      };
+      d.querySelectorAll('[data-exdel]').forEach(btn => {
+        btn.onclick = () => {
+          const [recId, exId] = btn.dataset.exdel.split('|');
+          if (zkbTx(() => {
+            const x = zkbAll.find(y => y.id === recId);
+            if (!x || !Array.isArray(x.extraCharges)) return false;
+            x.extraCharges = x.extraCharges.filter(e => e.id !== exId);
+            x.updatedAt = zkbNowISO();
+          })) zkbToast('已移除附加消费');
+          zkbDrawDetail(id); renderAll();
+        };
+      });
       const dPaid = document.getElementById('zkb-dPaid');
       if (dPaid) dPaid.onclick = () => {
-        if (zkbTx(() => { zkbByIds(gids).forEach(x => { if (x.amount != null && x.status !== '已取消') { x.paid = Math.round(zkbCents(x.amount) + (zkbCents(x.refund) || 0)) / 100; x.updatedAt = zkbNowISO(); } }); })) zkbToast('已记为尾款收齐');
+        if (zkbTx(() => {
+          zkbByIds(gids).forEach(x => {
+            if (x.amount != null && x.status !== '已取消') {
+              const exC = (x.extraCharges || []).reduce((s, e) => s + (zkbCents(e.amount) || 0), 0);
+              x.paid = Math.round(zkbCents(x.amount) + exC + (zkbCents(x.refund) || 0)) / 100;
+              x.updatedAt = zkbNowISO();
+            }
+          });
+        })) zkbToast('已记为尾款收齐');
         zkbDrawDetail(id); renderAll();
       };
       const dEdit = document.getElementById('zkb-dEdit');
@@ -4415,6 +4893,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
         children: g.reduce((a, x) => a + (Number(x.children) || 0), 0),
         arrival: b.arrival, departure: b.departure,
         tasks: g.flatMap(x => x.tasks || []).map(t => Object.assign({}, t)),
+        extraCharges: g.flatMap(x => x.extraCharges || []).map(e => Object.assign({}, e)),
         paid: g.length ? g.reduce((a, x) => a + (zkbCents(x.paid) || 0), 0) / 100 : null,
         refund: g.reduce((a, x) => a + (zkbCents(x.refund) || 0), 0) / 100 || null,
         rooms: g.map(x => ({ id: x.id, room: x.room, adults: x.adults, nightlyRate: x.nightlyRate, amount: x.amount, pricingMode: x.pricingMode || 'nightly' })),
@@ -4468,11 +4947,12 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
           ${r.group ? `<label>同行编号（旧版字段）<input id="zkb-eGroup" value="${zkbEsc(r.group)}"></label>` : ''}
           ${r._isNew ? '' : `<label>订单状态<select id="zkb-eStatus">${ZKB_STATUSES.map(x => `<option value="${x}"${x === r.status ? ' selected' : ''}>${zkbStl(x)}</option>`).join('')}</select></label>`}
         </div></details>
+        <details${(r.extraCharges || []).length ? ' open' : ''}><summary>附加消费（加餐、包车、伴手礼，自动汇入财务其他业务收入）</summary><div class="inner" id="zkb-eExtras"></div><div class="actions"><button type="button" class="sm" id="zkb-eAddExtra">+ 添加附加消费</button></div></details>
         <details${(r.tasks || []).length ? ' open' : ''}><summary>事项（需要逐项跟进时添加）</summary><div class="inner" id="zkb-eTasks"></div><div class="actions"><button type="button" class="sm" id="zkb-eAddTask">添加事项</button></div></details>
         </div><div class="dlg-f"><p class="err" id="zkb-eErr" role="alert"></p>${zkbEdConfirmClose
           ? '<span class="confirm">还没保存，放弃本次修改？<button type="button" class="sm danger" id="zkb-edDiscard">放弃</button><button type="button" class="sm" id="zkb-edKeep">继续编辑</button></span>'
           : '<button type="button" id="zkb-edCancel">取消</button><button type="submit" class="pri">保存预订</button>'}</div></form>`;
-      zkbDrawRooms(); zkbDrawRoomRows(); zkbDrawTasks(); zkbRecalc();
+      zkbDrawRooms(); zkbDrawRoomRows(); zkbDrawExtras(); zkbDrawTasks(); zkbRecalc();
       const f = document.getElementById('zkb-edForm');
       f.addEventListener('input', () => { zkbEdDirty = true; document.getElementById('zkb-eErr').textContent = ''; });
       document.getElementById('zkb-eIn').addEventListener('change', () => {
@@ -4496,6 +4976,11 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       const syncChips = () => { const v = document.getElementById('zkb-ePort').value.trim(); d.querySelectorAll('[data-port]').forEach(b => b.setAttribute('aria-pressed', b.dataset.port === v ? 'true' : 'false')); };
       document.getElementById('zkb-ePort').addEventListener('input', syncChips);
       d.querySelectorAll('[data-port]').forEach(b => b.addEventListener('click', () => { document.getElementById('zkb-ePort').value = b.dataset.port; syncChips(); zkbEdDirty = true; }));
+      document.getElementById('zkb-eAddExtra').addEventListener('click', () => {
+        zkbSyncEditor();
+        zkbEd.extraCharges.push({ id: zkbNewId(), cat: ZKB_EXTRA_CATS[0], name: '', amount: null, date: zkbEd.checkin || zkbToday() });
+        zkbEdDirty = true; zkbDrawExtras(); zkbRecalc();
+      });
       document.getElementById('zkb-eAddTask').addEventListener('click', () => { zkbSyncEditor(); zkbEd.tasks.push({ text: '', done: false, due: zkbEd.checkin || zkbToday(), priority: '普通' }); zkbDrawTasks(); });
       f.addEventListener('submit', e => { e.preventDefault(); zkbSubmitEditor(); });
       { const t = document.getElementById('zkb-eArrTime'); const seed = () => { if (!t.value) t.value = '08:05'; }; t.addEventListener('pointerdown', seed); t.addEventListener('focus', seed); }
@@ -4558,6 +5043,20 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
         b.onclick = () => { const x = zkbEd.rooms[Number(b.dataset.rrcalc)]; x.pricingMode = 'nightly'; zkbAutoAmt(x); zkbDrawRoomRows(); zkbRecalc(); };
       });
     }
+    function zkbDrawExtras() {
+      const box = document.getElementById('zkb-eExtras'); if (!box) return;
+      box.innerHTML = zkbEd.extraCharges.length ? '' : '<p class="muted small" style="margin:0">例如：海鲜私房菜、包车代订、伴手礼；保存后自动计入「财务利润 → 其他业务收入」。</p>';
+      zkbEd.extraCharges.forEach((ex, i) => {
+        const w = document.createElement('div'); w.className = 'task';
+        w.innerHTML = `<select data-ex="${i}.cat" aria-label="消费分类">${ZKB_EXTRA_CATS.map(c => `<option${c === ex.cat ? ' selected' : ''}>${c}</option>`).join('')}</select>
+          <input type="number" inputmode="decimal" min="0" step="0.01" data-ex="${i}.amount" value="${ex.amount ?? ''}" placeholder="金额(元)">
+          <button type="button" class="sm" data-exrm="${i}">移除</button>
+          <div class="tsub"><input data-ex="${i}.name" value="${zkbEsc(ex.name || '')}" placeholder="项目说明（如海鲜加餐）"><input type="date" data-ex="${i}.date" value="${zkbEsc(ex.date || zkbEd.checkin || '')}" aria-label="消费日期"></div>`;
+        box.appendChild(w);
+      });
+      box.querySelectorAll('[data-ex]').forEach(el => el.addEventListener('input', () => { zkbSyncEditor(); zkbRecalc(); }));
+      box.querySelectorAll('[data-exrm]').forEach(b => { b.onclick = () => { zkbSyncEditor(); zkbEd.extraCharges.splice(Number(b.dataset.exrm), 1); zkbEdDirty = true; zkbDrawExtras(); zkbRecalc(); }; });
+    }
     function zkbDrawTasks() {
       const box = document.getElementById('zkb-eTasks'); if (!box) return;
       box.innerHTML = zkbEd.tasks.length ? '' : '<p class="muted small" style="margin:0">例如：确认来程船票、准备儿童用品。</p>';
@@ -4590,6 +5089,10 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       zkbEd.arrival.ticket = v('zkb-eArrTk') || zkbEd.arrival.ticket;
       zkbEd.departure.date = v('zkb-eDepDate'); zkbEd.departure.time = v('zkb-eDepTime');
       zkbEd.departure.port = v('zkb-eDepPort').trim(); zkbEd.departure.ticket = v('zkb-eDepTk') || zkbEd.departure.ticket;
+      document.querySelectorAll('#zkb-eExtras [data-ex]').forEach(el => {
+        const [i, f] = el.dataset.ex.split('.'); const ex = zkbEd.extraCharges[Number(i)]; if (!ex) return;
+        ex[f] = f === 'amount' ? (el.value === '' ? null : Number(el.value)) : el.value.trim();
+      });
       document.querySelectorAll('#zkb-eTasks [data-tk]').forEach(el => {
         const [i, f] = el.dataset.tk.split('.'); const t = zkbEd.tasks[Number(i)]; if (!t) return;
         t[f] = f === 'done' ? el.checked : el.value.trim();
@@ -4605,10 +5108,12 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       });
       const missing = zkbEd.rooms.some(x => x.amount == null);
       const amt = zkbEd.rooms.reduce((a, x) => a + (zkbCents(x.amount) || 0), 0);
+      const exCents = (zkbEd.extraCharges || []).reduce((a, x) => a + (zkbCents(x.amount) || 0), 0);
+      const totalCents = amt + exCents;
       const net = (zkbCents(zkbEd.paid) || 0) - (zkbCents(zkbEd.refund) || 0);
-      let h = `<span>晚数 <b>${n || '—'}</b></span><span>房间 <b>${zkbEd.rooms.length} 间</b></span><span>间夜 <b>${n * zkbEd.rooms.length || '—'}</b></span><span>总房费 <b>${!zkbEd.rooms.length ? '—' : missing ? '待补' + (amt ? '（已填 ' + zkbYuan(amt) + '）' : '') : zkbYuan(amt) + ' 元'}</b></span><span>已收 <b>${zkbYuan(net)} 元</b></span>`;
+      let h = `<span>晚数 <b>${n || '—'}</b></span><span>房间 <b>${zkbEd.rooms.length} 间</b></span><span>间夜 <b>${n * zkbEd.rooms.length || '—'}</b></span><span>总房费 <b>${!zkbEd.rooms.length ? '—' : missing ? '待补' + (amt ? '（已填 ' + zkbYuan(amt) + '）' : '') : zkbYuan(amt) + ' 元'}</b></span>${exCents > 0 ? `<span>附加消费 <b>${zkbYuan(exCents)} 元</b></span>` : ''}<span>已收 <b>${zkbYuan(net)} 元</b></span>`;
       if (zkbEd.rooms.length && !missing) {
-        const o = amt - net;
+        const o = totalCents - net;
         h += o >= 0 ? `<span>待收 <b class="${o > 0 ? 'owe' : ''}">${zkbYuan(o)} 元</b></span>` : `<span class="bad">已多收 ${zkbYuan(-o)} 元，请核对</span>`;
       }
       box.innerHTML = h;
@@ -4644,13 +5149,24 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       if (!arrival.date && (arrival.time || arrival.port || arrival.ship)) arrival.date = r.checkin;
       if (!departure.date && (departure.time || departure.port || departure.ship)) departure.date = r.checkout;
       const tasks = (r.tasks || []).filter(t => t.text);
+      const extras = (r.extraCharges || [])
+        .filter(e => Number(e.amount) > 0)
+        .map(e => ({
+          id: e.id || zkbNewId(),
+          cat: ZKB_EXTRA_CATS.includes(e.cat) ? e.cat : '其他杂项',
+          name: String(e.name || '').trim(),
+          amount: Math.round(Number(e.amount) * 100) / 100,
+          date: zkbDateOK(e.date) ? e.date : r.checkin,
+        }));
+      const exCentsTot = extras.reduce((a, e) => a + (zkbCents(e.amount) || 0), 0);
       const pc = Math.round((paid || 0) * 100), rc = Math.round((refund || 0) * 100);
-      const tot = rms.reduce((a, x) => a + (zkbCents(x.amount) || 0), 0);
+      const tot = rms.reduce((a, x) => a + (zkbCents(x.amount) || 0), 0) + exCentsTot;
       const share = total => {
         let left = total;
         return rms.map((x, i) => {
           if (i === rms.length - 1) return left;
-          const v = tot > 0 ? Math.round(total * (zkbCents(x.amount) || 0) / tot) : (i === 0 ? total : 0);
+          const w = (zkbCents(x.amount) || 0) + (i === 0 ? exCentsTot : 0);
+          const v = tot > 0 ? Math.round(total * w / tot) : (i === 0 ? total : 0);
           left -= v; return v;
         });
       };
@@ -4670,6 +5186,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
           rec.refund = refund == null ? null : rs[i] / 100;
           rec.arrival = Object.assign({}, arrival); rec.departure = Object.assign({}, departure);
           rec.tasks = i === 0 ? tasks.map(y => Object.assign({}, y)) : [];
+          rec.extraCharges = i === 0 ? extras.map(y => Object.assign({}, y)) : [];
           rec.deleted = false; rec.deletedAt = ''; rec.updatedAt = t;
         });
         r._ids.forEach(id => {
@@ -5046,6 +5563,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       renderMatrix(catTotals);
       renderSandbox(catTotals);
       renderPmsAll();
+      populateYearSelects();
       renderLive(catTotals);
       renderExpense();
     }
@@ -5710,10 +6228,29 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
 
     function renderSandbox(catTotals) {
       const marginalV = calcTotalVarUnit(catTotals); // 单间夜全变动成本（含水电，直接联动「成本底盘」）
+      const seaLabor = Math.max(0, Math.min(sbFixed, Number(sbSeasonalLabor) || 0));
+      const rigidFixedTotal = Math.max(0, sbFixed - seaLabor) + sbDepr;
       const fixedTotal = sbFixed + sbDepr;
-      const monthlyFix = fixedTotal / 12;
 
-      let totAvail = 0, totNights = 0, totRev = 0, totVar = 0;
+      const slInp = document.getElementById("sb-seasonal-labor");
+      if (slInp && document.activeElement !== slInp) slInp.value = seaLabor;
+      const slHint = document.getElementById("sb-labor-hint");
+      if (slHint) slHint.textContent = seaLabor > 0 ? `刚性 ¥${(rigidFixedTotal / 10000).toFixed(2)}万 + 弹性 ¥${(seaLabor / 10000).toFixed(2)}万` : `刚性固定 ¥${(fixedTotal / 10000).toFixed(2)}万`;
+      document.querySelectorAll(".sb-sl-btn").forEach(b => {
+        const on = Number(b.dataset.sl) === seaLabor;
+        b.className = "sb-sl-btn px-2 py-0.5 rounded-full text-[10.5px] border cursor-pointer transition " + (
+          on ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+             : "border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:bg-[var(--secondary)]"
+        );
+      });
+      const mDesc = document.getElementById("sb-month-desc");
+      if (mDesc) {
+        mDesc.textContent = seaLabor > 0
+          ? `按 6 间房计算；刚性固定 ¥${fmt0(rigidFixedTotal)} 按月均摊（¥${fmt0(rigidFixedTotal / 12)}/月），季节性弹性人工 ¥${fmt0(seaLabor)} 按各月预计间夜占比分配（闭店月弹性人工 = ¥0）。`
+          : `按 6 间房计算；月均固定成本 = 全年固定费用 ÷ 12（¥${fmt0(fixedTotal / 12)}/月），可直观看出哪些淡季月份适合闭店止血。`;
+      }
+
+      let totAvail = 0, totNights = 0, totRev = 0, totVar = 0, totMFix = 0;
       const mRows = sbMonths.map((m, i) => {
         const avail = 6 * MONTH_DAYS[i];
         const effOcc = Math.min(100, Math.max(0, m.occ * (sbOccScale / 100)));
@@ -5722,19 +6259,23 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
         const rev = nights * effAdr;
         const varCost = nights * marginalV;
         const margin = rev - varCost;
-        const net = rev - (varCost + monthlyFix);
-        totAvail += avail; totNights += nights; totRev += rev; totVar += varCost;
-        return { m: i + 1, days: MONTH_DAYS[i], avail, effOcc, effAdr, nights, rev, varCost, margin, net };
+        const mFixObj = getMonthFixedCost(i);
+        const net = rev - (varCost + mFixObj.total);
+        totAvail += avail; totNights += nights; totRev += rev; totVar += varCost; totMFix += mFixObj.total;
+        return { m: i + 1, days: MONTH_DAYS[i], avail, effOcc, effAdr, nights, rev, varCost, margin, mFix: mFixObj.total, mSea: mFixObj.seasonal, net };
       });
 
       const totCost = totVar + sbFixed + sbDepr;
       const profit = totRev - totCost;
       const wAdr = totNights > 0 ? totRev / totNights : 0;
       const occ12 = totNights / totAvail;
-      const beNights = wAdr > marginalV ? fixedTotal / (wAdr - marginalV) : 0;
+      // 当拆出季节性弹性人工时，保本模型按「刚性固定 + 含弹性人工的单夜变动成本」计算（总利润与全年总成本严格守恒）
+      const effMarginalV = marginalV + (totNights > 0 ? seaLabor / totNights : 0);
+      const beFixedBase = rigidFixedTotal;
+      const beNights = wAdr > effMarginalV ? beFixedBase / (wAdr - effMarginalV) : 0;
       const beOcc = beNights / totAvail;
       const beRev = beNights * wAdr;
-      const beAdr = totNights > 0 ? fixedTotal / totNights + marginalV : 0;
+      const beAdr = totNights > 0 ? beFixedBase / totNights + effMarginalV : 0;
       const safety = totRev > 0 ? (totRev - beRev) / totRev : 0;
 
       document.getElementById("sb-rev").textContent = "¥" + fmt0(totRev);
@@ -5769,6 +6310,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
         <td class="py-1.5 px-2 text-right num font-medium text-[var(--primary)]">${fmt0(r.rev)}</td>
         <td class="py-1.5 px-2 text-right num text-[var(--muted-foreground)]">${fmt0(r.varCost)}</td>
         <td class="py-1.5 px-2 text-right num">${fmt0(r.margin)}</td>
+        <td class="py-1.5 px-2 text-right num text-[var(--muted-foreground)]" title="${r.mSea > 0 ? `含弹性人工 ¥${fmt0(r.mSea)}` : '纯刚性固定'}">${fmt0(r.mFix)}</td>
         <td class="py-1.5 pl-2 text-right num font-semibold ${r.net >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${r.net >= 0 ? '+' : ''}${fmt0(r.net)}</td>
       </tr>`).join("");
 
@@ -5782,6 +6324,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
         <td class="py-2 px-2 text-right num text-[var(--primary)]">${fmt0(totRev)}</td>
         <td class="py-2 px-2 text-right num">${fmt0(totVar)}</td>
         <td class="py-2 px-2 text-right num">${fmt0(totRev - totVar)}</td>
+        <td class="py-2 px-2 text-right num">${fmt0(totMFix)}</td>
         <td class="py-2 pl-2 text-right num ${profit >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${profit >= 0 ? '+' : ''}${fmt0(profit)}</td>
       </tr>`;
 
@@ -5797,7 +6340,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
         };
       });
 
-      sbLastCtx = { marginalV, fixedTotal, totAvail, wAdr, occ12, totRev };
+      sbLastCtx = { marginalV: effMarginalV, fixedTotal: beFixedBase, totAvail, wAdr, occ12, totRev };
       if (!beProbeCustom) {
         beProbeAdr = wAdr > 0 ? wAdr : 700;
         beProbeOcc = occ12;
@@ -6038,26 +6581,33 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       const elapsedDays = isPastMonth ? monthDays : (isCurMonth ? todayDay : 0);
       const spanDays = isPastMonth ? monthDays : (isCurMonth ? Math.min(monthDays, Math.max(todayDay, maxBookedDay)) : (hasData ? monthDays : 0));
 
-      // 读取「保本与分月沙盘」对应月份预算 & 当月单房全成本
+      // 读取「保本与分月沙盘」对应月份预算 & 当月单房全成本（含季节性人工拆分）
       const sbM = sbMonths[m - 1];
       const budOcc = Math.min(100, Math.max(0, sbM.occ * (sbOccScale / 100))) / 100;
       const budAdr = sbM.adr > 0 ? Math.max(0, sbM.adr + sbAdrDelta) : 0;
       const monthAvail = monthDays * 6;
       const budNights = monthAvail * budOcc;
       const budRev = budNights * budAdr;
-      const monthlyFix = (sbFixed + sbDepr) / 12;
+      const isClosedMonth = budRev <= 0;
+      const mFixObj = getMonthFixedCost(m - 1);
+      const monthlyFix = mFixObj.total;
 
       const soldNights = agg.soldNights;
       const actualRev = agg.roomRev;
       const availSpan = spanDays * 6;
       const actualAdr = soldNights > 0 ? actualRev / soldNights : 0;
       const actualOcc = availSpan > 0 ? soldNights / availSpan : 0;
-      const actualMargin = actualRev - soldNights * marginalV;
+      // 按每单真实人数（成人+儿童）与实际连住晚数精算变动成本；同时保留标准均值对比
+      const realVarCost = soldNights > 0 ? agg.realVarCost : 0;
+      const stdVarCost = soldNights * marginalV;
+      const realUnitVar = soldNights > 0 ? realVarCost / soldNights : marginalV;
+      const varDiffVsStd = realVarCost - stdVarCost;
+      const actualMargin = actualRev - realVarCost;
       const actualMRate = actualRev > 0 ? actualMargin / actualRev : 0;
 
       // 当月单房全成本（仅作参考展示，不触发淡季破价红警）
       const denomNights = Math.max(budNights, soldNights, 1);
-      const monthlyFullUnitCost = marginalV + monthlyFix / denomNights;
+      const monthlyFullUnitCost = realUnitVar + monthlyFix / denomNights;
 
       // 连续空房天数（仅统计已过去的日期 1..elapsedDays，避免未来日期误报）
       let maxZeroStreak = 0, curZero = 0;
@@ -6090,9 +6640,13 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
         missEl.classList.add("hidden");
       }
 
-      document.getElementById("lv-alert-meta").textContent = `由住客登记实时聚合 · 边际变动成本 ¥${marginalV.toFixed(1)} · 当月单房全成本参考 ¥${Math.round(monthlyFullUnitCost)}`;
+      const commHint = agg.commTotal > 0 ? ` · 已扣渠道佣金 ¥${fmt0(agg.commTotal)}` : "";
+      const refHint = agg.refundTotal > 0 ? ` · 已冲退款 ¥${fmt0(agg.refundTotal)}` : "";
+      document.getElementById("lv-alert-meta").textContent = `由住客登记实时聚合 · ${soldNights > 0 ? `真实单夜变动 ¥${realUnitVar.toFixed(1)}` : `基准变动 ¥${marginalV.toFixed(1)}`}${commHint}${refHint}`;
       document.getElementById("lv-marg-badge").textContent = `当月单房全成本参考 ¥${Math.round(monthlyFullUnitCost)}/间夜`;
-      document.getElementById("lv-bud-ref").textContent = `${y}年${m}月预算（联动「保本与分月沙盘」）：出租率 ${fmtP(budOcc)} · 均价 ¥${fmt0(budAdr)} · 目标营收 ¥${fmt0(budRev)}（${budNights.toFixed(1)} 间夜）`;
+      document.getElementById("lv-bud-ref").textContent = isClosedMonth
+        ? `${y}年${m}月为季节性闭店月 · 月度刚性固定成本 ¥${fmt0(monthlyFix)}${sbSeasonalLabor > 0 ? "（已自动免除淡季弹性人工）" : ""}`
+        : `${y}年${m}月预算（联动「保本与分月沙盘」）：出租率 ${fmtP(budOcc)} · 均价 ¥${fmt0(budAdr)} · 目标营收 ¥${fmt0(budRev)}（${budNights.toFixed(1)} 间夜）`;
 
       document.getElementById("lv-act-adr").textContent = actualAdr > 0 ? "¥" + fmt0(actualAdr) : "—";
       if (budAdr > 0) {
@@ -6101,7 +6655,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
           : `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-medium ${diffAdr >= 0 ? "bg-[var(--success)]/12 text-[var(--success)]" : "bg-[var(--error)]/12 text-[var(--error)]"}">${diffAdr >= 0 ? "+¥" : "-¥"}${Math.abs(diffAdr)}</span>`;
         document.getElementById("lv-bud-adr").innerHTML = `<span>预算 ¥${fmt0(budAdr)}</span>${adrPill}`;
       } else {
-        document.getElementById("lv-bud-adr").textContent = "本月无预算(闭店)";
+        document.getElementById("lv-bud-adr").textContent = agg.commTotal > 0 ? `闭店月 · 已扣佣金 ¥${fmt0(agg.commTotal)}` : "闭店月（无房价预算）";
       }
       document.getElementById("lv-act-occ").textContent = hasData ? fmtP(actualOcc) : "0.0%";
       if (budOcc > 0 && hasData) {
@@ -6109,12 +6663,26 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
         const occPill = `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-medium ${diffOcc >= 0 ? "bg-[var(--success)]/12 text-[var(--success)]" : "bg-[var(--warning)]/12 text-[var(--warning)]"}">${diffOcc >= 0 ? "+" : ""}${diffOcc.toFixed(1)}%</span>`;
         document.getElementById("lv-bud-occ").innerHTML = `<span>预算 ${fmtP(budOcc)}</span>${occPill}`;
       } else {
-        document.getElementById("lv-bud-occ").textContent = `预算 ${fmtP(budOcc)} · 已售 ${soldNights}/${availSpan || monthAvail} 间夜`;
+        document.getElementById("lv-bud-occ").textContent = isClosedMonth
+          ? `闭店月 · 临时售出 ${soldNights} 间夜`
+          : `预算 ${fmtP(budOcc)} · 已售 ${soldNights}/${availSpan || monthAvail} 间夜`;
       }
       document.getElementById("lv-act-margin").textContent = (actualMargin >= 0 ? "¥" : "-¥") + fmt0(Math.abs(actualMargin));
-      document.getElementById("lv-act-mrate").innerHTML = `<span>毛利率</span> <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-medium bg-[var(--secondary)] text-[var(--foreground)]">${fmtP(actualMRate)}</span>`;
-      document.getElementById("lv-bud-rev").textContent = "¥" + fmt0(budRev);
-      document.getElementById("lv-bud-nights").textContent = `预算 ${budNights.toFixed(1)} 间夜 / 可售 ${monthAvail} 间夜`;
+      const varCompareTxt = soldNights > 0 && Math.abs(varDiffVsStd) >= 1
+        ? ` · 实算变动 ¥${realUnitVar.toFixed(0)}/夜(${varDiffVsStd <= 0 ? "省" : "多"}¥${fmt0(Math.abs(varDiffVsStd))})`
+        : "";
+      document.getElementById("lv-act-mrate").innerHTML = `<span>毛利率</span> <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-medium bg-[var(--secondary)] text-[var(--foreground)]">${fmtP(actualMRate)}</span><span class="text-[10.5px] text-slate-400">${varCompareTxt}</span>`;
+
+      const budTileLbl = document.getElementById("lv-bud-tile-lbl");
+      if (isClosedMonth) {
+        if (budTileLbl) budTileLbl.textContent = "本月经营状态";
+        document.getElementById("lv-bud-rev").textContent = "本月闭店";
+        document.getElementById("lv-bud-nights").textContent = `固定成本 ¥${fmt0(monthlyFix)}/月${actualRev > 0 ? ` · 增收 ¥${fmt0(actualRev)}` : ""}`;
+      } else {
+        if (budTileLbl) budTileLbl.textContent = "本月预算目标";
+        document.getElementById("lv-bud-rev").textContent = "¥" + fmt0(budRev);
+        document.getElementById("lv-bud-nights").textContent = `预算 ${budNights.toFixed(1)} 间夜 / 可售 ${monthAvail} 间夜`;
+      }
 
       // ---------- 每日台账渲染（由住客登记自动聚合，点击日期展开订单明细） ----------
       const displayEndDay = isPastMonth ? monthDays : (isCurMonth ? Math.min(monthDays, Math.max(todayDay, maxBookedDay)) : maxBookedDay);
@@ -6154,11 +6722,12 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
                   <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] font-semibold text-[var(--foreground)]">${escHtml(bk.roomName)}</span>
                   <span class="font-semibold text-[var(--foreground)]">${escHtml(bk.guestName)}</span>
                   <span class="text-[var(--muted-foreground)]">${escHtml(bk.channel)}</span>
+                  <span class="text-[var(--muted-foreground)] num">${bk.adults}人·${bk.nights}晚</span>
                   <span class="text-[var(--muted-foreground)] num">${bk.checkIn.slice(5)} → ${bk.checkOut.slice(5)}</span>
                   <span class="px-1.5 py-0.5 rounded-full bg-[var(--secondary)] text-[10px]">${bk.status}</span>
                 </div>
                 <div class="flex items-center gap-2.5 text-[11px]">
-                  <span class="num font-semibold text-[var(--foreground)]">当晚折算 ¥${fmt0(bk.perNight)}</span>
+                  <span class="num font-semibold text-[var(--foreground)]">当晚到手 ¥${fmt0(bk.perNight)}${bk.commPerNight > 0.5 ? ` <span class="font-normal text-[var(--muted-foreground)]">(扣佣 ¥${fmt0(bk.commPerNight)})</span>` : ""}</span>
                   <button type="button" data-lv-edit="${bk.id}" class="lv-edit-bk px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-medium cursor-pointer">编辑订单</button>
                 </div>
               </div>
@@ -6213,7 +6782,28 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
 
       const pBadge = document.getElementById("lv-pace-badge");
       const dotBadge = (dotColor, bgCls, txt) => `<span class="status-dot ${dotColor}"></span>${txt}`;
-      if (!hasData) {
+      const closedBanner = document.getElementById("lv-closed-banner");
+      const paceBars = document.getElementById("lv-pace-bars");
+      const paceGrid = document.getElementById("lv-pace-grid");
+      if (isClosedMonth) {
+        if (closedBanner) closedBanner.classList.remove("hidden");
+        if (paceBars) paceBars.classList.add("hidden");
+        if (paceGrid) paceGrid.classList.add("hidden");
+        pBadge.innerHTML = dotBadge("bg-[var(--warning)]", "", "本月闭店");
+        pBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-[var(--warning)]/14 text-[var(--warning)]";
+        const closedDescEl = document.getElementById("lv-closed-desc");
+        if (closedDescEl) {
+          closedDescEl.textContent = `${m} 月在「预算与保本沙盘」设为季节性闭店（月度刚性固定成本 ¥${fmt0(monthlyFix)}${sbSeasonalLabor > 0 ? "，淡季弹性人工已按 ¥0 计" : ""}）。` +
+            (hasData ? `当前临时接待产生 ${soldNights} 间夜、到手营收 ¥${fmt0(actualRev)}（毛利 ¥${fmt0(actualMargin)}），均属额外减亏增收。` : `本月无需追赶营收进度，若临时接待产生订单将自动按额外增收计入台账与财报。`);
+        }
+      } else {
+        if (closedBanner) closedBanner.classList.add("hidden");
+        if (paceBars) paceBars.classList.remove("hidden");
+        if (paceGrid) paceGrid.classList.remove("hidden");
+      }
+      if (isClosedMonth) {
+        // 已由闭店横幅承接展示
+      } else if (!hasData) {
         pBadge.innerHTML = dotBadge("bg-[var(--muted-foreground)]", "", "待录入台账");
         pBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)]";
         document.getElementById("lv-pace-note").textContent = "录入每日售出间数和营收后，自动对比时间进度与预算进度。";
@@ -6530,6 +7120,155 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
           <td class="py-2 pl-2 text-right num ${occCls}">${occText}</td>
         </tr>`;
       }).join("");
+
+      // ---------- 模块四：渠道结构、直订率与佣金设置 ----------
+      const yAggForCh = liveChannelScope === "year" ? getYearRevenueFromBookings(y) : agg;
+      const chList = yAggForCh.channels || [];
+      const chTotNights = chList.reduce((s, c) => s + c.nights, 0);
+      const chDirectN = chList.filter(c => c.direct).reduce((s, c) => s + c.nights, 0);
+      const chDirectRev = chList.filter(c => c.direct).reduce((s, c) => s + c.netRev, 0);
+      const chOtaN = chTotNights - chDirectN;
+      const chOtaRev = chList.filter(c => !c.direct).reduce((s, c) => s + c.netRev, 0);
+      const chGrossTot = chList.reduce((s, c) => s + c.grossRev, 0);
+      const chRefTot = chList.reduce((s, c) => s + c.refund, 0);
+      const chCommTot = chList.reduce((s, c) => s + c.comm, 0);
+      const chNetTot = chList.reduce((s, c) => s + c.netRev, 0);
+
+      const commChk = document.getElementById("lv-comm-toggle");
+      if (commChk) commChk.checked = commAutoDeduct;
+      const commBadge = document.getElementById("lv-ch-comm-badge");
+      if (commBadge) {
+        commBadge.textContent = commAutoDeduct ? "按渠道自动扣佣" : "已按到手价录单（不扣佣）";
+        commBadge.className = "px-2 py-0.5 rounded-full text-[11px] font-medium " + (commAutoDeduct ? "bg-[var(--primary)]/10 text-[var(--primary)]" : "bg-[var(--secondary)] text-[var(--muted-foreground)]");
+      }
+      const chBtnM = document.getElementById("lv-ch-scope-m");
+      const chBtnY = document.getElementById("lv-ch-scope-y");
+      const scOn = "px-2.5 py-1 rounded-full font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]";
+      const scOff = "px-2.5 py-1 rounded-full font-medium cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+      if (chBtnM) chBtnM.className = liveChannelScope === "month" ? scOn : scOff;
+      if (chBtnY) chBtnY.className = liveChannelScope === "year" ? scOn : scOff;
+
+      // 渲染佣金比例编辑网格（仅非聚焦时刷新）
+      const commBox = document.getElementById("lv-comm-inputs");
+      if (commBox && !commBox.contains(document.activeElement)) {
+        const editableChs = ["携程", "美团", "飞猪", "抖音", "其他"];
+        commBox.innerHTML = editableChs.map(ch => `
+          <label class="flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+            <span class="text-[var(--muted-foreground)]">${ch}</span>
+            <span class="inline-flex items-center gap-0.5"><input data-commch="${ch}" type="number" min="0" max="50" step="0.1" value="${Number(channelCommRates[ch] || 0)}" class="lv-comm-inp w-12 text-right num font-semibold bg-transparent outline-none" /><span class="text-[var(--muted-foreground)]">%</span></span>
+          </label>`).join("");
+        commBox.querySelectorAll(".lv-comm-inp").forEach(inp => {
+          inp.onchange = () => {
+            const v = parseFloat(inp.value);
+            channelCommRates[inp.dataset.commch] = isFinite(v) && v >= 0 ? Math.min(50, v) : 0;
+            renderAll();
+          };
+        });
+      }
+
+      document.getElementById("lv-ch-direct-pct").textContent = chTotNights > 0 ? fmtP(chDirectN / chTotNights) : "0.0%";
+      document.getElementById("lv-ch-direct-sub").textContent = `直订 ${chDirectN} 间夜 · 到手 ¥${fmt0(chDirectRev)}`;
+      document.getElementById("lv-ch-ota-pct").textContent = chTotNights > 0 ? fmtP(chOtaN / chTotNights) : "0.0%";
+      document.getElementById("lv-ch-ota-sub").textContent = `OTA ${chOtaN} 间夜 · 到手 ¥${fmt0(chOtaRev)}`;
+      document.getElementById("lv-ch-comm-amt").textContent = "¥" + fmt0(chCommTot);
+      document.getElementById("lv-ch-comm-sub").textContent = `占毛房费 ${chGrossTot > 0 ? fmtP(chCommTot / chGrossTot) : "0.0%"} · 部分退款 ¥${fmt0(chRefTot)}`;
+
+      const chBody = document.getElementById("lv-ch-body");
+      const chFoot = document.getElementById("lv-ch-foot");
+      if (!chList.length) {
+        chBody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-[var(--muted-foreground)]">${liveChannelScope === "year" ? `${y} 年` : `${y}年${m}月`}暂无有效住客订单，录单后将自动生成各渠道占比与佣金分析。</td></tr>`;
+        chFoot.innerHTML = "";
+      } else {
+        chBody.innerHTML = chList.map(c => {
+          const share = chTotNights > 0 ? c.nights / chTotNights : 0;
+          const adr = c.nights > 0 ? c.netRev / c.nights : 0;
+          const rateTxt = c.commRate > 0 ? `${(c.commRate * 100).toFixed(1)}%` : "0%";
+          return `<tr class="border-b border-[var(--border)]/60 hover:bg-[var(--secondary)]/30">
+            <td class="py-2 pr-2 font-medium">${escHtml(c.channel)}</td>
+            <td class="py-2 px-2 text-center"><span class="px-1.5 py-0.5 rounded-full text-[10.5px] font-medium ${c.direct ? "bg-[var(--success)]/12 text-[var(--success)]" : "bg-[var(--warning)]/14 text-[var(--warning)]"}">${c.direct ? "直订" : `OTA ${rateTxt}`}</span></td>
+            <td class="py-2 px-2 text-right num">${c.orderCount}</td>
+            <td class="py-2 px-2 text-right num whitespace-nowrap">${c.nights} 间夜 <span class="text-[var(--muted-foreground)]">(${fmtP(share)})</span></td>
+            <td class="py-2 px-2 text-right num text-[var(--muted-foreground)]">¥${fmt0(c.grossRev)}</td>
+            <td class="py-2 px-2 text-right num ${c.refund > 0 ? "text-[var(--warning)]" : "text-[var(--muted-foreground)]"}">${c.refund > 0 ? "-¥" + fmt0(c.refund) : "—"}</td>
+            <td class="py-2 px-2 text-right num ${c.comm > 0 ? "text-[var(--error)]" : "text-[var(--muted-foreground)]"}">${c.comm > 0 ? "-¥" + fmt0(c.comm) : "—"}</td>
+            <td class="py-2 px-2 text-right num font-semibold text-[var(--foreground)]">¥${fmt0(c.netRev)}</td>
+            <td class="py-2 pl-2 text-right num">¥${fmt0(adr)}</td>
+          </tr>`;
+        }).join("");
+        chFoot.innerHTML = `<tr class="font-semibold bg-[var(--secondary)]/60">
+          <td class="py-2 pr-2" colspan="2">合计（${liveChannelScope === "year" ? `${y}全年` : `${m}月`}）</td>
+          <td class="py-2 px-2 text-right num">${chList.reduce((s, c) => s + c.orderCount, 0)}</td>
+          <td class="py-2 px-2 text-right num">${chTotNights} 间夜 (100%)</td>
+          <td class="py-2 px-2 text-right num">¥${fmt0(chGrossTot)}</td>
+          <td class="py-2 px-2 text-right num">${chRefTot > 0 ? "-¥" + fmt0(chRefTot) : "—"}</td>
+          <td class="py-2 px-2 text-right num text-[var(--error)]">${chCommTot > 0 ? "-¥" + fmt0(chCommTot) : "—"}</td>
+          <td class="py-2 px-2 text-right num text-[var(--primary)]">¥${fmt0(chNetTot)}</td>
+          <td class="py-2 pl-2 text-right num">${chTotNights > 0 ? "¥" + fmt0(chNetTot / chTotNights) : "—"}</td>
+        </tr>`;
+      }
+
+      // ---------- 模块五：理论变动成本（按真实人数/晚数）vs 日常流水实际支出差异 ----------
+      const mLogsForVar = expenseLogs.filter(x => (Number(x.year) || CUR_YEAR) === y && Number(x.month) === m && x.dir !== "in" && x.group !== "其他业务收入");
+      const actualVarCats = emptyTheoVarCats();
+      mLogsForVar.forEach(x => {
+        const amt = Number(x.amount) || 0;
+        if (x.cat === "客房水电能耗") actualVarCats["客房水电能耗"] += amt;
+        else if (x.cat === "客房耗材与洗护") actualVarCats["客房耗材与洗护"] += amt;
+        else if (x.cat === "布草洗涤与运费") actualVarCats["布草洗涤与运费"] += amt;
+        else if (x.cat === "早餐食材" || x.cat === "早餐与客用饮品" || x.cat === "客用餐饮与伴手礼") actualVarCats["早餐食材"] += amt;
+        else if (x.cat === "客房饮品与迷你吧") actualVarCats["客房饮品与迷你吧"] += amt;
+        else if (x.cat === "离店伴手礼") actualVarCats["离店伴手礼"] += amt;
+        else if (x.cat === "客用接送与车票") actualVarCats["客用接送与车票"] += amt;
+        else if (x.group === "主营业务成本") actualVarCats["客房耗材与洗护"] += amt;
+      });
+      const totTheoVar = THEO_VAR_CAT_KEYS.reduce((s, k) => s + (agg.theoVarCats[k] || 0), 0);
+      const totActVar = THEO_VAR_CAT_KEYS.reduce((s, k) => s + (actualVarCats[k] || 0), 0);
+      const totVarDiff = totActVar - totTheoVar;
+
+      const diffBadge = document.getElementById("lv-var-diff-badge");
+      if (diffBadge) {
+        const diffRatio = totTheoVar > 0 ? (totVarDiff / totTheoVar) : 0;
+        diffBadge.textContent = totTheoVar === 0 && totActVar === 0
+          ? "本月暂无数据"
+          : `实记较理论 ${totVarDiff >= 0 ? "+¥" : "-¥"}${fmt0(Math.abs(totVarDiff))}${totTheoVar > 0 ? ` (${totVarDiff >= 0 ? "+" : ""}${(diffRatio * 100).toFixed(0)}%)` : ""}`;
+        diffBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-medium num " + (
+          totTheoVar > 0 && diffRatio > 0.15 ? "bg-[var(--error)]/12 text-[var(--error)]"
+          : totTheoVar > 0 && totActVar === 0 ? "bg-[var(--warning)]/14 text-[var(--warning)]"
+          : "bg-[var(--secondary)] text-[var(--muted-foreground)]"
+        );
+      }
+      document.getElementById("lv-var-body").innerHTML = THEO_VAR_CAT_KEYS.map(cat => {
+        const tv = agg.theoVarCats[cat] || 0;
+        const av = actualVarCats[cat] || 0;
+        const dv = av - tv;
+        let statusH = `<span class="px-2 py-0.5 rounded-full text-[10.5px] bg-[var(--secondary)] text-[var(--muted-foreground)]">无发生</span>`;
+        if (tv > 1 && av === 0) {
+          statusH = `<span class="px-2 py-0.5 rounded-full text-[10.5px] bg-[var(--warning)]/14 text-[var(--warning)]">可能漏记流水</span>`;
+        } else if (tv > 0 && dv / tv > 0.15) {
+          statusH = `<span class="px-2 py-0.5 rounded-full text-[10.5px] bg-[var(--error)]/12 text-[var(--error)] font-medium">超支 +${((dv / tv) * 100).toFixed(0)}%</span>`;
+        } else if (tv > 0 && dv / tv < -0.25) {
+          statusH = `<span class="px-2 py-0.5 rounded-full text-[10.5px] bg-[var(--warning)]/14 text-[var(--warning)]">偏低/延后结算</span>`;
+        } else if (tv > 0 || av > 0) {
+          statusH = `<span class="px-2 py-0.5 rounded-full text-[10.5px] bg-[var(--success)]/12 text-[var(--success)]">正常受控</span>`;
+        }
+        return `<tr class="border-b border-[var(--border)]/60 hover:bg-[var(--secondary)]/30">
+          <td class="py-2 pr-2 font-medium">${cat}</td>
+          <td class="py-2 px-2 text-right num text-[var(--muted-foreground)]">¥${fmt0(tv)}</td>
+          <td class="py-2 px-2 text-right num font-medium">¥${fmt0(av)}</td>
+          <td class="py-2 px-2 text-right num font-medium ${dv > tv * 0.15 && av > 0 ? "text-[var(--error)]" : (dv < 0 ? "text-[var(--success)]" : "text-[var(--muted-foreground)]")}">${dv >= 0 ? "+¥" : "-¥"}${fmt0(Math.abs(dv))}</td>
+          <td class="py-2 pl-2 text-center whitespace-nowrap">${statusH}</td>
+        </tr>`;
+      }).join("");
+      document.getElementById("lv-var-foot").innerHTML = `<tr class="font-semibold bg-[var(--secondary)]/60">
+        <td class="py-2 pr-2">合计（含客房水电）</td>
+        <td class="py-2 px-2 text-right num">¥${fmt0(totTheoVar)}</td>
+        <td class="py-2 px-2 text-right num">¥${fmt0(totActVar)}</td>
+        <td class="py-2 px-2 text-right num ${totVarDiff > 0 ? "text-[var(--error)]" : "text-[var(--success)]"}">${totVarDiff >= 0 ? "+¥" : "-¥"}${fmt0(Math.abs(totVarDiff))}</td>
+        <td class="py-2 pl-2 text-center text-[11px] font-normal text-[var(--muted-foreground)]">${soldNights > 0 ? `${soldNights} 间夜精算` : "—"}</td>
+      </tr>`;
+      document.getElementById("lv-var-note").textContent = soldNights === 0
+        ? `提示：${y}年${m}月尚无有效住客订单，录单后将按每单真实人数（成人+儿童）与实际连住晚数精算理论变动成本，并与「财务利润 → 日常收支流水」自动比对差异。`
+        : `口径对账：本月「每日经营」按真实人数/连住精算理论变动成本 ¥${fmt0(totTheoVar)}（较标准均值 ¥${fmt0(stdVarCost)} ${varDiffVsStd <= 0 ? "节省" : "多出"} ¥${fmt0(Math.abs(varDiffVsStd))}）；而「财务利润表」按日常流水实记变动支出 ¥${fmt0(totActVar)}（含水电），两者差额 ${totVarDiff >= 0 ? "+" : "-"}¥${fmt0(Math.abs(totVarDiff))} 即为两张表利润差异的主要来源（批量囤货、跨月电费或漏记流水都会体现在此）。`;
     }
 
     function getGroupCats(dir, group) {
@@ -6773,13 +7512,38 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       cashEl.className = "text-xl font-semibold num mt-1.5 tracking-tight " + (cur.netCash >= 0 ? "text-[var(--success)]" : "text-[var(--error)]");
       document.getElementById("usali-cash-sub").textContent = `净现率 ${pctOf(cur.netCash, cur.totalRev)}`;
 
+      // 客房资金对账（应收 vs 实收 vs 待收尾款，随 本月 / 全年累计 视角切换）
+      const arSrc = isMo ? mAgg : yAgg;
+      const arRec = arSrc.receivable || 0;
+      const arPaid = arSrc.received || 0;
+      const arOwe = arSrc.pendingOwe || 0;
+      const arRate = arRec > 0 ? arPaid / arRec : null;
+      document.getElementById("usali-ar-sub").textContent = `${y}年 · ${scopeTag}口径：按入住夜对比客户净应付账单与实际回款，及时核对未收齐尾款`;
+      document.getElementById("usali-ar-rec").textContent = "¥" + fmt0(arRec);
+      document.getElementById("usali-ar-rec-sub").textContent = `净房费 ¥${fmt0(arSrc.grossRoomRev - arSrc.refundTotal)}${arSrc.extraRev > 0 ? ` + 附加/违约 ¥${fmt0(arSrc.extraRev)}` : ""}`;
+      document.getElementById("usali-ar-paid").textContent = "¥" + fmt0(arPaid);
+      document.getElementById("usali-ar-paid-sub").textContent = arSrc.refundTotal > 0 ? `已冲减部分退款 ¥${fmt0(arSrc.refundTotal)}` : "已收款 − 已退款";
+      const arOweEl = document.getElementById("usali-ar-owe");
+      arOweEl.textContent = "¥" + fmt0(arOwe);
+      arOweEl.className = "text-lg font-bold num mt-1 " + (arOwe > 0.5 ? "text-[var(--warning)]" : "text-[var(--success)]");
+      document.getElementById("usali-ar-owe-sub").textContent = arOwe > 0.5 ? `${arSrc.oweOrderCount || 1} 笔待收尾款` : "全部已结清";
+      document.getElementById("usali-ar-rate").textContent = arRate === null ? "—" : fmtP(arRate);
+      document.getElementById("usali-ar-rate-sub").textContent = arSrc.commTotal > 0 ? `另扣渠道佣金 ¥${fmt0(arSrc.commTotal)}` : (commAutoDeduct ? "直订 0 佣金" : "已按到手价录单");
+
       // 海春暖院｜酒店标准损益表（USALI 简版·含房租口径）+ 2027 全年预算对比
       document.getElementById("pnl-th-mo").textContent = `${y}年${m}月`;
       const bud27 = calcUSALIBudget27(getCostCatTotals(), deprYear);
-      const extraNote = mAgg.extraRev > 0 ? ` · 含订单附加 ¥${fmt0(mAgg.extraRev)}` : "";
+      const roomNotes = [];
+      if (mAgg.refundTotal > 0) roomNotes.push(`冲退 ¥${fmt0(mAgg.refundTotal)}`);
+      if (mAgg.commTotal > 0) roomNotes.push(`扣佣 ¥${fmt0(mAgg.commTotal)}`);
+      const roomNoteTxt = roomNotes.length ? ` · 已${roomNotes.join("、")}` : (commAutoDeduct ? "" : " · 到手价口径");
+      const extraParts = [];
+      if (mAgg.orderExtraRev > 0) extraParts.push(`订单附加 ¥${fmt0(mAgg.orderExtraRev)}`);
+      if (mAgg.cancelFeeRev > 0) extraParts.push(`取消留存定金 ¥${fmt0(mAgg.cancelFeeRev)}`);
+      const extraNote = extraParts.length ? ` · 含${extraParts.join("+")}` : "";
       const pnlRows = [
         { lbl: "一、营业总收入", mv: mPnl.totalRev, yv: yPnl.totalRev, bv: bud27.rev, bold: true, ref: "100%" },
-        { lbl: "　其中：客房业务收入（联动住客登记）", mv: mPnl.roomRev, yv: yPnl.roomRev, bv: bud27.roomRev, sub: true, ref: "—" },
+        { lbl: `　其中：客房业务收入（联动住客登记${roomNoteTxt}）`, mv: mPnl.roomRev, yv: yPnl.roomRev, bv: bud27.roomRev, sub: true, ref: "—" },
         { lbl: `　其中：其他业务收入（流水+订单附加${extraNote}）`, mv: mPnl.otherRev, yv: yPnl.otherRev, bv: null, sub: true, ref: "—" },
         { lbl: "二、减：部门直接成本", mv: -mPnl.deptDirect, yv: -yPnl.deptDirect, bv: -bud27.deptDirect, isExp: true, ref: "10%–15%" },
         { lbl: "　其中：客房耗材与洗护", mv: -mPnl.cConsumables, yv: -yPnl.cConsumables, bv: -bud27.cConsumables, sub: true, isExp: true, ref: "—" },
@@ -6859,6 +7623,143 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
         </tr>`;
       }).join("");
 
+
+      // 新增：1–12 月营收 / GOP / 净利趋势与上年同比（SVG 图表 + 点击月份切换）
+      const prevYear = y - 1;
+      const prevAggY = getYearRevenueFromBookings(prevYear);
+      const prevLogsY = expenseLogs.filter(x => (Number(x.year) || CUR_YEAR) === prevYear);
+      const useCtrip26Fallback = (prevYear === 2026 && prevAggY.soldNights === 0 && prevLogsY.length === 0);
+      const trendSeries = [];
+      for (let mo = 1; mo <= 12; mo++) {
+        const curMoAgg = yAgg.monthly[mo - 1];
+        const curMoLogs = yrLogs.filter(x => Number(x.month) === mo);
+        const curMoPnl = calcPnL(curMoAgg.roomRev, curMoLogs, deprYear / 12, curMoAgg.extraRev);
+        let prevRev = 0;
+        if (useCtrip26Fallback) {
+          const cr = CTRIP_ROWS[mo - 1];
+          prevRev = cr ? Math.max(0, (Number(cr.ord) || 0) + (Number(cr.adj) || 0)) : 0;
+        } else {
+          const pAggM = prevAggY.monthly[mo - 1];
+          const pLogsM = prevLogsY.filter(x => Number(x.month) === mo);
+          const pPnlM = calcPnL(pAggM.roomRev, pLogsM, deprYear / 12, pAggM.extraRev);
+          prevRev = pPnlM.totalRev;
+        }
+        trendSeries.push({
+          mo,
+          nights: curMoAgg.soldNights,
+          rev: curMoPnl.totalRev,
+          prevRev,
+          gop: curMoPnl.gop,
+          net: curMoPnl.netProfit,
+        });
+      }
+      const totCurRevY = trendSeries.reduce((s, r) => s + r.rev, 0);
+      const totPrevRevY = trendSeries.reduce((s, r) => s + r.prevRev, 0);
+      const yoyBadge = document.getElementById("exp-trend-yoy");
+      if (yoyBadge) {
+        if (totPrevRevY > 0) {
+          const yoy = (totCurRevY - totPrevRevY) / totPrevRevY;
+          yoyBadge.textContent = `较 ${prevYear}年 ${yoy >= 0 ? "+" : ""}${(yoy * 100).toFixed(1)}%`;
+          yoyBadge.className = "px-2 py-0.5 rounded-full text-[11px] font-medium num " + (yoy >= 0 ? "bg-[var(--success)]/12 text-[var(--success)]" : "bg-[var(--error)]/12 text-[var(--error)]");
+        } else {
+          yoyBadge.textContent = `${prevYear}年暂无对比基数`;
+          yoyBadge.className = "px-2 py-0.5 rounded-full text-[11px] font-medium bg-[var(--secondary)] text-[var(--muted-foreground)] num";
+        }
+      }
+      const trendNote = document.getElementById("exp-trend-note");
+      if (trendNote) {
+        trendNote.textContent = useCtrip26Fallback
+          ? `上年对比基线：2026 年暂未在住客簿录单，自动引用看板内置「2026 携程实际分月到手营收」作同比参考；点击任意月份可切换上方报表。`
+          : `上年对比基线：直接读取 ${prevYear} 年真实住客订单与收支流水；点击任意月份可快速切换上方报表。`;
+      }
+
+      // 绘制 12 个月 SVG 组合图（柱状：当年营收 & 上年对比；折线：GOP & 净利）
+      const svgBox = document.getElementById("exp-trend-svg");
+      if (svgBox) {
+        const W = 760, H = 220, padL = 52, padR = 16, padT = 18, padB = 30;
+        const pW = W - padL - padR, pH = H - padT - padB;
+        const maxPos = Math.max(10000, ...trendSeries.flatMap(r => [r.rev, r.prevRev, r.gop, r.net]));
+        const minNeg = Math.min(0, ...trendSeries.flatMap(r => [r.gop, r.net]));
+        const rawSpan = maxPos - minNeg;
+        const step = rawSpan <= 40000 ? 10000 : (rawSpan <= 100000 ? 20000 : (rawSpan <= 250000 ? 50000 : 100000));
+        const yMax = Math.ceil(maxPos / step) * step;
+        const yMin = minNeg < 0 ? Math.floor(minNeg / step) * step : 0;
+        const sy = v => padT + ((yMax - v) / Math.max(1, yMax - yMin)) * pH;
+        const y0 = sy(0);
+        const colW = pW / 12;
+
+        const yTicks = [];
+        for (let v = yMin; v <= yMax + 1; v += step) yTicks.push(v);
+        const gridH = yTicks.map(v => {
+          const yy = sy(v).toFixed(1);
+          const lbl = v === 0 ? "0" : `${v < 0 ? "-" : ""}${(Math.abs(v) / 10000).toFixed(Math.abs(v) % 10000 === 0 ? 0 : 1)}万`;
+          return `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="${v === 0 ? '#A8A29E' : '#E8E3DA'}" stroke-dasharray="${v === 0 ? '' : '3 3'}" stroke-width="${v === 0 ? 1.2 : 1}"/>
+            <text x="${padL - 7}" y="${Number(yy) + 3.5}" text-anchor="end" font-size="10" fill="#78716C">${lbl}</text>`;
+        }).join("");
+
+        const barsH = trendSeries.map((r, idx) => {
+          const cx = padL + colW * idx + colW / 2;
+          const bw = Math.min(16, colW * 0.28);
+          const pHgt = Math.max(0, y0 - sy(r.prevRev));
+          const cHgt = Math.max(0, y0 - sy(r.rev));
+          const isCur = r.mo === m;
+          return `<g data-trend-mo="${r.mo}" class="exp-trend-hit cursor-pointer">
+            ${isCur ? `<rect x="${(padL + colW * idx + 3).toFixed(1)}" y="${padT}" width="${(colW - 6).toFixed(1)}" height="${pH}" rx="6" fill="#EFECE5" opacity="0.65"/>` : ""}
+            <rect x="${(cx - bw - 1.5).toFixed(1)}" y="${sy(r.prevRev).toFixed(1)}" width="${bw.toFixed(1)}" height="${pHgt.toFixed(1)}" rx="2.5" fill="#D6D0C4"/>
+            <rect x="${(cx + 1.5).toFixed(1)}" y="${sy(r.rev).toFixed(1)}" width="${bw.toFixed(1)}" height="${cHgt.toFixed(1)}" rx="2.5" fill="${isCur ? '#1C1917' : '#44403C'}"/>
+            <text x="${cx.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" font-weight="${isCur ? '700' : '500'}" fill="${isCur ? '#1C1917' : '#78716C'}">${r.mo}月</text>
+          </g>`;
+        }).join("");
+
+        const gopPts = trendSeries.map((r, i) => `${(padL + colW * i + colW / 2).toFixed(1)},${sy(r.gop).toFixed(1)}`).join(" ");
+        const netPts = trendSeries.map((r, i) => `${(padL + colW * i + colW / 2).toFixed(1)},${sy(r.net).toFixed(1)}`).join(" ");
+        const dotsH = trendSeries.map((r, i) => {
+          const cx = (padL + colW * i + colW / 2).toFixed(1);
+          return `<circle cx="${cx}" cy="${sy(r.gop).toFixed(1)}" r="2.8" fill="#2F6F4E" stroke="#FFFFFF" stroke-width="1.2"/>
+            <circle cx="${cx}" cy="${sy(r.net).toFixed(1)}" r="2.4" fill="#B47422" stroke="#FFFFFF" stroke-width="1.2"/>`;
+        }).join("");
+
+        svgBox.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[600px] h-auto select-none">
+          ${gridH}
+          ${barsH}
+          <polyline fill="none" stroke="#2F6F4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${gopPts}"/>
+          <polyline fill="none" stroke="#B47422" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round" points="${netPts}"/>
+          ${dotsH}
+        </svg>`;
+      }
+
+      const trendBody = document.getElementById("exp-trend-body");
+      if (trendBody) {
+        trendBody.innerHTML = trendSeries.map(r => {
+          const isCur = r.mo === m;
+          const yoyTxt = r.prevRev > 0
+            ? `${r.rev >= r.prevRev ? "+" : ""}${(((r.rev - r.prevRev) / r.prevRev) * 100).toFixed(1)}%`
+            : (r.rev > 0 ? "新增" : "—");
+          const yoyCls = r.prevRev > 0
+            ? (r.rev >= r.prevRev ? "text-[var(--success)] font-medium" : "text-[var(--error)] font-medium")
+            : "text-[var(--muted-foreground)]";
+          return `<tr data-trend-mo="${r.mo}" class="exp-trend-hit border-b border-[var(--border)]/60 cursor-pointer ${isCur ? "bg-[var(--secondary)]/65 font-semibold" : "hover:bg-[var(--secondary)]/30"}">
+            <td class="py-1.5 pr-2 whitespace-nowrap">${r.mo} 月${isCur ? ' <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] ml-1">当前</span>' : ""}</td>
+            <td class="py-1.5 px-2 text-right num text-[var(--muted-foreground)]">${r.nights} 间夜</td>
+            <td class="py-1.5 px-2 text-right num">¥${fmt0(r.rev)}</td>
+            <td class="py-1.5 px-2 text-right num text-[var(--muted-foreground)]">¥${fmt0(r.prevRev)}</td>
+            <td class="py-1.5 px-2 text-right num ${yoyCls}">${yoyTxt}</td>
+            <td class="py-1.5 px-2 text-right num ${r.gop >= 0 ? "text-[var(--success)]" : "text-[var(--error)]"}">${r.gop < 0 ? "-¥" : "¥"}${fmt0(Math.abs(r.gop))}</td>
+            <td class="py-1.5 pl-2 text-right num ${r.net >= 0 ? "text-[var(--success)]" : "text-[var(--error)]"}">${r.net < 0 ? "-¥" : "¥"}${fmt0(Math.abs(r.net))}</td>
+          </tr>`;
+        }).join("");
+      }
+      document.querySelectorAll(".exp-trend-hit").forEach(el => {
+        el.onclick = () => {
+          const targetMo = Number(el.dataset.trendMo);
+          if (targetMo >= 1 && targetMo <= 12 && targetMo !== expMonth) {
+            expMonth = targetMo;
+            expGroupFilter = "全部";
+            renderExpense();
+            saveAllState();
+          }
+        };
+      });
       // 模块二左：支出结构占比（仅统计支出，联动本月/全年视角）
       document.getElementById("exp-struct-tag").textContent = `当前视角：${y}年 · ${scopeTag}`;
       const scopeOutLogs = (expScope === "month" ? mLogs : yrLogs).filter(x => x.dir !== "in" && x.group !== "其他业务收入");
@@ -7294,7 +8195,61 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
     ["exportBtn", "importInp", "resetBtn"].forEach(id => {
       document.getElementById(id).addEventListener("click", closeMoreMenu);
     });
+    function populateYearSelects() {
+      const years = new Set();
+      const minY = Math.min(2025, CUR_YEAR - 1);
+      const maxY = Math.max(CUR_YEAR + 3, 2029);
+      for (let y = minY; y <= maxY; y++) years.add(y);
+      [liveState.year, expYear].forEach(v => { const n = Number(v); if (n >= 2020 && n <= 2099) years.add(n); });
+      (zkbAll || []).forEach(r => {
+        const y1 = Number(String(r.checkin || "").slice(0, 4));
+        const y2 = Number(String(r.checkout || "").slice(0, 4));
+        if (y1 >= 2020 && y1 <= 2099) years.add(y1);
+        if (y2 >= 2020 && y2 <= 2099) years.add(y2);
+      });
+      (expenseLogs || []).forEach(x => { const n = Number(x.year); if (n >= 2020 && n <= 2099) years.add(n); });
+      const sorted = [...years].sort((a, b) => a - b);
+      const key = sorted.join(",");
+      ["lv-year", "exp-year", "cf-year"].forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel || sel.dataset.yearKey === key) return;
+        const curVal = sel.value;
+        sel.innerHTML = sorted.map(y => `<option value="${y}">${y}年</option>`).join("");
+        sel.dataset.yearKey = key;
+        if (curVal && sorted.includes(Number(curVal))) sel.value = curVal;
+      });
+    }
+
     document.getElementById("sb-depr").oninput = e => { const v = parseFloat(e.target.value); if (!isNaN(v) && v >= 0) { sbDepr = v; renderAll(); } };
+    document.getElementById("sb-seasonal-labor").oninput = e => {
+      const v = parseFloat(e.target.value);
+      if (!isNaN(v) && v >= 0) { sbSeasonalLabor = Math.min(sbFixed, v); renderAll(); }
+    };
+    document.querySelectorAll(".sb-sl-btn").forEach(btn => {
+      btn.onclick = () => {
+        sbSeasonalLabor = Math.min(sbFixed, Number(btn.dataset.sl) || 0);
+        document.getElementById("sb-seasonal-labor").value = sbSeasonalLabor;
+        renderAll();
+      };
+    });
+    document.getElementById("lv-comm-toggle").onchange = e => { commAutoDeduct = Boolean(e.target.checked); renderAll(); };
+    document.getElementById("lv-ch-scope-m").onclick = () => { liveChannelScope = "month"; renderAll(); };
+    document.getElementById("lv-ch-scope-y").onclick = () => { liveChannelScope = "year"; renderAll(); };
+    document.getElementById("lv-comm-cfg-toggle").onclick = () => {
+      const box = document.getElementById("lv-comm-cfg-box");
+      const btn = document.getElementById("lv-comm-cfg-toggle");
+      if (!box) return;
+      const hidden = box.classList.toggle("hidden");
+      if (btn) btn.textContent = hidden ? "佣金设置 ▾" : "收起设置 ▴";
+    };
+    document.getElementById("lv-comm-reset").onclick = () => {
+      channelCommRates = { ...DEFAULT_CHANNEL_COMM };
+      renderAll();
+    };
+    document.getElementById("usali-ar-goto-list").onclick = () => {
+      setTab("pms-list");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
 
     // 模块 1：住客登记全局「+ 新增预订」按钮直接唤起原版一单多间编辑弹层
     ["addBookingBtnDesktop", "addBookingBtnMobile"].forEach(id => {
@@ -7435,7 +8390,8 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       b27State = { rev: 500000, adr: 700 };
       b27Fixed = DEFAULT_B27_FIXED.map(x => ({ ...x }));
       sbMonths = SB_PRESETS.p50.map(x => ({ ...x }));
-      sbFixed = 202000; sbFixedLinked = true; sbDepr = 0; sbOccScale = 100; sbAdrDelta = 0; beProbeCustom = false;
+      sbFixed = 202000; sbFixedLinked = true; sbDepr = 0; sbSeasonalLabor = 0; sbOccScale = 100; sbAdrDelta = 0; beProbeCustom = false;
+      commAutoDeduct = true; channelCommRates = { ...DEFAULT_CHANNEL_COMM }; liveChannelScope = "month";
       mxRevsW = [40, 45, 50]; mxAdrs = [600, 650, 700, 750]; mxRevFilter = "全部";
       liveState = { ...DEFAULT_LIVE };
       expenseLogs = SAMPLE_EXPENSES.map(x => ({ ...x }));
@@ -7444,6 +8400,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       document.getElementById("b27-adr").value = 700;
       document.getElementById("sb-fixed").value = 202000;
       document.getElementById("sb-depr").value = 0;
+      document.getElementById("sb-seasonal-labor").value = 0;
       document.getElementById("sb-occ-scale").value = 100;
       document.getElementById("sb-adr-delta").value = 0;
       activeCat = "全部";
@@ -7609,7 +8566,8 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
     function buildStatePayload() {
       return {
         state, items, zkbAll, lastBackupAt,
-        b27State, b27Fixed, seasons, sbMonths, sbFixed, sbFixedLinked, sbDepr,
+        b27State, b27Fixed, seasons, sbMonths, sbFixed, sbFixedLinked, sbDepr, sbSeasonalLabor,
+        commAutoDeduct, channelCommRates,
         mxRevsW, mxAdrs, liveState, expenseLogs, expYear, expMonth,
         activeTab, pricingSubTab, planSubTab,
       };
@@ -7631,6 +8589,11 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       if (typeof saved.sbFixed === "number") sbFixed = saved.sbFixed;
       if (typeof saved.sbFixedLinked === "boolean") sbFixedLinked = saved.sbFixedLinked;
       if (typeof saved.sbDepr === "number") sbDepr = saved.sbDepr;
+      if (typeof saved.sbSeasonalLabor === "number") sbSeasonalLabor = Math.max(0, saved.sbSeasonalLabor);
+      if (typeof saved.commAutoDeduct === "boolean") commAutoDeduct = saved.commAutoDeduct;
+      if (saved.channelCommRates && typeof saved.channelCommRates === "object") {
+        channelCommRates = { ...DEFAULT_CHANNEL_COMM, ...saved.channelCommRates };
+      }
       if (Array.isArray(saved.mxRevsW)) mxRevsW = saved.mxRevsW;
       if (Array.isArray(saved.mxAdrs)) mxAdrs = saved.mxAdrs;
       if (saved.liveState) {
@@ -7650,6 +8613,8 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
       document.getElementById("b27-adr").value = b27State.adr;
       document.getElementById("sb-fixed").value = sbFixed;
       document.getElementById("sb-depr").value = sbDepr;
+      document.getElementById("sb-seasonal-labor").value = sbSeasonalLabor;
+      populateYearSelects();
       return true;
     }
 
@@ -8084,6 +9049,7 @@ dialog.zkb-scope { margin: auto; color: var(--z-ink); font-family: var(--z-sans)
     // 自动衔接同域下原版「住客簿」(haichun.zkb.v2 / haichun.bookings.v1) 已有真实订单
     zkbMergeRecords(zkbLoadFromLocalKeys());
     if (zkbAll.length) zkbPersist();
+    populateYearSelects();
     loadCloudCfg();
     syncInputs();
     syncExpCatOptions();
