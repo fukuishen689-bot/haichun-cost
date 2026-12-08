@@ -383,7 +383,7 @@
       #saveNowBtnDesktop, #saveNowBtnMobile, #saveToast,
       #cat-filters, #mx-rev-filters, .sb-preset, #addItemBtn, #addFixedBtn, #mx-reset-btn, #sb-sync-btn,
       #sb-goto-fixed-btn, #lv-delta-reset, #lv-ch-scope-m, #lv-ch-scope-y, #usali-ar-goto-list, .sb-sl-btn, #pricing-sub-nav, #plan-sub-nav,
-      #exp-add-btn, #exp-clear-month, #exp-load-demo, #exp-cat-filters, #exp-scope-m, #exp-scope-y, #cost-sub-nav, .guide-jump { display: none !important; }
+      #exp-add-btn, #exp-clear-month, #exp-load-demo, #exp-cat-filters, #exp-cat-add-toggle, #exp-cat-custom-bar, #exp-scope-m, #exp-scope-y, #cost-sub-nav, .guide-jump { display: none !important; }
       body { background: #ffffff !important; }
       main { padding: 0 !important; max-width: 100% !important; }
       main > div { max-width: 100% !important; }
@@ -1650,8 +1650,9 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
         <!-- 移动端二级子页面横向胶囊条 (< lg) -->
         <div id="mobileSubNav" class="lg:hidden flex items-center gap-1.5 overflow-x-auto pb-0.5 -mt-2"></div>
 
-        <!-- 「定价与情景测算」二级胶囊切换条（切换淡旺季对比 / 房价×营收情景） -->
+        <!-- 「定价与情景测算」二级胶囊切换条（切换定价执行表 / 淡旺季对比 / 房价×营收情景） -->
         <div id="pricing-sub-nav" class="hidden inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs">
+          <button id="pricing-subbtn-rooms" type="button" class="px-3.5 py-1.5 rounded-full font-medium cursor-pointer transition">定价执行表</button>
           <button id="pricing-subbtn-season" type="button" class="px-3.5 py-1.5 rounded-full font-medium cursor-pointer transition">淡旺季对比</button>
           <button id="pricing-subbtn-matrix" type="button" class="px-3.5 py-1.5 rounded-full font-medium cursor-pointer transition">房价×营收情景</button>
         </div>
@@ -1664,6 +1665,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
 
     <!-- ==================== MODULE 1-A: 工作台（原版住客簿 1:1 复刻） ==================== -->
     <section id="tab-pms-desk" class="zkb-scope">
+      <div id="pms-radar-badge-wrap" class="hidden mb-3"></div>
       <div id="zkb-desk-root"></div>
     </section>
 
@@ -1925,8 +1927,8 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
             <h2 class="text-sm font-semibold tracking-tight">沙盘参数与目标营收</h2>
             <div class="flex flex-wrap gap-1.5">
               <button data-preset="p2026" class="sb-preset px-2 py-1 text-[11px] rounded-full border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer">2026实际</button>
-              <button data-preset="p45" class="sb-preset px-2 py-1 text-[11px] rounded-full border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer">45万模板</button>
-              <button data-preset="p50" class="sb-preset px-2 py-1 text-[11px] rounded-full border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">50万模板</button>
+              <button data-preset="p45" class="sb-preset px-2 py-1 text-[11px] rounded-full border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">2027定稿·45万</button>
+              <button data-preset="p50" class="sb-preset px-2 py-1 text-[11px] rounded-full border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] cursor-pointer">50万模板</button>
             </div>
           </div>
 
@@ -1969,7 +1971,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
                     <button id="sb-goto-fixed-btn" type="button" class="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:underline cursor-pointer">明细 →</button>
                   </div>
                 </div>
-                <input id="sb-fixed" type="number" min="0" step="0.01" aria-describedby="sb-fixed-source" value="202000" class="num font-medium bg-[var(--card)] border border-[var(--border)] rounded-lg px-2 py-1 text-right" />
+                <input id="sb-fixed" type="number" min="0" step="0.01" aria-describedby="sb-fixed-source" value="179000" class="num font-medium bg-[var(--card)] border border-[var(--border)] rounded-lg px-2 py-1 text-right" />
                 <span id="sb-fixed-source" class="text-[11px] text-[var(--muted-foreground)] leading-relaxed"></span>
               </div>
               <label class="flex flex-col gap-1 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]/80">
@@ -2447,11 +2449,11 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <label class="flex items-center justify-between gap-2 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
             <span class="text-[var(--muted-foreground)]">2027 年目标到手营收（元）</span>
-            <input id="b27-rev" type="number" step="10000" value="500000" class="w-28 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+            <input id="b27-rev" type="number" step="10000" value="450840" class="w-28 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
           </label>
           <label class="flex items-center justify-between gap-2 p-2.5 rounded-md bg-[var(--background)] border border-[var(--border)]">
             <span class="text-[var(--muted-foreground)]">2027 年目标平均房价（元/间夜）</span>
-            <input id="b27-adr" type="number" step="10" value="700" class="w-28 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
+            <input id="b27-adr" type="number" step="10" value="716" class="w-28 text-right num font-medium bg-[var(--card)] border border-[var(--border)] rounded px-2 py-1" />
           </label>
         </div>
       </div>
@@ -2614,6 +2616,116 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       </div>
     </section>
 
+    <!-- ==================== TAB 5-B: 2027 6间房携程价目表与执行日历 ==================== -->
+    <section id="tab-roomprice" class="hidden space-y-5">
+      <!-- 顶部策略定稿摘要 -->
+      <div class="bg-[var(--card)] border-2 border-[var(--primary)]/40 rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 text-xs font-semibold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">2027 已定稿策略</span>
+            <h2 class="text-sm font-semibold tracking-tight">45 万到手目标 · 4–11 月常规营业（外加 2027 元旦 4 晚）· 6 间房定价执行表</h2>
+          </div>
+          <button id="rp-apply-sandbox-btn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">一键套入保本沙盘</button>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">常规营业 / 目标间夜</div>
+            <div class="text-base font-bold num text-[var(--foreground)] mt-1">244 天 / 630 间夜</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">4–11月全开 + 2027元旦4晚特别开</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">目标到手 / 内部缓冲线</div>
+            <div class="text-base font-bold num text-[var(--primary)] mt-1">¥45.08 万 / 冲 ¥46.5 万</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">均到手 ¥716 · 留约 20 间夜防停航</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">听雨 T1 筛选铁律</div>
+            <div class="text-base font-bold num text-[var(--success)] mt-1">¥448 起 · 锁死 ≥ ¥430</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">不参加连住92折，临期最多减¥18不叠加</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div id="rp-be-title" class="text-[var(--muted-foreground)]">双口径保本线（当前 ¥17.9万 / 保守 ¥20.2万）</div>
+            <div id="rp-unit-var" class="text-base font-bold num text-[var(--foreground)] mt-1">308 间 / 347 间夜</div>
+            <div id="rp-be-sub" class="text-[11px] text-[var(--muted-foreground)] mt-0.5">携程扣点 6.26% · 综合到手保守按 95%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 间房 × 7 档携程价目表 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold tracking-tight">6 间房 × 7 档标准房价对照表（4–11 月全房型含双早，以携程展示价为准）</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">拉开明星房「见海」二楼阳台溢价（+¥70–130），单晚毛利实时联动「变动成本测算」页。</p>
+          </div>
+          <div id="rp-mode-btns" class="inline-flex flex-wrap gap-1 p-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[11px]">
+            <button data-rpmode="front" type="button" class="rp-mode-btn px-2.5 py-1 rounded-full font-medium cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">携程展示价（调价基准）</button>
+            <button data-rpmode="base" type="button" class="rp-mode-btn px-2.5 py-1 rounded-full font-medium cursor-pointer text-[var(--muted-foreground)]">预计携程到手（扣6.26%佣金）</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse min-w-[920px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="text-left py-2.5 pr-2 font-medium">价档</th>
+                <th class="text-left py-2.5 px-2 font-medium">适用时段</th>
+                <th class="text-right py-2.5 px-2 font-medium">听雨<br><span class="text-[10px] font-normal">1F 25㎡大床</span></th>
+                <th class="text-right py-2.5 px-2 font-medium text-[var(--primary)]">见海 ★<br><span class="text-[10px] font-normal">2F 阳台大床</span></th>
+                <th class="text-right py-2.5 px-2 font-medium">见山<br><span class="text-[10px] font-normal">2F 阳台双床</span></th>
+                <th class="text-right py-2.5 px-2 font-medium">听潮<br><span class="text-[10px] font-normal">1F 35㎡双1.5m</span></th>
+                <th class="text-right py-2.5 px-2 font-medium">听风<br><span class="text-[10px] font-normal">1F 35㎡双1.5m</span></th>
+                <th class="text-right py-2.5 px-2 font-medium">见云<br><span class="text-[10px] font-normal">2F 浴缸阳台</span></th>
+                <th class="text-right py-2.5 px-2 font-medium">6房均价 / 估到手</th>
+                <th class="text-right py-2.5 pl-2 font-medium">单晚边际毛利</th>
+              </tr>
+            </thead>
+            <tbody id="rp-tier-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2027 全年 1–12 月营业日历与价档映射 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div>
+          <h2 class="text-sm font-semibold tracking-tight">2027 年 1–12 月营业日历、价档映射与考核表</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">每年常规 4–11 月营业 + 2027 元旦特别开 4 晚（12.31–1.3），其余 12/1/2/3 月冬季休业；2027 法定节假日：清明 4.5(周一)、五一 5.1(周六)、端午 6.9(周三)、中秋 9.15(周三)、国庆 10.1(周五)。</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse min-w-[900px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="text-left py-2 pr-2 font-medium">月份</th>
+                <th class="text-center py-2 px-2 font-medium">营业天数</th>
+                <th class="text-left py-2 px-2 font-medium">平日 / 周末 / 大节套用价档</th>
+                <th class="text-right py-2 px-2 font-medium">目标间夜</th>
+                <th class="text-right py-2 px-2 font-medium">营业期出租率</th>
+                <th class="text-right py-2 px-2 font-medium">目标均到手</th>
+                <th class="text-right py-2 px-2 font-medium">目标到手营收</th>
+                <th class="text-left py-2 pl-2 font-medium">核心执行要点</th>
+              </tr>
+            </thead>
+            <tbody id="rp-month-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 动态调价与防碎房执行 SOP -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-1.5">
+          <div class="font-semibold text-[var(--foreground)]">① 听雨 T1 铁律 & 先核房态再发券</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">连住优惠须同一间房连续两晚均空且两晚均不破底/不触大节核心夜；<strong>听雨 T1（¥448）不参加连住 92 折，临期发券上限 = 当时前台实付价 − ¥430（最多减 ¥18），两项不叠加</strong>。任何降价/发券前须先核齐微信/携程房态并看停航天气。</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-1.5">
+          <div class="font-semibold text-[var(--foreground)]">② 提前订得快提价 & 大节逐晚写死</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">距入住 ≥14 天已订 4–5 间（满房撤提醒），将剩余房型代入滑块试算 +10%；五一入住夜：4.30 T5 / 5.1–5.3 T7 / 5.4 T5 / 5.5 T3；国庆入住夜：9.30 T5 / 10.1–10.5 T7 / 10.6 T5 / 10.7 T3。</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 space-y-1.5">
+          <div class="font-semibold text-[var(--foreground)]">③ 7 月看房型结构 & 元旦特别档</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">7 月防低价房先卖空拉低均价，按分房型去化调价不盲降全场；2027 元旦（12.31–1.3）特别营业 4 晚（12.31–1.1 听雨 ¥458 / 见海 ¥538 / 见云 ¥728，1.2 微降 5%，1.3 降 12%），其余冬季休业。</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== TAB 7: 每日经营台账与动态调价助手 ==================== -->
     <section id="tab-live" class="hidden space-y-6">
       <!-- 首屏深午夜蓝 Hero 总览卡（视觉重心，明账同款深色金融质感） -->
@@ -2713,6 +2825,25 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
           <span class="text-[11px] font-semibold text-indigo-600 shrink-0">经营摘要</span>
           <p id="lv-summary-text" class="text-xs leading-relaxed text-[var(--foreground)]/85"></p>
         </div>
+      </div>
+
+      <!-- 未来 30 天动态调价雷达（按入住日期扫描 PMS 真实房态，周一/周四巡检专用） -->
+      <div id="lv-radar-card" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <svg class="w-4 h-4 text-indigo-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            <h2 class="text-sm font-semibold tracking-tight">未来 30 天动态调价雷达</h2>
+            <span id="lv-radar-badge" class="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)]">扫描中</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] cursor-pointer select-none" title="勾选举证今天已核齐携程与微信直客订单后，才解锁降价/连住发券建议，防止漏录单误降价">
+              <input id="lv-radar-verified" type="checkbox" class="accent-[var(--primary)] cursor-pointer" />
+              <span id="lv-radar-verified-lbl" class="text-[11px] font-medium text-[var(--foreground)]">今日已核齐房态</span>
+            </label>
+            <button id="lv-radar-goto-rooms" type="button" class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">对照定价执行表 →</button>
+          </div>
+        </div>
+        <div id="lv-radar-list" class="space-y-2 text-xs"></div>
       </div>
 
       <!-- 每日经营台账（由「住客登记」按入住夜自动聚合，支持点击查看当日订单） -->
@@ -3411,10 +3542,13 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
             <span class="text-[11px] text-[var(--muted-foreground)]">一级大类</span>
             <select id="exp-in-group" class="w-full h-9 font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-xl px-2"></select>
           </label>
-          <label class="flex flex-col gap-1 sm:w-36">
-            <span class="text-[11px] text-[var(--muted-foreground)]">二级科目</span>
+          <div class="flex flex-col gap-1 sm:w-44">
+            <div class="flex items-center justify-between gap-1">
+              <label for="exp-in-cat" class="text-[11px] text-[var(--muted-foreground)]">二级科目</label>
+              <button id="exp-cat-add-toggle" type="button" class="text-[11px] font-medium text-[var(--primary)] hover:underline cursor-pointer">+ 新增科目</button>
+            </div>
             <select id="exp-in-cat" class="w-full h-9 font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-xl px-2"></select>
-          </label>
+          </div>
           <label class="flex flex-col gap-1 sm:w-28">
             <span class="text-[11px] text-[var(--muted-foreground)]">金额 (元)</span>
             <input id="exp-in-amt" type="number" min="0" step="10" placeholder="如 500" class="w-full h-9 text-right num font-semibold bg-[var(--card)] border border-[var(--border)]/80 rounded-xl px-2.5" />
@@ -3424,6 +3558,17 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
             <input id="exp-in-note" type="text" placeholder="如：电费缴费 / 私房菜收入" class="w-full h-9 bg-[var(--card)] border border-[var(--border)]/80 rounded-xl px-2.5" />
           </label>
           <button id="exp-add-btn" type="button" class="col-span-2 w-full sm:w-auto h-9 px-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">+ 记一笔流水</button>
+        </div>
+
+        <!-- 自定义二级科目内联新增与管理条（按当前「收支方向 + 一级大类」生效，自动同步云端） -->
+        <div id="exp-cat-custom-bar" class="hidden p-3 rounded-2xl bg-[var(--background)] border border-[var(--primary)]/30 space-y-2.5 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="exp-cat-custom-scope" class="px-2 py-0.5 rounded-full bg-[var(--primary)]/12 text-[var(--primary)] font-medium text-[11px]">支出 · 主营业务成本</span>
+            <input id="exp-cat-custom-inp" type="text" maxlength="24" placeholder="输入新的二级科目名称，如：船票运费 / 宠物清洁 / 露台花草" class="flex-1 min-w-[180px] h-8 bg-[var(--card)] border border-[var(--border)] rounded-xl px-2.5 text-xs" />
+            <button id="exp-cat-custom-save" type="button" class="h-8 px-3.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">确认新增</button>
+            <button id="exp-cat-custom-cancel" type="button" class="h-8 px-3 rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">收起</button>
+          </div>
+          <div id="exp-cat-custom-chips" class="flex flex-wrap items-center gap-1.5 text-[11px]"></div>
         </div>
 
         <!-- 一级大类筛选 pills -->
@@ -3803,7 +3948,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
                   <div class="text-[11px] text-[var(--muted-foreground)]">记房态营收 + 随手记流水</div>
                 </div>
               </div>
-              <p class="text-[var(--muted-foreground)] leading-relaxed">打开「每日经营与调价」录入当天售出间数和到手营收，顺眼看顶部智能预警与一句话诊断；当天有买菜、缴费、耗材采购或餐饮副业入账，切到「财务收支与利润表」记一笔流水。</p>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">平时每天 1 分钟在「工作台」录订单、记流水；<strong>每周一上午看提价与大节防碎房，周四下午看下周连住与临期清房（每次 5 分钟）</strong>，以「每日经营与调价 → 未来 30 天动态调价雷达」提醒为准（先核齐微信/携程房态再发券，听雨 T1 不参加连住折扣、临期最多减 ¥18 且不叠加）。</p>
             </div>
             <div class="flex flex-wrap gap-1.5 pt-1">
               <button type="button" data-goto="live" class="guide-jump px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">前往每日经营 →</button>
@@ -3940,9 +4085,9 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       { key: "mid", adr: 637.69, ppl: 2.0, stay: 1.21 },
       { key: "low", adr: 612.15, ppl: 2.0, stay: 1.05 },
     ];
-    let b27State = { rev: 500000, adr: 700 };
+    let b27State = { rev: 450840, adr: 716 };
     const DEFAULT_B27_FIXED = [
-      { name: "人工成本（工资+福利+旺季提成）", bud: 115000, ref26: 102446 },
+      { name: "人工成本（4–11月营业8个月，12/1/2/3闭店省2.3万）", bud: 92000, ref26: 102446 },
       { name: "房租", bud: 26000, ref26: 25500 },
       { name: "日常维保与消杀（无工程款/绿化）", bud: 10000, ref26: 43557 },
       { name: "低值易耗与小件补货", bud: 12000, ref26: 21315 },
@@ -3956,14 +4101,14 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
     const MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
     const SB_PRESETS = {
       p50: [
-        { occ: 2.2, adr: 520 }, { occ: 7.1, adr: 680 }, { occ: 7.5, adr: 550 }, { occ: 18.9, adr: 650 },
-        { occ: 54.8, adr: 760 }, { occ: 30.6, adr: 620 }, { occ: 63.4, adr: 740 }, { occ: 68.8, adr: 780 },
-        { occ: 61.1, adr: 620 }, { occ: 54.8, adr: 780 }, { occ: 13.9, adr: 540 }, { occ: 0.0, adr: 0 },
+        { occ: 0.0, adr: 0 }, { occ: 0.0, adr: 0 }, { occ: 0.0, adr: 0 }, { occ: 24.4, adr: 590 },
+        { occ: 55.4, adr: 760 }, { occ: 35.6, adr: 630 }, { occ: 65.6, adr: 760 }, { occ: 72.0, adr: 790 },
+        { occ: 60.0, adr: 640 }, { occ: 51.6, adr: 780 }, { occ: 15.0, adr: 540 }, { occ: 0.0, adr: 0 },
       ],
       p45: [
-        { occ: 2.0, adr: 500 }, { occ: 6.0, adr: 660 }, { occ: 6.5, adr: 540 }, { occ: 16.0, adr: 640 },
-        { occ: 48.0, adr: 740 }, { occ: 27.0, adr: 600 }, { occ: 58.0, adr: 730 }, { occ: 64.0, adr: 760 },
-        { occ: 56.0, adr: 610 }, { occ: 50.0, adr: 760 }, { occ: 12.0, adr: 520 }, { occ: 0.0, adr: 0 },
+        { occ: 0.0, adr: 0 }, { occ: 0.0, adr: 0 }, { occ: 0.0, adr: 0 }, { occ: 22.2, adr: 580 },
+        { occ: 49.5, adr: 760 }, { occ: 32.2, adr: 620 }, { occ: 59.1, adr: 760 }, { occ: 65.6, adr: 790 },
+        { occ: 54.4, adr: 630 }, { occ: 46.2, adr: 780 }, { occ: 13.3, adr: 540 }, { occ: 0.0, adr: 0 },
       ],
       p2026: [
         { occ: 0.8, adr: 543 }, { occ: 4.3, adr: 755 }, { occ: 3.1, adr: 674 }, { occ: 9.6, adr: 727 },
@@ -3971,8 +4116,34 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
         { occ: 44.9, adr: 500 }, { occ: 36.5, adr: 753 }, { occ: 8.8, adr: 487 }, { occ: 0.0, adr: 0 },
       ],
     };
-    let sbMonths = SB_PRESETS.p50.map(x => ({ ...x }));
-    let sbFixed = 202000;
+    let sbMonths = SB_PRESETS.p45.map(x => ({ ...x }));
+    let sbFixed = 179000;
+
+    // 2027 携程 6 间房 × 7 档价目表与分月日历定稿数据（4–11月营业，12/1/2/3全闭）
+    let rpPriceMode = "front";
+    const ROOM_TIERS_2027 = [
+      { code: "T1", label: "4月 / 11月常规平日（筛选底线）", prices: [448, 518, 508, 568, 588, 698] },
+      { code: "T2", label: "6月 / 9月常规平日 & 11月周末", prices: [478, 558, 548, 608, 628, 748] },
+      { code: "T3", label: "4月周末清明 / 5·10月非节平日", prices: [558, 648, 638, 708, 738, 888] },
+      { code: "T4", label: "6月 / 9月周末（含端午、中秋）", prices: [618, 718, 708, 788, 818, 988] },
+      { code: "T5", label: "7–8月暑期平日 / 5·10月非节周末", prices: [658, 758, 748, 828, 858, 1038] },
+      { code: "T6", label: "7–8月暑期周末（周五、周六）", prices: [748, 868, 858, 948, 988, 1188] },
+      { code: "T7", label: "五一入住夜（5.1–5.3）/ 国庆入住夜（10.1–10.5）峰值", prices: [828, 958, 938, 1048, 1088, 1328] },
+    ];
+    const MONTH_PLAN_2027 = [
+      { m: "1月", days: 3, tiers: "2027元旦特别开(2026.12.31–2027.1.3 共4晚)：12.31/1.1 听雨¥458·见海¥538·见云¥728，1.2微降5%，1.3降12%；其余休业", nights: 0, adr: 0, note: "元旦4晚特别开业计作额外增收（不占4–11月45万主盘）；1.4起休业" },
+      { m: "2月", days: 0, tiers: "冬季休业（不营业）", nights: 0, adr: 0, note: "12/1/2/3 月固定冬季休业，零闲置人工" },
+      { m: "3月", days: 0, tiers: "冬季休业（不营业）", nights: 0, adr: 0, note: "止血核心：2026 仅售 4 间亏 1.14 万，今年全闭（3月下旬可提前看4月预售雷达）" },
+      { m: "4月", days: 30, tiers: "平日 T1（听雨¥448不参加92折）/ 周末及清明入住夜(4.3–4.4) T3，4.5收假夜 T1", nights: 40, adr: 580, note: "开年首月重点扭亏：改掉去年硬扛 ¥779 失量问题" },
+      { m: "5月", days: 31, tiers: "五一入住夜：4.30 T5 / 5.1–5.3 T7 / 5.4 T5 / 5.5 T3；非节平日 T3 / 周末 T5", nights: 92, adr: 760, note: "提前 30 天按 T7 设 2 晚起订防碎房，临近 10 天对孤立单晚空房精准放开" },
+      { m: "6月", days: 30, tiers: "平日 T2 / 周末 T4；端午(法定仅放6.9)：6.8–6.9 标本店节前后自定义 T4", nights: 58, adr: 620, note: "四星细节首图 + 核齐房态后连住 92 折拉升出租率至 32%" },
+      { m: "7月", days: 31, tiers: "暑期平日 T5 / 周五六 T6", nights: 110, adr: 760, note: "重点盯房型售出结构（防低价房先卖空拉低均价），补齐去年比 8 月少卖的 ¥130" },
+      { m: "8月", days: 31, tiers: "暑期平日 T5 / 周五六 T6（剩≤2间代入滑块试算+10%）", nights: 122, adr: 790, note: "全年印钞峰值，听潮/听风主推母婴全套溢价" },
+      { m: "9月", days: 30, tiers: "平日 T2 / 周末 T4；中秋(法定仅放9.15)：9.14–9.15 标本店节前后自定义 T4；9.30 T5", nights: 98, adr: 630, note: "延续去年高出租率优势，叠加中秋提均价至 630" },
+      { m: "10月", days: 31, tiers: "国庆入住夜：10.1–10.5 T7 / 10.6 T5 / 10.7 T3；节后平日 T3 / 周末 T5", nights: 86, adr: 780, note: "国庆核心 5 晚吃足 T7 溢价，节后靠连住券稳量" },
+      { m: "11月", days: 30, tiers: "平日 T1（听雨¥448守底线）/ 周末 T2 + 6间包栋", nights: 24, adr: 540, note: "正常营业收官；撤旺季兼职，推包栋 ¥2,800–3,200" },
+      { m: "12月", days: 0, tiers: "常规冬季休业（仅 12.31 跨年夜衔接 2027 元旦特别开业）", nights: 0, adr: 0, note: "常规 12/1/2/3 月冬季休业；12.31 当晚按元旦特别档放房（另计增收）" },
+    ];
     let sbFixedLinked = true;
     let sbDepr = 0;
     let sbSeasonalLabor = 0;
@@ -5567,6 +5738,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       if (calRoot) { calRoot.innerHTML = zkbViewCalendar(); zkbBindRoot(calRoot); }
       zkbRenderListOnly();
       zkbRenderMoreOnly();
+      if (typeof renderPricingRadar === 'function') renderPricingRadar();
     }
     function renderPmsAll() { zkbRenderAll(); }
 
@@ -6434,6 +6606,33 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
         "其他业务收入": ["私房菜/餐饮加餐", "伴手礼/特产零售", "包车/体验代订佣金", "其他杂项收入"],
       },
     };
+    const EXP_ADD_CUSTOM_VAL = "__EXP_ADD_CUSTOM__";
+    let customExpCats = { out: {}, in: {} };
+    let expLastValidCat = "";
+    function normalizeCustomExpCats(raw) {
+      const clean = { out: {}, in: {} };
+      if (!raw || typeof raw !== "object") return clean;
+      ["out", "in"].forEach(dir => {
+        const src = raw[dir];
+        if (!src || typeof src !== "object") return;
+        Object.keys(src).forEach(grp => {
+          if (!FIN_ACCOUNTS[dir] || !FIN_ACCOUNTS[dir][grp]) return;
+          const arr = Array.isArray(src[grp]) ? src[grp] : [];
+          const uniq = [];
+          arr.forEach(name => {
+            const s = String(name || "").trim().slice(0, 24);
+            if (s && s !== EXP_ADD_CUSTOM_VAL && !FIN_ACCOUNTS[dir][grp].includes(s) && !uniq.includes(s)) {
+              uniq.push(s);
+            }
+          });
+          if (uniq.length) clean[dir][grp] = uniq;
+        });
+      });
+      return clean;
+    }
+    function escExpHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
     const LEGACY_EXP_MAP = {
       "水电费": { group: "主营业务成本", cat: "客房水电能耗" },
       "早餐食材": { group: "主营业务成本", cat: "早餐食材" },
@@ -6511,7 +6710,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
     let expScope = "month";
     let expGroupFilter = "全部";
     let activeTab = "pms-desk";
-    let pricingSubTab = "season";
+    let pricingSubTab = "rooms";
     let planSubTab = "sandbox";
 
     const fmtY = v => v.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -6723,9 +6922,11 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       renderFixedDetail(skipDetailRebuild);
       renderSandbox(catTotals);
       renderMatrix();
+      renderRoomPrice(catTotals);
       renderPmsAll();
       populateYearSelects();
       renderLive(catTotals);
+      renderPricingRadar();
       renderExpense();
       if (!skipDetailRebuild && typeof renderCtrip === "function") renderCtrip();
     }
@@ -6761,7 +6962,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
     function renderFixedDetail(skipRebuild = false) {
       const fTot = b27Fixed.reduce((s, r) => s + (Number(r.bud) || 0), 0);
       const fRefTot = b27Fixed.reduce((s, r) => s + (Number(r.ref26) || 0), 0);
-      const rev27 = b27State.rev > 0 ? b27State.rev : 500000;
+      const rev27 = b27State.rev > 0 ? b27State.rev : 450840;
       const subFixTag = document.getElementById("cost-subtag-fix");
       if (subFixTag) subFixTag.textContent = `¥${profitDecimal(fTot)}/年`;
       document.getElementById("fix-kpi-yr").textContent = "¥" + fmt0(fTot);
@@ -7427,6 +7628,366 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
 
     function canPreviewOptimizer(res) {
       return !!res && res.hasResult && res.adr > 0 && res.occ >= 0 && res.occ <= 1;
+    }
+
+    function renderRoomPrice(catTotals) {
+      const unitV = calcTotalVarUnit(catTotals);
+      let totD = 0, totN = 0, totR = 0;
+      MONTH_PLAN_2027.forEach(r => {
+        const isMainSeason = r.m !== "1月" && r.days > 0;
+        if (isMainSeason) totD += r.days;
+        totN += r.nights;
+        totR += r.nights * r.adr;
+      });
+      const planAdr = totN > 0 ? totR / totN : 715.6;
+      const liveFixed = sbFixedLinked ? b27Fixed.reduce((s, r) => s + (Number(r.bud) || 0), 0) : sbFixed;
+      const unitMargin = Math.max(1, planAdr - unitV);
+      const beLive = Math.ceil(liveFixed / unitMargin);
+      const profitLive = totR - totN * unitV - liveFixed;
+      const be202 = Math.ceil(202000 / unitMargin);
+      const profit202 = totR - totN * unitV - 202000;
+      const fmtW = v => (v / 10000).toFixed(2).replace(/\.?0+$/, "");
+
+      const beTitleEl = document.getElementById("rp-be-title");
+      if (beTitleEl) beTitleEl.textContent = `双口径保本线（当前 ¥${fmtW(liveFixed)}万 / 保守 ¥20.2万）`;
+      const uvEl = document.getElementById("rp-unit-var");
+      if (uvEl) uvEl.textContent = `${beLive} 间 / ${be202} 间夜`;
+      const beSubEl = document.getElementById("rp-be-sub");
+      if (beSubEl) beSubEl.textContent = `单房变动 ¥${unitV.toFixed(2)} · 净利 ¥${(profitLive / 10000).toFixed(2)}万 / ¥${(profit202 / 10000).toFixed(2)}万`;
+
+      const tb = document.getElementById("rp-tier-body");
+      if (tb) {
+        // 统一以携程展示价为准；切换为到手视图时按 2026 实测携程净结算率 93.74% 估算
+        const conv = p => rpPriceMode === "base" ? Math.round(p * 0.9374) : p;
+        tb.innerHTML = ROOM_TIERS_2027.map(t => {
+          const shown = t.prices.map(conv);
+          const avgShown = shown.reduce((a, b) => a + b, 0) / shown.length;
+          const avgFront = t.prices.reduce((a, b) => a + b, 0) / t.prices.length;
+          const estNet = avgFront * 0.95;
+          const margin = estNet - unitV;
+          const isKey = t.code === "T1" || t.code === "T5" || t.code === "T7";
+          return `<tr class="border-b border-[var(--border)]/60 hover:bg-[var(--secondary)]/40 ${isKey ? 'bg-[var(--primary)]/[0.03]' : ''}">
+            <td class="py-2.5 pr-2 font-bold text-[var(--primary)]">${t.code}</td>
+            <td class="py-2.5 px-2 text-[var(--foreground)]">${t.label}</td>
+            ${shown.map((v, idx) => `<td class="py-2.5 px-2 text-right num ${idx === 1 ? 'font-bold text-[var(--primary)]' : 'font-semibold'}">¥${fmt0(v)}</td>`).join("")}
+            <td class="py-2.5 px-2 text-right num text-[var(--muted-foreground)]">¥${fmt0(avgShown)} / <span class="font-semibold text-[var(--foreground)]">¥${fmt0(estNet)}</span></td>
+            <td class="py-2.5 pl-2 text-right num font-bold text-[var(--success)]">+¥${fmt0(margin)}</td>
+          </tr>`;
+        }).join("");
+      }
+      const mb = document.getElementById("rp-month-body");
+      if (mb) {
+        const rowsHtml = MONTH_PLAN_2027.map(r => {
+          const isMainSeason = r.m !== "1月" && r.days > 0;
+          const avail = r.days * 6;
+          const occ = (isMainSeason && avail > 0) ? (r.nights / avail * 100).toFixed(1) + "%" : "—";
+          const rev = r.nights * r.adr;
+          const closed = r.days === 0;
+          return `<tr class="border-b border-[var(--border)]/60 ${closed ? 'opacity-60 bg-[var(--secondary)]/30' : 'hover:bg-[var(--secondary)]/40'}">
+            <td class="py-2 pr-2 font-semibold">${r.m}</td>
+            <td class="py-2 px-2 text-center num">${closed ? '闭店' : (r.m === '1月' ? '元旦4晚' : r.days + '天')}</td>
+            <td class="py-2 px-2">${r.tiers}</td>
+            <td class="py-2 px-2 text-right num font-semibold">${r.nights === 0 ? (r.m === '1月' ? '另计' : '0') : r.nights + '间'}</td>
+            <td class="py-2 px-2 text-right num">${occ}</td>
+            <td class="py-2 px-2 text-right num">${r.adr === 0 ? '—' : '¥' + r.adr}</td>
+            <td class="py-2 px-2 text-right num font-bold ${r.nights === 0 ? '' : 'text-[var(--primary)]'}">${r.m === '1月' ? '额外增收' : '¥' + fmt0(rev)}</td>
+            <td class="py-2 pl-2 text-[var(--muted-foreground)]">${r.note}</td>
+          </tr>`;
+        }).join("");
+        mb.innerHTML = rowsHtml + `<tr class="bg-[var(--secondary)]/60 font-bold">
+          <td class="py-2.5 pr-2">4–11月合计</td>
+          <td class="py-2.5 px-2 text-center num">${totD}天</td>
+          <td class="py-2.5 px-2 text-[var(--muted-foreground)] font-normal">常规可售 ${totD * 6} 间夜（日均需售 ${(totN / totD).toFixed(1)} 间）· 2027元旦另计增收</td>
+          <td class="py-2.5 px-2 text-right num">${totN}间</td>
+          <td class="py-2.5 px-2 text-right num">${(totN / (totD * 6) * 100).toFixed(1)}%</td>
+          <td class="py-2.5 px-2 text-right num">¥${Math.round(planAdr)}</td>
+          <td class="py-2.5 px-2 text-right num text-[var(--primary)]">¥${fmt0(totR)}</td>
+          <td class="py-2.5 pl-2 text-[var(--success)]">当前固定 ¥${fmtW(liveFixed)}万净利 ¥${(profitLive / 10000).toFixed(2)}万(保本${beLive}间)｜¥20.2万净利 ¥${(profit202 / 10000).toFixed(2)}万(保本${be202}间)</td>
+        </tr>`;
+      }
+    }
+
+    // ---------- 未来 30 天动态调价雷达（按入住日期扫描 PMS 真实房态） ----------
+    const RADAR_VERIFY_KEY = "haichun_radar_verified_date_v1";
+    const SPECIAL_OPEN_NIGHTS = new Set(["2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"]);
+    function isRadarOperatingNight(ds) {
+      if (SPECIAL_OPEN_NIGHTS.has(ds)) return true;
+      const m = Number(ds.slice(5, 7));
+      return m >= 4 && m <= 11;
+    }
+    function getRadarStayTier(ds) {
+      if (ds === "2026-12-31" || ds === "2027-01-01") return { code: "元旦峰", avg: 575, tingyu: 458, isPeakHoliday: true };
+      if (ds === "2027-01-02") return { code: "元旦次峰", avg: 546, tingyu: 435, isPeakHoliday: false };
+      if (ds === "2027-01-03") return { code: "元旦尾声", avg: 506, tingyu: 408, isPeakHoliday: false };
+      if (ds === "2027-05-01" || ds === "2027-05-02" || ds === "2027-05-03") return { code: "T7", avg: 1031, tingyu: 828, isPeakHoliday: true };
+      if (ds === "2027-10-01" || ds === "2027-10-02" || ds === "2027-10-03" || ds === "2027-10-04" || ds === "2027-10-05") return { code: "T7", avg: 1031, tingyu: 828, isPeakHoliday: true };
+      if (ds === "2027-04-30" || ds === "2027-05-04" || ds === "2027-09-30" || ds === "2027-10-06") return { code: "T5", avg: 815, tingyu: 658, isPeakHoliday: false };
+      if (ds === "2027-05-05" || ds === "2027-10-07") return { code: "T3", avg: 696, tingyu: 558, isPeakHoliday: false };
+      if (ds === "2027-04-03" || ds === "2027-04-04") return { code: "T3", avg: 696, tingyu: 558, isPeakHoliday: false };
+      if (ds === "2027-04-05") return { code: "T1", avg: 555, tingyu: 448, isPeakHoliday: false };
+      if (ds === "2027-06-08" || ds === "2027-06-09" || ds === "2027-09-14" || ds === "2027-09-15") return { code: "T4", avg: 773, tingyu: 618, isPeakHoliday: false };
+      const m = Number(ds.slice(5, 7));
+      const wd = new Date(ds + "T00:00:00").getDay();
+      const isWknd = wd === 5 || wd === 6;
+      const map = {
+        4: isWknd ? { code: "T3", avg: 696, tingyu: 558 } : { code: "T1", avg: 555, tingyu: 448 },
+        5: isWknd ? { code: "T5", avg: 815, tingyu: 658 } : { code: "T3", avg: 696, tingyu: 558 },
+        6: isWknd ? { code: "T4", avg: 773, tingyu: 618 } : { code: "T2", avg: 595, tingyu: 478 },
+        7: isWknd ? { code: "T6", avg: 933, tingyu: 748 } : { code: "T5", avg: 815, tingyu: 658 },
+        8: isWknd ? { code: "T6", avg: 933, tingyu: 748 } : { code: "T5", avg: 815, tingyu: 658 },
+        9: isWknd ? { code: "T4", avg: 773, tingyu: 618 } : { code: "T2", avg: 595, tingyu: 478 },
+        10: isWknd ? { code: "T5", avg: 815, tingyu: 658 } : { code: "T3", avg: 696, tingyu: 558 },
+        11: isWknd ? { code: "T2", avg: 595, tingyu: 478 } : { code: "T1", avg: 555, tingyu: 448 },
+      };
+      return Object.assign({ isPeakHoliday: false }, map[m] || { code: "T1", avg: 555, tingyu: 448 });
+    }
+    function isRadarVerifiedToday() {
+      try { return localStorage.getItem(RADAR_VERIFY_KEY) === zkbToday(); } catch (e) { return false; }
+    }
+    function setRadarVerifiedToday(flag) {
+      try {
+        if (flag) localStorage.setItem(RADAR_VERIFY_KEY, zkbToday());
+        else localStorage.removeItem(RADAR_VERIFY_KEY);
+      } catch (e) {}
+    }
+
+    function renderPricingRadar() {
+      const listEl = document.getElementById("lv-radar-list");
+      const badgeEl = document.getElementById("lv-radar-badge");
+      const deskWrap = document.getElementById("pms-radar-badge-wrap");
+      const verChk = document.getElementById("lv-radar-verified");
+      const verLbl = document.getElementById("lv-radar-verified-lbl");
+      if (!listEl) return;
+
+      const today = zkbToday();
+      const verified = isRadarVerifiedToday();
+      if (verChk) verChk.checked = verified;
+      if (verLbl) verLbl.textContent = verified ? "今日已核齐房态 ✓" : "今日已核齐房态";
+
+      // 聚合未来 0..40 天每日实际已订房型（仅有效单：已预订/已入住/已退房）
+      const activeBookings = (typeof zkbLive === "function" ? zkbLive() : []).filter(r => ZKB_ACTIVE.includes(r.status) && zkbDateOK(r.checkin) && zkbDateOK(r.checkout));
+      const bookedMap = {};
+      const getBookedSet = d => {
+        if (!bookedMap[d]) {
+          const s = new Set();
+          activeBookings.forEach(r => { if (r.checkin <= d && d < r.checkout && r.room) s.add(r.room); });
+          bookedMap[d] = s;
+        }
+        return bookedMap[d];
+      };
+
+      // 检查未来 1..30 天内是否至少有 1 个营业入住夜（跨月如 3月20日 仍能看到 4月上中旬！）
+      let openDaysIn30 = 0;
+      const items = [];
+      const uniqueDates = new Set();
+
+      // 1. 大节防碎房（五一 5.1-5.3 / 国庆 10.1-10.5）持续窗口保留至下次周一/周四巡检
+      const majorHolidays = [
+        { name: "五一核心夜", start: "2027-05-01", nights: ["2027-05-01", "2027-05-02", "2027-05-03"] },
+        { name: "国庆核心夜", start: "2027-10-01", nights: ["2027-10-01", "2027-10-02", "2027-10-03", "2027-10-04", "2027-10-05"] },
+      ];
+      majorHolidays.forEach(h => {
+        const leadStart = zkbDays(today, h.start);
+        if (leadStart >= 25 && leadStart <= 35) {
+          uniqueDates.add(h.start);
+          items.push({
+            kind: "holiday",
+            tag: "大节防碎房",
+            tagCls: "bg-purple-500/15 text-purple-600 dark:text-purple-300",
+            cardCls: "border-purple-500/30 bg-purple-500/[0.04]",
+            title: `${h.name}（${zkbCn(h.nights[0])}–${zkbCn(h.nights[h.nights.length - 1])}）距开假 ${leadStart} 天`,
+            desc: `请检查携程后台是否已对核心夜开启「2 晚起订」并按 T7 顶格挂价，防止 1 晚单切碎黄金档期（本提醒在提前 25–35 天窗口内持续保留）。`,
+          });
+        } else if (leadStart >= 5 && leadStart <= 13) {
+          // 逐间扫描假期核心夜中的“孤立单晚空房”
+          const singleGaps = [];
+          ZKB_ROOM_NAMES.forEach(rm => {
+            h.nights.forEach(nd => {
+              if (getBookedSet(nd).has(rm)) return;
+              const prevBlocked = getBookedSet(zkbAddDays(nd, -1)).has(rm);
+              const nextBlocked = getBookedSet(zkbAddDays(nd, 1)).has(rm);
+              if (prevBlocked && nextBlocked) singleGaps.push(`${rm}仅空 ${zkbCn(nd)}单晚`);
+            });
+          });
+          if (singleGaps.length > 0) {
+            uniqueDates.add(h.start);
+            items.push({
+              kind: "holiday",
+              tag: "大节放单晚",
+              tagCls: "bg-purple-500/15 text-purple-600 dark:text-purple-300",
+              cardCls: "border-purple-500/30 bg-purple-500/[0.04]",
+              title: `${h.name}临近（距开假 ${leadStart} 天）· 发现 ${singleGaps.length} 处孤立单晚空档`,
+              desc: `精准点名：<strong>${singleGaps.join("、")}</strong>。建议只对上述房型的对应单晚放开 1 晚预订，其余保持连住控制。`,
+            });
+          } else {
+            const totalRem = h.nights.reduce((s, nd) => s + (6 - getBookedSet(nd).size), 0);
+            if (totalRem > 0) {
+              uniqueDates.add(h.start);
+              items.push({
+                kind: "holiday",
+                tag: "大节巡检",
+                tagCls: "bg-purple-500/15 text-purple-600 dark:text-purple-300",
+                cardCls: "border-purple-500/30 bg-purple-500/[0.04]",
+                title: `${h.name}临近（距开假 ${leadStart} 天）· 核心夜尚余 ${totalRem} 间夜`,
+                desc: `当前暂无孤立单晚空房，建议结合携程流量与房态评估是否放开单晚预订。`,
+              });
+            }
+          }
+        }
+      });
+
+      // 2. 逐日扫描未来 1..30 天营业夜
+      for (let lead = 1; lead <= 30; lead++) {
+        const d = zkbAddDays(today, lead);
+        if (!isRadarOperatingNight(d)) continue;
+        openDaysIn30++;
+        const bSet = getBookedSet(d);
+        const bookedCount = bSet.size;
+        const emptyRooms = ZKB_ROOM_NAMES.filter(n => !bSet.has(n));
+        const tier = getRadarStayTier(d);
+
+        // 🔴 提价信号：距入住 >= 14 天，已订 4–5 间（满房 6/6 自动撤掉提醒），不受未核齐限制
+        if (lead >= 14 && bookedCount >= 4 && bookedCount < 6) {
+          uniqueDates.add(d);
+          const sugDelta = Math.min(150, Math.max(30, Math.round((tier.avg * 0.10) / 10) * 10));
+          items.push({
+            kind: "raise",
+            tag: "提价机会",
+            tagCls: "bg-rose-500/15 text-rose-600 dark:text-rose-300",
+            cardCls: "border-rose-500/30 bg-rose-500/[0.04]",
+            title: `${zkbCn(d)}（${zkbWd(d)}）· 距入住 ${lead} 天 · 已订 ${bookedCount}/6 · 仅剩：${emptyRooms.join("、")}`,
+            desc: `当日标准档 <strong>${tier.code}</strong>（均卖参考 ¥${tier.avg}）。提前预订较快，可将剩余 ${emptyRooms.length} 间代入下方调价滑块试算 +10%（约 +¥${sugDelta}）后决定是否提价。`,
+            delta: sugDelta,
+          });
+          continue;
+        }
+
+        // 🟡 连住促单：D 与 D+1 两晚均须为非大节保护夜 + 同一间房连续两晚均空 + 任一晚折后低于 ¥430 的房型自动移出推荐名单！
+        if (!tier.isPeakHoliday && lead >= 7 && lead <= 10 && emptyRooms.length >= 3) {
+          const nextD = zkbAddDays(d, 1);
+          if (isRadarOperatingNight(nextD)) {
+            const nextTier = getRadarStayTier(nextD);
+            if (!nextTier.isPeakHoliday) {
+              const nextBSet = getBookedSet(nextD);
+              const consecEmpty = emptyRooms.filter(rm => !nextBSet.has(rm));
+              const tingyuBreaksFloor = (tier.tingyu * 0.92 < 430) || (nextTier.tingyu * 0.92 < 430);
+              const excludedTingyu = tingyuBreaksFloor && consecEmpty.includes("听雨");
+              const eligibleRooms = consecEmpty.filter(rm => !(rm === "听雨" && tingyuBreaksFloor));
+              if (eligibleRooms.length >= 1) {
+                uniqueDates.add(d);
+                const exclNote = excludedTingyu ? ` <strong>已自动排除听雨</strong>（${tier.code}/${nextTier.code} 两晚任一晚 92 折后低于 ¥430）。` : "";
+                items.push({
+                  kind: verified ? "stay2" : "verify",
+                  tag: verified ? "连住促单" : "待核余房",
+                  tagCls: verified ? "bg-amber-500/15 text-amber-700 dark:text-amber-300" : "bg-[var(--secondary)] text-[var(--muted-foreground)]",
+                  cardCls: verified ? "border-amber-500/30 bg-amber-500/[0.04]" : "border-[var(--border)] bg-[var(--background)]",
+                  title: `${zkbCn(d)}–${zkbCn(nextD)}（${zkbWd(d)}起）· 距入住 ${lead} 天 · 可开连住 92 折：${eligibleRooms.join("、")}`,
+                  desc: verified
+                    ? `已核齐房态（两晚价档 ${tier.code} → ${nextTier.code}，均非大节保护夜）。建议仅对上述连续两晚空房开「连住 2 晚 92 折」，不动门市底价。${exclNote}`
+                    : `看板显示连续两晚空房（两晚价档 ${tier.code} → ${nextTier.code}），可能存在微信/携程漏录单。请先核齐房态并勾选右上角「今日已核齐房态」，核齐后再决定是否开连住折扣。${exclNote}`,
+                });
+              }
+            }
+          }
+          continue;
+        }
+
+        // 🔵 临期清房：非大节核心夜 + 距入住 3–5 天 + 余房 >= 3
+        if (!tier.isPeakHoliday && lead >= 3 && lead <= 5 && emptyRooms.length >= 3) {
+          uniqueDates.add(d);
+          const tingyuInEmpty = emptyRooms.includes("听雨");
+          const tingyuMaxOff = Math.max(0, Math.floor(tier.tingyu - 430));
+          const tingyuNeedsCap = tingyuInEmpty && (tier.tingyu * 0.9 < 430);
+          const t1Rule = tingyuNeedsCap
+            ? (tingyuMaxOff > 0
+              ? `<strong>听雨临期发券上限 = 当时前台实付价 − ¥430（按本档 ¥${tier.tingyu} 最多直减 ¥${tingyuMaxOff}，严禁与连住叠加）</strong>；其余房型可发 9 折临期券。`
+              : `<strong>听雨本档（¥${tier.tingyu}）已贴近/低于 ¥430 底线，不再发临期券</strong>；其余房型可发 9 折临期券。`)
+            : `可定向发临期 9 折券（严禁与连住叠加，听雨实付不低于 ¥430）。`;
+          items.push({
+            kind: verified ? "lastmin" : "verify",
+            tag: verified ? "临期清房" : "待核余房",
+            tagCls: verified ? "bg-sky-500/15 text-sky-700 dark:text-sky-300" : "bg-[var(--secondary)] text-[var(--muted-foreground)]",
+            cardCls: verified ? "border-sky-500/30 bg-sky-500/[0.04]" : "border-[var(--border)] bg-[var(--background)]",
+            title: `${zkbCn(d)}（${zkbWd(d)}）· 距入住 ${lead} 天 · 余 ${emptyRooms.length}/6 间（${emptyRooms.join("、")}）`,
+            desc: verified
+              ? `已核齐房态（当日 ${tier.code} 档）。<strong>请先核对东极岛天气与船班停航预报</strong>，无停航异常再操作：${t1Rule}`
+              : `看板显示临期余 ${emptyRooms.length} 间，请先核对携程/微信有无漏录订单；核齐后勾选右上角再解锁发券建议。`,
+          });
+        }
+      }
+
+      // 渲染主卡片内容
+      if (openDaysIn30 === 0 && items.length === 0) {
+        if (badgeEl) {
+          badgeEl.textContent = "休业休眠";
+          badgeEl.className = "inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)]";
+        }
+        listEl.innerHTML = `<div class="px-3 py-2.5 rounded-xl bg-[var(--background)] text-[var(--muted-foreground)]">未来 30 天全部落在非营业休业期，动态调价雷达自动休眠（3 月下旬起将自动扫描 4 月上旬预售房态）。</div>`;
+        if (deskWrap) deskWrap.classList.add("hidden");
+        return;
+      }
+
+      if (items.length === 0) {
+        if (badgeEl) {
+          badgeEl.textContent = verified ? "库存健康" : "房态待核对";
+          badgeEl.className = verified
+            ? "inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-full bg-[var(--success)]/12 text-[var(--success)]"
+            : "inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300";
+        }
+        listEl.innerHTML = verified
+          ? `<div class="px-3 py-2.5 rounded-xl bg-[var(--success)]/[0.06] text-[var(--success)]">未来 30 天内（含 ${openDaysIn30} 个营业入住夜）库存节奏健康，暂未触发提价或清房阈值；保持周一/周四各巡检 5 分钟即可。</div>`
+          : `<div class="px-3 py-2.5 rounded-xl bg-amber-500/[0.06] text-amber-800 dark:text-amber-200">暂无调价提醒，房态待核对（未来 30 天含 ${openDaysIn30} 个营业入住夜；核齐微信/携程订单并勾选右上角「今日已核齐房态」后，将确认当前是否真正库存健康）。</div>`;
+        if (deskWrap) deskWrap.classList.add("hidden");
+        return;
+      }
+
+      const dateCnt = uniqueDates.size;
+      const raiseCnt = items.filter(x => x.kind === "raise").length;
+      const verifyCnt = items.filter(x => x.kind === "verify").length;
+      if (badgeEl) {
+        badgeEl.textContent = `${dateCnt} 个日期待看`;
+        badgeEl.className = "inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded-full " + (raiseCnt > 0 ? "bg-rose-500/15 text-rose-600 dark:text-rose-300" : "bg-amber-500/15 text-amber-700 dark:text-amber-300");
+      }
+
+      listEl.innerHTML = items.map(it => `<div class="p-3 rounded-xl border ${it.cardCls} flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2 py-0.5 text-[10.5px] font-semibold rounded-full ${it.tagCls}">${it.tag}</span>
+            <span class="font-semibold text-[var(--foreground)]">${it.title}</span>
+          </div>
+          <div class="text-[var(--muted-foreground)] leading-relaxed">${it.desc}</div>
+        </div>
+        ${it.delta ? `<button type="button" data-radar-delta="${it.delta}" class="radar-try-delta shrink-0 px-3 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-medium hover:opacity-90 cursor-pointer">代入滑块试算 +¥${it.delta}</button>` : ""}
+      </div>`).join("");
+
+      listEl.querySelectorAll(".radar-try-delta").forEach(btn => {
+        btn.onclick = () => {
+          const dVal = Number(btn.dataset.radarDelta) || 60;
+          liveState.priceDelta = dVal;
+          const sl = document.getElementById("lv-delta");
+          if (sl) { sl.value = dVal; sl.scrollIntoView({ behavior: "smooth", block: "center" }); }
+          renderAll();
+        };
+      });
+
+      // 工作台顶部轻量提醒小徽章（有事才显示，点击直达调价雷达）
+      if (deskWrap) {
+        deskWrap.classList.remove("hidden");
+        const subTxt = raiseCnt > 0 ? `含 ${raiseCnt} 个提价机会` : (verifyCnt > 0 ? `含 ${verifyCnt} 个余房待核对` : "点击查看具体日期");
+        deskWrap.innerHTML = `<button type="button" id="pms-radar-jump-btn" class="w-full sm:w-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-full border ${raiseCnt > 0 ? 'border-rose-500/40 bg-rose-500/[0.08] text-rose-700 dark:text-rose-300' : 'border-amber-500/40 bg-amber-500/[0.08] text-amber-800 dark:text-amber-300'} text-xs font-medium hover:opacity-90 cursor-pointer transition">
+          <span class="w-2 h-2 rounded-full ${raiseCnt > 0 ? 'bg-rose-500' : 'bg-amber-500'}"></span>
+          <span>未来 30 天有 <strong>${dateCnt} 个日期待看</strong>（${subTxt}）</span>
+          <span class="opacity-80">查看雷达 →</span>
+        </button>`;
+        const jBtn = document.getElementById("pms-radar-jump-btn");
+        if (jBtn) jBtn.onclick = () => {
+          setTab("live");
+          setTimeout(() => {
+            const rc = document.getElementById("lv-radar-card");
+            if (rc) rc.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 60);
+        };
+      }
     }
 
     function renderSandbox(catTotals) {
@@ -8538,10 +9099,52 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       if (dir === "out" && group === "管理与固定费用") {
         b27Fixed.forEach(r => { if (r.custom && !base.includes(r.name)) base.push(r.name); });
       }
+      const userList = (customExpCats[dir] && Array.isArray(customExpCats[dir][group])) ? customExpCats[dir][group] : [];
+      userList.forEach(name => { if (name && !base.includes(name)) base.push(name); });
+      (expenseLogs || []).forEach(r => {
+        if ((r.dir === "in" ? "in" : "out") === dir && r.group === group && r.cat && !base.includes(r.cat)) {
+          base.push(r.cat);
+        }
+      });
       return base;
     }
 
-    function syncExpGroupAndCat() {
+    function renderCustomExpCatBar() {
+      const bar = document.getElementById("exp-cat-custom-bar");
+      const scopeEl = document.getElementById("exp-cat-custom-scope");
+      const chipsEl = document.getElementById("exp-cat-custom-chips");
+      const dSel = document.getElementById("exp-in-dir");
+      const gSel = document.getElementById("exp-in-group");
+      if (!bar || !dSel || !gSel) return;
+      const dir = dSel.value === "in" ? "in" : "out";
+      const group = gSel.value;
+      if (scopeEl) scopeEl.textContent = `${dir === "in" ? "其他收入" : "支出"} · ${group}`;
+      if (!chipsEl) return;
+      const userList = (customExpCats[dir] && Array.isArray(customExpCats[dir][group])) ? customExpCats[dir][group] : [];
+      if (!userList.length) {
+        chipsEl.innerHTML = `<span class="text-[var(--muted-foreground)]">该大类下暂无自定义二级科目；新增后会自动保存并同步到云端，随时可选。</span>`;
+        return;
+      }
+      chipsEl.innerHTML = `<span class="text-[var(--muted-foreground)]">已新增：</span>` + userList.map(name =>
+        `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+          <span>${escExpHtml(name)}</span>
+          <button type="button" data-del-custom-cat="${escExpHtml(name)}" title="从下拉列表移除（不影响已记历史流水）" class="exp-del-custom-cat text-[var(--muted-foreground)] hover:text-[var(--error)] font-bold cursor-pointer">×</button>
+        </span>`
+      ).join("");
+      chipsEl.querySelectorAll(".exp-del-custom-cat").forEach(btn => {
+        btn.onclick = () => {
+          const target = btn.dataset.delCustomCat;
+          if (!customExpCats[dir] || !Array.isArray(customExpCats[dir][group])) return;
+          customExpCats[dir][group] = customExpCats[dir][group].filter(x => x !== target);
+          if (!customExpCats[dir][group].length) delete customExpCats[dir][group];
+          syncExpGroupAndCat();
+          saveAllState();
+          if (typeof zkbToast === "function") zkbToast(`已移除自定义科目「${target}」`);
+        };
+      });
+    }
+
+    function syncExpGroupAndCat(selectCat) {
       const dSel = document.getElementById("exp-in-dir");
       const gSel = document.getElementById("exp-in-group");
       const cSel = document.getElementById("exp-in-cat");
@@ -8549,12 +9152,16 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       const dir = dSel.value === "in" ? "in" : "out";
       const groups = Object.keys(FIN_ACCOUNTS[dir]);
       const prevG = gSel.value;
-      gSel.innerHTML = groups.map(g => `<option value="${g}">${g}</option>`).join("");
+      gSel.innerHTML = groups.map(g => `<option value="${escExpHtml(g)}">${escExpHtml(g)}</option>`).join("");
       if (groups.includes(prevG)) gSel.value = prevG;
       const cats = getGroupCats(dir, gSel.value);
-      const prevC = cSel.value;
-      cSel.innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join("");
+      const prevC = selectCat || cSel.value;
+      cSel.innerHTML = cats.map(c => `<option value="${escExpHtml(c)}">${escExpHtml(c)}</option>`).join("")
+        + `<option value="${EXP_ADD_CUSTOM_VAL}">＋ 新增自定义科目…</option>`;
       if (cats.includes(prevC)) cSel.value = prevC;
+      else if (cats.length) cSel.value = cats[0];
+      expLastValidCat = cSel.value !== EXP_ADD_CUSTOM_VAL ? cSel.value : (cats[0] || "");
+      renderCustomExpCatBar();
     }
     function syncExpCatOptions() { syncExpGroupAndCat(); }
 
@@ -9323,7 +9930,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
             return `<tr class="border-b border-[var(--border)]/60">
               <td class="py-1.5 pr-2 font-medium num whitespace-nowrap">${r.month}月${r.day}日</td>
               <td class="py-1.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${bCls}">${r.group}</span></td>
-              <td class="py-1.5 px-2 font-medium whitespace-nowrap">${r.cat}${sampleTag}</td>
+              <td class="py-1.5 px-2 font-medium whitespace-nowrap">${escExpHtml(r.cat)}${sampleTag}</td>
               <td class="py-1 px-2 text-right whitespace-nowrap"><span class="text-xs mr-0.5 ${isIn ? "text-[var(--success)]" : "text-[var(--muted-foreground)]"}">${isIn ? "+" : "-"}</span><input data-eid="${r.id}" data-ef="amount" type="number" min="0" step="10" value="${r.amount}" class="exp-inp w-20 text-right num ${amtCls} px-1.5 py-0.5" /></td>
               <td class="py-1 px-2"><input data-eid="${r.id}" data-ef="note" type="text" value="${(r.note || "").replace(/"/g, "&quot;")}" class="exp-inp w-full min-w-[140px] px-1.5 py-0.5 text-[var(--muted-foreground)]" /></td>
               <td class="py-1.5 pl-2 text-center"><button data-edel="${r.id}" class="exp-del text-[var(--error)] hover:underline cursor-pointer">删</button></td>
@@ -10294,6 +10901,30 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
     // 二级胶囊切换：定价与情景测算 / 预算与保本沙盘
     document.getElementById("pricing-subbtn-season").onclick = () => setPricingSubTab("season");
     document.getElementById("pricing-subbtn-matrix").onclick = () => setPricingSubTab("matrix");
+    document.getElementById("pricing-subbtn-rooms").onclick = () => setPricingSubTab("rooms");
+    document.querySelectorAll(".rp-mode-btn").forEach(btn => {
+      btn.onclick = () => {
+        rpPriceMode = btn.dataset.rpmode || "front";
+        document.querySelectorAll(".rp-mode-btn").forEach(b => {
+          const on = b.dataset.rpmode === rpPriceMode;
+          b.className = "rp-mode-btn px-2.5 py-1 rounded-full font-medium cursor-pointer " + (on ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]");
+        });
+        renderRoomPrice(lastCatTotals);
+      };
+    });
+    const rpApplyBtn = document.getElementById("rp-apply-sandbox-btn");
+    if (rpApplyBtn) rpApplyBtn.onclick = () => {
+      const p45Btn = document.querySelector('.sb-preset[data-preset="p45"]');
+      setTab("sandbox");
+      if (p45Btn) p45Btn.click();
+    };
+    const lvRadarVer = document.getElementById("lv-radar-verified");
+    if (lvRadarVer) lvRadarVer.onchange = e => {
+      setRadarVerifiedToday(!!e.target.checked);
+      renderPricingRadar();
+    };
+    const lvRadarRoomsBtn = document.getElementById("lv-radar-goto-rooms");
+    if (lvRadarRoomsBtn) lvRadarRoomsBtn.onclick = () => setTab("rooms");
     document.getElementById("plan-subbtn-sandbox").onclick = () => setPlanSubTab("sandbox");
     document.getElementById("plan-subbtn-budget27").onclick = () => setPlanSubTab("budget27");
 
@@ -10358,6 +10989,65 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
     syncExpGroupAndCat();
     document.getElementById("exp-in-dir").onchange = () => syncExpGroupAndCat();
     document.getElementById("exp-in-group").onchange = () => syncExpGroupAndCat();
+    function openCustomExpCatBar() {
+      const bar = document.getElementById("exp-cat-custom-bar");
+      const inp = document.getElementById("exp-cat-custom-inp");
+      if (!bar) return;
+      bar.classList.remove("hidden");
+      renderCustomExpCatBar();
+      if (inp) { inp.value = ""; inp.focus(); }
+    }
+    function closeCustomExpCatBar() {
+      const bar = document.getElementById("exp-cat-custom-bar");
+      if (bar) bar.classList.add("hidden");
+    }
+    function commitCustomExpCat() {
+      const dSel = document.getElementById("exp-in-dir");
+      const gSel = document.getElementById("exp-in-group");
+      const inp = document.getElementById("exp-cat-custom-inp");
+      if (!dSel || !gSel || !inp) return;
+      const dir = dSel.value === "in" ? "in" : "out";
+      const group = gSel.value;
+      const name = inp.value.trim().slice(0, 24);
+      if (!name || name === EXP_ADD_CUSTOM_VAL) { inp.focus(); return; }
+      const existing = getGroupCats(dir, group);
+      if (existing.includes(name)) {
+        syncExpGroupAndCat(name);
+        inp.value = "";
+        if (typeof zkbToast === "function") zkbToast(`科目「${name}」已存在，已为你选中`);
+        return;
+      }
+      if (!customExpCats[dir]) customExpCats[dir] = {};
+      if (!Array.isArray(customExpCats[dir][group])) customExpCats[dir][group] = [];
+      customExpCats[dir][group].push(name);
+      syncExpGroupAndCat(name);
+      inp.value = "";
+      saveAllState();
+      if (typeof zkbToast === "function") zkbToast(`已新增二级科目「${name}」`);
+    }
+    document.getElementById("exp-in-cat").onchange = e => {
+      if (e.target.value === EXP_ADD_CUSTOM_VAL) {
+        if (expLastValidCat) e.target.value = expLastValidCat;
+        openCustomExpCatBar();
+      } else {
+        expLastValidCat = e.target.value;
+      }
+    };
+    const expCatToggleBtn = document.getElementById("exp-cat-add-toggle");
+    if (expCatToggleBtn) expCatToggleBtn.onclick = () => {
+      const bar = document.getElementById("exp-cat-custom-bar");
+      if (bar && !bar.classList.contains("hidden")) closeCustomExpCatBar();
+      else openCustomExpCatBar();
+    };
+    const expCatSaveBtn = document.getElementById("exp-cat-custom-save");
+    if (expCatSaveBtn) expCatSaveBtn.onclick = commitCustomExpCat;
+    const expCatCancelBtn = document.getElementById("exp-cat-custom-cancel");
+    if (expCatCancelBtn) expCatCancelBtn.onclick = closeCustomExpCatBar;
+    const expCatInp = document.getElementById("exp-cat-custom-inp");
+    if (expCatInp) expCatInp.onkeydown = e => {
+      if (e.key === "Enter") { e.preventDefault(); commitCustomExpCat(); }
+      else if (e.key === "Escape") closeCustomExpCatBar();
+    };
     document.getElementById("exp-year").onchange = e => {
       expYear = Number(e.target.value) || CUR_YEAR;
       liveState.year = expYear;
@@ -10392,6 +11082,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       const dir = document.getElementById("exp-in-dir").value === "in" ? "in" : "out";
       const group = document.getElementById("exp-in-group").value;
       const cat = document.getElementById("exp-in-cat").value;
+      if (!cat || cat === EXP_ADD_CUSTOM_VAL) { openCustomExpCatBar(); return; }
       const amount = parseFloat(document.getElementById("exp-in-amt").value);
       const note = document.getElementById("exp-in-note").value.trim();
       if (isNaN(amount) || amount <= 0) return;
@@ -10445,20 +11136,21 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       zkbMoreSub = 'more';
       zkbFilt.q = ''; zkbFilt.status = ''; zkbFilt.channel = ''; zkbFilt.month = '';
       expandedLiveDay = null;
-      b27State = { rev: 500000, adr: 700 };
+      b27State = { rev: 450840, adr: 716 };
       b27Fixed = DEFAULT_B27_FIXED.map(x => ({ ...x }));
-      sbMonths = SB_PRESETS.p50.map(x => ({ ...x }));
-      sbFixed = 202000; sbFixedLinked = true; sbDepr = 0; sbSeasonalLabor = 0; sbOccScale = 100; sbAdrDelta = 0; beProbeCustom = false;
+      sbMonths = SB_PRESETS.p45.map(x => ({ ...x }));
+      sbFixed = 179000; sbFixedLinked = true; sbDepr = 0; sbSeasonalLabor = 0; sbOccScale = 100; sbAdrDelta = 0; beProbeCustom = false;
       liveChannelScope = "month";
       mxRevsW = [40, 45, 50]; mxAdrs = [600, 650, 700, 750]; mxRevFilter = "全部";
       liveState = { ...DEFAULT_LIVE };
       expenseLogs = [];
+      customExpCats = { out: {}, in: {} };
       platformPayouts = [];
       finSubView = "overview";
       expYear = CUR_YEAR; expMonth = CUR_MONTH; expScope = "month"; expGroupFilter = "全部";
-      document.getElementById("b27-rev").value = 500000;
-      document.getElementById("b27-adr").value = 700;
-      document.getElementById("sb-fixed").value = 202000;
+      document.getElementById("b27-rev").value = 450840;
+      document.getElementById("b27-adr").value = 716;
+      document.getElementById("sb-fixed").value = 179000;
       document.getElementById("sb-depr").value = 0;
       document.getElementById("sb-seasonal-labor").value = 0;
       document.getElementById("sb-occ-scale").value = 100;
@@ -10480,7 +11172,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       live:       ["每日经营与调价", "由「住客登记」按入住夜自动聚合每日营收与间夜，实时触发预警、追赶与调价测算"],
       cost:       ["成本底盘（变动+固定）", "一站式维护单间夜变动成本与月/年固定成本明细，修改自动联动预算、保本与收支红线"],
       plan:       ["预算与保本沙盘", "切换保本与分月沙盘及 2027 年度预算编制，实时联动经营看板进度与红线"],
-      pricing:    ["定价与情景测算", "切换淡旺季真实毛利对比与多档房价×营收目标矩阵，内置智能推荐价格带"],
+      pricing:    ["定价与情景测算", "查看 6 间房定价执行表与营业日历，并可切换淡旺季对比与多档房价×营收情景测算"],
       ctrip:      ["携程历史复盘", "2025 与 2026 年携程 eBooking 分月经营与实际到手结算历史参考"],
       expense:    ["财务概览", "先看本月营收、利润与现金净变动，一键记平台打款；点「查看分析」展开完整损益表"],
       cashflow:   ["日常流水", "记录日常支出与客房外其他收入，实时联动经营利润与手头现金"],
@@ -10513,14 +11205,18 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       return "fin";
     }
     function setPricingSubTab(sub) {
-      pricingSubTab = sub === "matrix" ? "matrix" : "season";
+      pricingSubTab = sub === "season" ? "season" : (sub === "matrix" ? "matrix" : "rooms");
       const onCls = "px-3.5 py-1.5 rounded-full font-medium cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)]";
       const offCls = "px-3.5 py-1.5 rounded-full font-medium cursor-pointer transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
       document.getElementById("pricing-subbtn-season").className = pricingSubTab === "season" ? onCls : offCls;
       document.getElementById("pricing-subbtn-matrix").className = pricingSubTab === "matrix" ? onCls : offCls;
+      const rBtn = document.getElementById("pricing-subbtn-rooms");
+      if (rBtn) rBtn.className = pricingSubTab === "rooms" ? onCls : offCls;
       if (activeTab === "pricing") {
         document.getElementById("tab-season").classList.toggle("hidden", pricingSubTab !== "season");
         document.getElementById("tab-matrix").classList.toggle("hidden", pricingSubTab !== "matrix");
+        const rSec = document.getElementById("tab-roomprice");
+        if (rSec) rSec.classList.toggle("hidden", pricingSubTab !== "rooms");
       }
     }
     function setPlanSubTab(sub) {
@@ -10554,6 +11250,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       // 向下兼容旧版 Tab ID 与说明页快捷跳转
       if (name === "season") { pricingSubTab = "season"; name = "pricing"; }
       else if (name === "matrix") { pricingSubTab = "matrix"; name = "pricing"; }
+      else if (name === "rooms" || name === "roomprice") { pricingSubTab = "rooms"; name = "pricing"; }
       else if (name === "sandbox") { planSubTab = "sandbox"; name = "plan"; }
       else if (name === "budget27") { planSubTab = "budget27"; name = "plan"; }
       if (!VALID_TABS.includes(name)) name = "pms-desk";
@@ -10568,6 +11265,8 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       document.getElementById("pricing-sub-nav").classList.toggle("hidden", !isPricing);
       document.getElementById("tab-season").classList.toggle("hidden", !(isPricing && pricingSubTab === "season"));
       document.getElementById("tab-matrix").classList.toggle("hidden", !(isPricing && pricingSubTab === "matrix"));
+      const rSecAll = document.getElementById("tab-roomprice");
+      if (rSecAll) rSecAll.classList.toggle("hidden", !(isPricing && pricingSubTab === "rooms"));
       document.getElementById("plan-sub-nav").classList.toggle("hidden", !isPlan);
       document.getElementById("tab-sandbox").classList.toggle("hidden", !(isPlan && planSubTab === "sandbox"));
       document.getElementById("tab-budget27").classList.toggle("hidden", !(isPlan && planSubTab === "budget27"));
@@ -10633,7 +11332,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       return {
         state, items, zkbAll, lastBackupAt,
         b27State, b27Fixed, seasons, sbMonths, sbFixed, sbFixedLinked, sbDepr, sbSeasonalLabor,
-        mxRevsW, mxAdrs, liveState, expenseLogs, platformPayouts, expYear, expMonth,
+        mxRevsW, mxAdrs, liveState, expenseLogs, customExpCats, platformPayouts, expYear, expMonth,
         activeTab, pricingSubTab, planSubTab,
       };
     }
@@ -10682,6 +11381,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
         };
       }
       if (Array.isArray(saved.expenseLogs)) expenseLogs = saved.expenseLogs.map((r, i) => normalizeExpenseLog(r, i + 1)).filter(Boolean);
+      customExpCats = normalizeCustomExpCats(saved.customExpCats);
       if (Array.isArray(saved.platformPayouts)) platformPayouts = saved.platformPayouts.map((r, i) => normalizePlatformPayout(r, "po_" + (i + 1))).filter(Boolean);
       else platformPayouts = [];
       if (typeof saved.expYear === "number") expYear = saved.expYear;
