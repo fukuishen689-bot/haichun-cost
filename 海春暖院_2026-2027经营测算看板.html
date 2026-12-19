@@ -1457,7 +1457,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
     </button>
     <button id="pwaRefreshBtn" type="button" class="w-full px-3.5 py-2 text-left hover:bg-[var(--secondary)] text-[var(--foreground)] flex items-center justify-between cursor-pointer">
       <span>检查更新 / 刷新应用</span>
-      <span class="text-[10px] text-[var(--muted-foreground)] num">v12.07</span>
+      <span class="text-[10px] text-[var(--muted-foreground)] num">v12.19</span>
     </button>
     <button id="themeToggleBtn" type="button" class="w-full px-3.5 py-2 text-left hover:bg-[var(--secondary)] text-[var(--foreground)] flex items-center justify-between cursor-pointer">
       <span>外观主题</span>
@@ -2934,7 +2934,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] cursor-pointer select-none" title="勾选举证今天已核齐携程与微信直客订单后，才解锁降价/连住发券建议，防止漏录单误降价">
-              <input id="lv-radar-verified" type="checkbox" class="accent-[var(--primary)] cursor-pointer" />
+              <input id="lv-radar-verified" title="核齐日期随账本同步。未来 30 天房态变动或跨日后请重新核对。" type="checkbox" class="accent-[var(--primary)] cursor-pointer" />
               <span id="lv-radar-verified-lbl" class="text-[11px] font-medium text-[var(--foreground)]">今日已核齐房态</span>
             </label>
             <button id="lv-radar-goto-rooms" type="button" class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-[11px] font-medium cursor-pointer">对照定价执行表 →</button>
@@ -7826,7 +7826,9 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
     }
 
     // ---------- 未来 30 天动态调价雷达（按入住日期扫描 PMS 真实房态） ----------
-    const RADAR_VERIFY_KEY = "haichun_radar_verified_date_v1";
+    // Only the owner's daily confirmation date is synced. No implicit sign-off from an old device.
+    let radarVerifiedOn = "";
+    let radarVerifiedState = "";
     const SPECIAL_OPEN_NIGHTS = new Set(["2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"]);
     function isRadarOperatingNight(ds) {
       if (SPECIAL_OPEN_NIGHTS.has(ds)) return true;
@@ -7859,14 +7861,25 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       };
       return Object.assign({ isPeakHoliday: false }, map[m] || { code: "T1", avg: 555, tingyu: 448 });
     }
+    function radarInventoryState() {
+      const now = zkbToday();
+      const end = zkbAddDays(now, 30);
+      // Compare availability only. Contact details, payments and service notes cannot affect this check.
+      return JSON.stringify(zkbLive()
+        .filter(r => r.status !== '已取消' && (!zkbDateOK(r.checkin) || !zkbDateOK(r.checkout) ||
+          (r.checkin <= end && r.checkout > zkbAddDays(now, 1))))
+        .map(r => JSON.stringify([r.room, r.checkin, r.checkout, r.status === '待确认' ? 'pending' :
+          ZKB_ACTIVE.includes(r.status) ? 'active' : 'unknown'])).sort());
+    }
     function isRadarVerifiedToday() {
-      try { return localStorage.getItem(RADAR_VERIFY_KEY) === zkbToday(); } catch (e) { return false; }
+      if (radarVerifiedOn && (radarVerifiedOn !== zkbToday() || radarVerifiedState !== radarInventoryState())) {
+        setRadarVerifiedToday(false);
+      }
+      return !!radarVerifiedOn;
     }
     function setRadarVerifiedToday(flag) {
-      try {
-        if (flag) localStorage.setItem(RADAR_VERIFY_KEY, zkbToday());
-        else localStorage.removeItem(RADAR_VERIFY_KEY);
-      } catch (e) {}
+      radarVerifiedOn = flag ? zkbToday() : "";
+      radarVerifiedState = flag ? radarInventoryState() : "";
     }
 
     function renderPricingRadar() {
@@ -11477,6 +11490,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
     if (lvRadarVer) lvRadarVer.onchange = e => {
       setRadarVerifiedToday(!!e.target.checked);
       renderPricingRadar();
+      saveAllState();
     };
     const lvRadarRoomsBtn = document.getElementById("lv-radar-goto-rooms");
     if (lvRadarRoomsBtn) lvRadarRoomsBtn.onclick = () => setTab("rooms");
@@ -11685,6 +11699,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       state = { ...DEFAULTS };
       items = DEFAULT_ITEMS.map(x => ({ ...x }));
       zkbAll = [];
+      setRadarVerifiedToday(false);
       try { localStorage.removeItem(ZKB_KEY); } catch (e) {}
       lastBackupAt = 0;
       zkbDayView = zkbToday();
@@ -11888,6 +11903,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
     function buildStatePayload() {
       return {
         state, items, zkbAll, lastBackupAt,
+        radarVerifiedOn: isRadarVerifiedToday() ? radarVerifiedOn : "",
         b27State, b27Fixed, seasons, sbMonths, sbFixed, sbFixedLinked, sbDepr, sbSeasonalLabor,
         mxRevsW, mxAdrs, liveState, expenseLogs, spendAdjustments, customExpCats, platformPayouts, expYear, expMonth,
         activeTab, pricingSubTab, planSubTab,
@@ -11902,6 +11918,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
         zkbAll = saved.zkbAll.map(x => zkbBlank(x));
         zkbPersist();
       }
+      setRadarVerifiedToday(source !== "import" && Array.isArray(saved.zkbAll) && saved.radarVerifiedOn === zkbToday());
       if (typeof saved.lastBackupAt === "number") lastBackupAt = saved.lastBackupAt;
       if (saved.b27State) b27State = { ...b27State, ...saved.b27State };
       if (Array.isArray(saved.seasons)) seasons = saved.seasons;
