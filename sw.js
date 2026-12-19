@@ -1,5 +1,5 @@
 /* 海春暖院 · 经营财务系统 PWA 离线缓存脚本（联网优先 Network-First + 跳过旧 HTTP 缓存 + 离线兜底） */
-const CACHE_NAME = "haichun-cost-pwa-v5";
+const CACHE_NAME = "haichun-cost-pwa-v6";
 
 const CORE_ASSETS = [
   "./",
@@ -42,7 +42,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("haichun-cost-pwa-") && k !== CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

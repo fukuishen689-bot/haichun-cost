@@ -1305,6 +1305,103 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
     #opt-calculator :is(button,summary,input):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
     #opt-calculator button:disabled { opacity: .45; cursor: not-allowed; }
     #opt-calculator :is(label,input,#opt-mode-tabs) { min-width: 0; max-width: 100%; }
+    /* 财务概览 · 支出进度 */
+    #spend-review, #spend-editor {
+      --sp-ink: var(--foreground);
+      --sp-soft: var(--muted-foreground);
+      --sp-blue: var(--chart-1);
+      --sp-track: color-mix(in srgb, var(--sp-soft) 16%, transparent);
+      --sp-line: 1px solid var(--border);
+      background:var(--card); color:var(--sp-ink); border:var(--sp-line); border-radius:16px;
+      font-size:13px; font-variant-numeric:tabular-nums; min-width:0;
+    }
+    #spend-review {padding:18px 20px 12px; container-type:inline-size}
+    @media (max-width:1023px) { #spend-review {scroll-margin-top:72px} }
+    #spend-review button,#spend-editor button,#spend-review summary,#spend-review select {cursor:pointer}
+    #spend-review button:focus-visible,#spend-editor button:focus-visible {outline:2px solid var(--sp-blue);outline-offset:2px}
+    .sp-head,.sp-switch,.sp-actions,.sp-stats,.sp-meter-labels,.sp-detail-head,.sp-transaction,.sp-caption {
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    }
+    .sp-head h3 {font-size:15px; margin:0; font-weight:650; letter-spacing:.01em}
+    .sp-head small,.sp-note,.sp-muted,.sp-meter-labels,.sp-caption {font-size:12px;color:var(--sp-soft);line-height:1.65}
+    .sp-switch {padding:3px;background:var(--secondary);border-radius:9px;gap:1px}
+    .sp-switch button {border-radius:7px;padding:5px 10px;color:var(--sp-soft);font-size:12px;white-space:nowrap}
+    .sp-switch button[aria-pressed=true]{color:var(--sp-ink);background:var(--card);box-shadow:var(--shadow-xs);font-weight:600}
+    .sp-link {color:var(--sp-blue);font-size:12px;font-weight:550;padding:5px 0}
+    .sp-actions {justify-content:flex-start;gap:14px}
+    .sp-stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:16px;margin:20px 0 14px}
+    .sp-stat {display:grid;gap:4px}
+    .sp-stat b {font-size:clamp(17px,2.6cqw,24px);letter-spacing:-.025em;line-height:1.24;font-weight:620;overflow-wrap:anywhere}
+    .sp-stat small {font-size:12px}
+    .sp-err {color:var(--error)}
+    .sp-warn {color:var(--warning)}
+    .sp-good {color:var(--success)}
+    .sp-progress {height:7px;border-radius:8px;background:var(--sp-track);position:relative;margin:8px 0 14px}
+    .sp-progress > i,.sp-mini>i {display:block;border-radius:inherit;height:100%;background:var(--sp-blue)}
+    .sp-progress > i.sp-over,.sp-mini>i.sp-over {background:var(--error)}
+    .sp-progress > b {position:absolute;width:2px;top:-3px;height:13px;border-radius:2px;background:var(--sp-ink);transform:translateX(-1px)}
+    .sp-mini {display:block;margin:4px 0 0 auto;max-width:85px;border-radius:4px;height:4px;background:var(--sp-track)}
+    .sp-context {background:var(--secondary);padding:10px 12px;border-radius:10px;line-height:1.7;font-size:12px;display:flex;gap:4px 16px;flex-wrap:wrap}
+    .sp-context + .sp-head {margin-top:16px}
+    .sp-table {margin-top:10px}
+    .sp-line {display:grid;grid-template-columns:minmax(0,1.65fr) repeat(2,minmax(0,1.05fr)) minmax(0,.85fr) minmax(0,1.1fr) minmax(0,1.2fr);gap:8px;align-items:center; text-align:right; width:100%;padding:10px 0;font-size:12.5px;line-height:1.45}
+    .sp-line > * {min-width:0;overflow-wrap:anywhere}
+    .sp-line > :first-child {text-align:left;font-weight:550;display:flex;align-items:center;gap:6px}
+    .sp-line > :first-child::before{display:block;content:"";width:6px;height:6px;transform:rotate(-45deg);border-right:1.5px solid var(--sp-soft);border-bottom:1.5px solid var(--sp-soft);flex-shrink:0;margin:0 4px}
+    .sp-line[aria-expanded=true] > :first-child::before {transform:rotate(45deg)}
+    .sp-line[aria-expanded=true],button.sp-line:hover {background:color-mix(in srgb,var(--sp-blue) 6%, transparent)}
+    .sp-line.sp-th {color:var(--sp-soft);font-size:11.5px;padding:6px 0}
+    .sp-line.sp-th > :first-child::before {display:none}
+    .sp-row {border-top:var(--sp-line)}
+    .sp-detail {padding:10px 14px 6px;background:color-mix(in srgb,var(--secondary) 72%,var(--card));border-radius:10px;margin:0 0 10px;font-size:12px}
+    .sp-detail-head {margin-bottom:6px;justify-content:flex-start;gap:5px 14px;line-height:1.55}
+    .sp-transaction {display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;border-top:var(--sp-line);padding:9px 0;align-items:center}
+    .sp-transaction span {overflow-wrap:anywhere}
+    .sp-transaction select,.sp-input-row input {min-width:0;border:var(--sp-line);background:var(--card);border-radius:7px;color:var(--sp-ink);padding:6px}
+    .sp-transaction select {font-size:12px;max-width:100%}
+    .sp-bottom {border-top:var(--sp-line);padding-top:6px;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:baseline}
+    .sp-bottom summary {font-size:12px;color:var(--sp-soft);padding:5px 0}
+    .sp-bottom details[open] {flex:1 1 100%}
+    .sp-bottom details p {font-size:12px;color:var(--sp-soft);margin:4px 0;line-height:1.7}
+    #spend-editor {padding:0;margin:auto;width:min(590px,95vw);max-height:88dvh;box-shadow:var(--shadow-lg);overflow:auto}
+    #spend-editor::backdrop {background:rgb(8 13 24/.55)}
+    #spend-form {padding:0 18px}
+    #spend-form>.sp-head,#spend-form>.sp-actions {position:sticky;z-index:2;top:0;background:var(--card);padding:12px 0;justify-content:space-between}
+    #spend-form>.sp-actions {top:auto;bottom:0;border-top:var(--sp-line)}
+    .sp-input-row {display:grid;grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,1fr));gap:10px;padding:6px 0;align-items:center;overflow-wrap:anywhere}
+    .sp-input-row>span:not(:first-child),.sp-input-row input {text-align:right}
+    .sp-save {padding:8px 18px;background:var(--primary);color:var(--primary-foreground);border-radius:9px;font-size:13px}
+    @container (max-width:700px) {
+      .sp-line {grid-template-columns:1.4fr 1fr 1fr .9fr 1.25fr}
+      .sp-line .sp-rem {display:none}
+      .sp-stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @container (max-width:520px) {
+      .sp-line {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:5px 8px;padding:12px 0; font-size:12px}
+      .sp-line>*:first-child {grid-row:1/3;align-self:center}
+      .sp-line.sp-th>*:first-child {grid-row:auto}
+      .sp-line .sp-rate {text-align:right;font-size:11px;color:var(--sp-soft)}
+      .sp-line .sp-mini {display:inline-block;vertical-align:middle;width:32%;margin:0 0 2px 5px}
+      .sp-line.sp-th .sp-rate,.sp-line.sp-th .sp-status {display:none}
+      .sp-line .sp-status {font-size:11px}
+      .sp-detail {padding:9px}
+      .sp-transaction {grid-template-columns:auto 1fr auto;gap:7px}
+      .sp-transaction select {grid-column:2/-1;justify-self:end}
+      .sp-actions {gap:10px}
+      .sp-head {gap:8px}
+      .sp-switch button {padding:7px 10px}
+      .sp-stat b {font-size:18px}
+      .sp-switch button,.sp-link {min-height:32px}
+      .sp-context {display:grid;gap:2px}
+    }
+    @media (max-width:600px) {
+      #spend-review {padding:14px 12px 10px}
+      #spend-form {padding:0 12px}
+      .sp-input-row {gap:6px;font-size:12px}
+      .sp-input-row input {font-size:16px;padding:7px 3px}
+    }
+    @media print {#spend-editor,.sp-link,.sp-switch,.sp-bottom {display:none!important}}
+
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 overflow-x-clip">
@@ -3222,6 +3319,22 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
 
       <!-- 首屏精简内容区（默认展示：待处理事项 + 平台打款记录 + 进入查看分析） -->
       <div id="fin-overview-extra" class="space-y-4">
+        <section id="spend-review" aria-label="支出与预算进度"></section>
+        <dialog id="spend-editor" aria-labelledby="spend-editor-title">
+          <form id="spend-form">
+            <div class="sp-head">
+              <h3 id="spend-editor-title">调整月度预算</h3>
+              <button type="button" class="sp-link" id="sp-cancel">取消</button>
+            </div>
+            <div class="sp-note">灰字为自动值，留空跟随预算。预计合计含已记支出和接下来要付的款项。</div>
+            <div class="sp-input-row sp-muted"><span>科目（元）</span><span>本月预算</span><span>预计合计</span></div>
+            <div id="sp-fields"></div>
+            <div class="sp-actions">
+              <button type="button" id="sp-reset" class="sp-link">本月恢复自动</button>
+              <button type="submit" class="sp-save">保存本月</button>
+            </div>
+          </form>
+        </dialog>
         <!-- 仅在存在待处理事项时显示（待收尾款 / 取消单待退 / 缺日待核），平时隐藏 -->
         <div id="fin-todo-alerts" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-2xl space-y-2.5 text-xs"></div>
 
@@ -3448,7 +3561,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <svg class="w-4 h-4 text-rose-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-              <h2 class="text-sm font-semibold tracking-tight">年度预算红线</h2>
+              <h2 class="text-sm font-semibold tracking-tight">固定及运营费用 · 年度预算</h2>
             </div>
             <span id="exp-fix-tot-badge" class="text-[11px] text-[var(--muted-foreground)]/80 num">全年已花 ¥0 / 预算 ¥202,000</span>
           </div>
@@ -4682,6 +4795,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       }
       const theoVarCats = emptyTheoVarCats();
       const realizedVarCats = emptyTheoVarCats();
+      const upcomingVarCats = emptyTheoVarCats();
       const channels = {};
       let orderExtraRev = 0, cancelFeeRev = 0, unconfirmedCancelDeposit = 0, pendingCancelRefund = 0;
       let receivable = 0, received = 0, pendingOwe = 0;
@@ -4850,6 +4964,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
                   inMonthUpcoming += 1;
                   dayMap[dayNum].upcomingRooms += 1;
                   dayMap[dayNum].upcomingRev += netPerN;
+                  THEO_VAR_CAT_KEYS.forEach(k => { upcomingVarCats[k] += nightVar.cats[k] || 0; });
                 }
                 if (r.isRepeatGuest) repeatNights += 1;
                 dayMap[dayNum].bookings.push({
@@ -4973,7 +5088,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
         grossRoomRev, discountTotal, commTotal: 0, refundTotal: cashRefundOut,
         roomRev, realizedRoomRev, unconfirmedPastRev, upcomingRoomRev,
         orderExtraRev, cancelFeeRev, unconfirmedCancelDeposit, pendingCancelRefund, extraRev,
-        realVarCost, realizedVarCost, theoVarCats, realizedVarCats,
+        realVarCost, realizedVarCost, theoVarCats, realizedVarCats, upcomingVarCats,
         channels: channelList,
         platformPending, platformSettled, platformSettleDiff, batchPlatformIn, batchPayoutCount,
         cashDirectIn, cashPlatformIn, cashRefundOut, bookingCashNet,
@@ -5222,8 +5337,9 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       const budAdr = sbM.adr > 0 ? Math.max(0, sbM.adr + sbAdrDelta) : 0;
       const tRev = Math.round(totD * 6 * budOcc * budAdr * 100); // cents
       const agg = getDailyRevenueFromBookings(y, m);
+      const asOf = zkbToday();
       const otherInc = expenseLogs
-        .filter(x => (Number(x.year) || CUR_YEAR) === y && Number(x.month) === m && (x.dir === 'in' || x.group === '其他业务收入'))
+        .filter(x => (Number(x.year) || CUR_YEAR) === y && Number(x.month) === m && (x.dir === 'in' || x.group === '其他业务收入') && spLogDate(x) <= asOf)
         .reduce((s, x) => s + (Number(x.amount) || 0), 0);
       const revReal = Math.round((agg.realizedRoomRev + agg.extraRev + otherInc) * 100);
       const revAll = Math.round((agg.roomRev + agg.extraRev + otherInc) * 100);
@@ -6686,6 +6802,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
         cat,
         amount: Math.max(0, Number(r.amount) || 0),
         note: r.note || "",
+        spread: [2, 3, 6, 12].includes(Number(r.spread)) ? Number(r.spread) : 1,
         isDemo: Boolean(r.isDemo),
       };
     }
@@ -6705,6 +6822,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
     }
     // 正式账本从零开始，不再默认混入示例流水
     let expenseLogs = [];
+    let spendAdjustments = {};
     let expYear = CUR_YEAR;
     let expMonth = CUR_MONTH;
     let expScope = "month";
@@ -9029,7 +9147,8 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       }
 
       // ---------- 模块五：理论变动成本（按真实人数/晚数）vs 日常流水实际支出差异 ----------
-      const mLogsForVar = expenseLogs.filter(x => (Number(x.year) || CUR_YEAR) === y && Number(x.month) === m && x.dir !== "in" && x.group !== "其他业务收入");
+      const asOf = zkbToday();
+      const mLogsForVar = expenseLogs.filter(x => (Number(x.year) || CUR_YEAR) === y && Number(x.month) === m && x.dir !== "in" && x.group !== "其他业务收入" && spLogDate(x) <= asOf);
       const actualVarCats = emptyTheoVarCats();
       mLogsForVar.forEach(x => {
         const amt = Number(x.amount) || 0;
@@ -9282,6 +9401,437 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       };
     }
 
+    // 支出预算按分配到各月的整数分加总，避免逐月取整造成年度差额。
+    const spCent = amount => Math.round((Number(amount) || 0) * 100);
+    const spMoney = cents => (cents < 0 ? "−" : "") + "¥" +
+      (Math.abs(cents) / 100).toLocaleString("zh-CN", { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 });
+    const spPeriod = (year, month) => year + "-" + String(month).padStart(2, "0");
+    function spLogDate(entry) {
+      const year = Number(entry.year) || CUR_YEAR;
+      const month = Number(entry.month);
+      const day = Math.min(getDaysInMonth(year, month), Math.max(1, Number(entry.day) || 1));
+      return spPeriod(year, month) + "-" + String(day).padStart(2, "0");
+    }
+    const spAccount = (group, name) => JSON.stringify([group, name]);
+    const spSum = (rows, field) => rows.reduce((total, row) => total + row[field], 0);
+
+    function normalizeSpendAdjustments(raw) {
+      const result = {};
+      for (const [key, entries] of Object.entries(raw || {})) {
+        if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(key) || !Array.isArray(entries)) continue;
+        result[key] = entries.filter(r => r && typeof r.key === "string").map(r => {
+          const entry = { key: r.key };
+          for (const field of ["budget", "forecast"]) {
+            if (Number.isSafeInteger(r[field]) && r[field] >= 0) entry[field] = r[field];
+          }
+          return entry;
+        });
+      }
+      return result;
+    }
+
+    function spDistribute(total, weights) {
+      const sum = weights.reduce((a, b) => a + b, 0);
+      if (!sum) return weights.map(() => 0);
+      let weight = 0, assigned = 0;
+      return weights.map(w => {
+        weight += w;
+        const cumulative = Math.round(total * weight / sum);
+        const share = cumulative - assigned;
+        assigned = cumulative;
+        return share;
+      });
+    }
+
+    function spendPlan(year) {
+      const weights = sbMonths.map((r, i) =>
+        getDaysInMonth(year, i + 1) * 6 * Math.min(100, Math.max(0, Number(r.occ) || 0)) / 100);
+      const scale = weights.reduce((sum, w) => sum + w, 0);
+      const target = b27State.adr > 0 ? b27State.rev / b27State.adr : 0;
+      const nights = weights.map(w => scale ? target * w / scale : 0);
+      const even = Array(12).fill(1);
+      const accounts = new Map();
+      function add(group, name, kind, amounts, unit = 0) {
+        const key = spAccount(group, name);
+        const old = accounts.get(key);
+        if (old) {
+          old.budgets = old.budgets.map((n, i) => n + amounts[i]);
+          return;
+        }
+        accounts.set(key, { key, group, name, kind, budgets: amounts, unit });
+      }
+
+      const unitCosts = emptyTheoVarCats();
+      for (const [cat, cost] of Object.entries(getCostCatTotals())) {
+        unitCosts[VAR_CAT_TO_FIN[cat] || "客房耗材与洗护"] += cost;
+      }
+      const cats = Object.entries(unitCosts);
+      let annualVar = 0;
+      for (const [name, unit] of cats) {
+        const before = spCent(annualVar);
+        annualVar += unit * target;
+        add("主营业务成本", name, "变动", spDistribute(spCent(annualVar) - before, weights), unit);
+      }
+
+      const annual = i => spCent(b27Fixed[i]?.bud);
+      const seasonal = scale ? Math.min(annual(0), Math.max(0, spCent(sbSeasonalLabor))) : 0;
+      const payroll = spDistribute(annual(0) - seasonal, even);
+      const extraPay = spDistribute(seasonal, weights);
+      const management = "管理与固定费用";
+      add(management, "人工工资与福利", "固定", payroll.map((value, i) => value + extraPay[i]));
+      add(management, "场地房租", "固定", spDistribute(annual(1), even));
+      add(management, "日常维保与消杀", "弹性", spDistribute(annual(2) + annual(7), even));
+      add(management, "低值易耗与补货", "弹性", spDistribute(annual(3), even));
+      add(management, "办公通讯与杂费", "弹性", spDistribute(annual(6), even));
+      add("销售与推广费用", "销售与推广费用", "弹性", spDistribute(annual(5), even));
+      add("资本性支出(CapEx)", "家电家具购置", "设备及改造", spDistribute(annual(4), even));
+      for (const row of b27Fixed.filter(r => r.custom)) {
+        add(management, row.name, "固定", spDistribute(spCent(row.bud), even));
+      }
+      // 没有对应预算的科目也保留，实际支出必须能逐笔对回流水。
+      for (const group of Object.keys(FIN_ACCOUNTS.out)) {
+        if (group === "销售与推广费用") continue;
+        for (const name of getGroupCats("out", group)) {
+          if (!accounts.has(spAccount(group, name))) {
+            add(group, name, group.startsWith("资本性支出") ? "设备及改造" : "弹性", Array(12).fill(0));
+          }
+        }
+      }
+      return { accounts, nights, unallocated: !scale ? spCent(annualVar) : 0 };
+    }
+
+    function spLedger(year, split, today) {
+      const months = Array.from({ length: 12 }, () => new Map());
+      expenseLogs.forEach((entry, index) => {
+        if (entry.dir === "in" || entry.group === "其他业务收入") return;
+        const y = Number(entry.year) || CUR_YEAR;
+        const m = Number(entry.month);
+        const sourceDate = spLogDate(entry);
+        const key = spAccount(entry.group, entry.group === "销售与推广费用" ? entry.group : entry.cat);
+        const count = split ? entry.spread || 1 : 1;
+        const shares = spDistribute(spCent(entry.amount), Array(count).fill(1));
+        shares.forEach((amount, offset) => {
+          const pos = (y - year) * 12 + m - 1 + offset;
+          if (!months[pos]) return;
+          if (!months[pos].has(key)) months[pos].set(key, []);
+          const pending = sourceDate > today || spPeriod(year, pos + 1) > today.slice(0, 7);
+          months[pos].get(key).push({ entry, index, amount, sourceDate, pending, offset, month: pos + 1 });
+        });
+      });
+      return months;
+    }
+
+    function spendModel(year, aggregates, split) {
+      const today = zkbToday();
+      const plan = spendPlan(year);
+      const ledger = spLedger(year, split, today);
+      const coverage = split || !expenseLogs.some(r => r.spread > 1) ? ledger : spLedger(year, true, today);
+      const months = aggregates.map((agg, i) => {
+        const key = spPeriod(year, i + 1);
+        const period = today.slice(0, 7);
+        const closed = key < period;
+        const days = agg.daysInMonth;
+        const elapsed = closed ? days : key > period ? 0 : Number(today.slice(8));
+        const nightsLeft = closed ? 0 : days - Math.max(0, elapsed - 1);
+        const plannedUnsold = Math.max(0, Math.min(plan.nights[i] * nightsLeft / days, 6 * nightsLeft) - agg.upcomingNights);
+        const edits = new Map((spendAdjustments[key] || []).map(r => [r.key, r]));
+        for (const account of [...ledger[i].keys(), ...edits.keys()]) {
+          if (plan.accounts.has(account)) continue;
+          let pair;
+          try { pair = JSON.parse(account); } catch { continue; }
+          if (!Array.isArray(pair) || pair.length !== 2 || !pair.every(s => typeof s === "string")) continue;
+          plan.accounts.set(account, { key: account, group: pair[0], name: pair[1], kind: "其他", budgets: Array(12).fill(0), unit: 0 });
+        }
+
+        const rows = Array.from(plan.accounts.values(), account => {
+          const entries = ledger[i].get(account.key) || [];
+          const paid = spSum(entries.filter(e => !e.pending), "amount");
+          const scheduled = spSum(entries, "amount") - paid;
+          const edit = edits.get(account.key) || {};
+          const base = account.budgets[i];
+          const budget = edit.budget ?? base;
+          let expected = 0, upcoming = 0, unsold = 0;
+          if (account.kind === "变动") {
+            expected = spCent(agg.realizedVarCats[account.name]);
+            upcoming = spCent(agg.upcomingVarCats[account.name]);
+            unsold = spCent(plannedUnsold * account.unit);
+          }
+          // 已预付多个月的款项只扣减各月已覆盖的份额，不重复预计下一次付款。
+          const committed = paid + scheduled;
+          const covered = spSum(coverage[i].get(account.key) || [], "amount");
+          let autoForecast = committed;
+          if (!closed) {
+            if (account.kind === "固定") autoForecast += Math.max(0, budget - covered);
+            if (account.kind === "变动") autoForecast += Math.max(0, expected + upcoming + unsold - covered);
+          }
+          const forecast = closed ? paid : Math.max(committed, edit.forecast ?? autoForecast);
+          return { ...account, base, budget, paid, scheduled, expected, upcoming, unsold,
+            forecast, autoForecast, entries, edit, adjusted: edit.budget != null };
+        });
+        return { key, month: i + 1, days, elapsed, closed, rows, agg, plannedUnsold, ...spTotals(rows) };
+      });
+      // 年度按月加总，包括年中新增的未编预算科目。
+      const rows = Array.from(plan.accounts.values(), account => {
+        const parts = months.map(month => month.rows.find(row => row.key === account.key)).filter(Boolean);
+        return { ...account, ...spTotals(parts), entries: parts.flatMap(row => row.entries),
+          adjusted: parts.some(row => row.adjusted) };
+      });
+      const yearView = { key: String(year), closed: String(year) < today.slice(0, 4), rows,
+        elapsed: spSum(months, "elapsed"), days: spSum(months, "days"), ...spTotals(rows) };
+      return { months, yearView, unallocated: plan.unallocated };
+    }
+
+    function spTotals(rows) {
+      const totals = {};
+      for (const field of ["budget", "base", "paid", "scheduled", "forecast", "expected", "upcoming", "unsold"]) {
+        totals[field] = spSum(rows, field);
+      }
+      return totals;
+    }
+
+    const spendReview = document.getElementById("spend-review");
+    const spendEditor = document.getElementById("spend-editor");
+    const spendUI = { split: false, all: false, open: "", byMonth: true, period: "", editing: null };
+
+    function spDifference(value, budget, prefix = "") {
+      if (value > budget) return `<span class="sp-err">${prefix}超 ${spMoney(value - budget)}</span>`;
+      if (value < budget) return `<span class="sp-good">${prefix}低 ${spMoney(budget - value)}</span>`;
+      return budget === 0 ? "—" : prefix + "持平";
+    }
+
+    function spStatus(row, view) {
+      if (row.paid > row.budget) return spDifference(row.paid, row.budget, "已");
+      if (view.closed) return row.paid || !row.budget ? spDifference(row.paid, row.budget) : "未录支出";
+      if (row.forecast > row.budget) return `<span class="sp-warn">预计超 ${spMoney(row.forecast - row.budget)}</span>`;
+      if (!view.elapsed) return row.scheduled ? "有待计款" : "尚未开始";
+      if (row.kind === "变动" && row.expected > 0 && row.paid > row.expected * 1.15) {
+        return '<span class="sp-warn">采购偏快</span>';
+      }
+      if (!row.paid && !row.scheduled) return "未录支出";
+      if (!row.budget) return "未设额度";
+      if (!row.scheduled && row.paid === row.budget) return "已用完";
+      return "预算内";
+    }
+
+    function spLine(row, name, view, attrs) {
+      const ratio = row.budget ? row.paid / row.budget : 0;
+      const rate = row.budget ? fmtP(ratio) : "—";
+      return `<button type="button" class="sp-line" ${attrs}>
+        <span>${escExpHtml(name)}</span>
+        <span>${spMoney(row.budget)}</span><span>${spMoney(row.paid)}</span>
+        <span class="sp-rate">${rate}<span class="sp-mini"><i class="${row.paid > row.budget ? "sp-over" : ""}" style="width:${Math.min(100,ratio * 100)}%"></i></span></span>
+        <span class="sp-rem ${row.paid > row.budget ? "sp-err" : ""}">${spMoney(row.budget-row.paid)}</span>
+        <span class="sp-status">${spStatus(row, view)}</span>
+      </button>`;
+    }
+
+    function spEntryMarkup(item) {
+      const { entry, index, sourceDate, amount, offset, month, pending } = item;
+      const spread = entry.spread || 1;
+      const note = entry.note ? " · " + escExpHtml(entry.note) : "";
+      const origin = spread > 1 && spendUI.split
+        ? ` · 计入 ${month} 月（${offset + 1}/${spread}），原款 ${spMoney(spCent(entry.amount))}` : "";
+      return `<div class="sp-transaction">
+        <span class="sp-muted">${sourceDate.slice(0,4) === String(expYear) ? sourceDate.slice(5).replace("-", "/") : sourceDate}</span>
+        <span>${escExpHtml(entry.cat)}${note}${origin}${entry.isDemo ? " · 示例" : ""}</span>
+        <strong>${pending ? "待计 " : ""}${spMoney(amount)}</strong>
+        <select data-spread="${index}" aria-label="${sourceDate} ${escExpHtml(entry.cat)} 分摊月数">
+          ${[1,2,3,6,12].map(n => `<option value="${n}" ${spread===n ? "selected" : ""}>${n === 1 ? "仅当月" : "分摊 " + n + " 月"}</option>`).join("")}
+        </select>
+      </div>`;
+    }
+
+    function spDetail(row, view) {
+      const entries = row.entries.slice().sort((a,b) => b.sourceDate.localeCompare(a.sourceDate));
+      return `<div class="sp-detail">
+        <div class="sp-detail-head">
+          <b>${row.kind} · ${new Set(entries.map(e => e.index)).size} 笔</b>
+          <span>余额 ${spMoney(row.budget - row.paid)}</span>
+          ${row.scheduled ? `<span>待计入 ${spMoney(row.scheduled)}</span>` : ""}
+          ${view.closed ? "" : `<span>预计合计 ${spMoney(row.forecast)}</span>`}
+          ${row.adjusted ? `<span>原预算 ${spMoney(row.base)}</span>` : ""}
+          ${row.edit?.forecast != null && !view.closed ? "<span>已手调预计额</span>" : ""}
+        </div>
+        ${row.kind === "变动" ? `<div class="sp-note" style="margin-bottom:7px">实住应耗 ${spMoney(row.expected)} · 已订待住 ${spMoney(row.upcoming)} · 预计新增 ${spMoney(row.unsold)}</div>` : ""}
+        ${entries.length ? entries.map(spEntryMarkup).join("") : '<div class="sp-note">本期没有这项支出记录</div>'}
+      </div>`;
+    }
+
+    function renderSpendReview(year, month, monthly, aggregates) {
+      const data = spendModel(year, aggregates, spendUI.split);
+      const view = monthly ? data.months[month - 1] : data.yearView;
+      if (spendUI.period !== view.key) {
+        spendUI.period = view.key;
+        spendUI.open = "";
+        spendUI.all = false;
+      }
+      const title = monthly ? month + " 月" : "全年";
+      const hasActual = view.rows.some(row => row.entries.some(e => !e.pending));
+      const byMonth = !monthly && spendUI.byMonth;
+      const rate = view.budget > 0 ? view.paid / view.budget : null;
+      const balance = view.budget - view.paid;
+      const over = balance < 0;
+      const when = view.closed ? "已结束" : view.elapsed ? "截至 " + zkbToday().slice(5).replace("-", "/") : "尚未开始";
+      const elapsed = view.elapsed / view.days;
+      const annualGap = data.yearView.budget - data.yearView.base;
+      const variable = view.rows.filter(row => row.kind === "变动");
+      const variance = spSum(variable, "paid") - view.expected;
+      const planned = spSum(variable,"budget");
+      const realNights = monthly ? view.agg.realizedNights : aggregates.reduce((n,a) => n+a.realizedNights,0);
+      const unconfirmed = monthly ? view.agg.unconfirmedPastNights : aggregates.reduce((n,a) => n+a.unconfirmedPastNights,0);
+      const annualRef = year !== 2027 ? " · 参考 2027 预算" : "";
+      const statusName = spendUI.split ? "分摊计入" : "已付支出";
+      const fixedPaid = spSum(view.rows.filter(r => r.kind === "固定"), "paid");
+      const otherPaid = view.paid - spSum(variable, "paid") - fixedPaid;
+      const missingMonths = monthly ? [] : data.months.filter(r => r.closed && r.budget > 0 && !r.paid);
+      const priority = row => row.paid > row.budget ? 3 : row.forecast > row.budget ? 2 :
+        row.kind === "变动" && row.expected && row.paid > row.expected*1.15 ? 1 : 0;
+      const sorted = view.rows.slice().sort((a,b) => priority(b)-priority(a) || b.paid-a.paid || b.budget-a.budget);
+      const count = Math.max(5, sorted.filter(priority).length);
+      const shown = spendUI.all ? sorted : sorted.slice(0, count);
+      const openRow = sorted.find(row => row.key === spendUI.open);
+      if (openRow && !shown.includes(openRow)) shown.push(openRow);
+      const adjustmentNote = annualGap ? `手调后全年合计比原预算${annualGap > 0 ? "多" : "少"} ${spMoney(Math.abs(annualGap))}。` : "";
+      const detailRows = byMonth
+        ? data.months.map(r => spLine(r, r.month + " 月", r, `data-month="${r.month}"`)).join("")
+        : shown.map(row => {
+          const expanded = spendUI.open === row.key;
+          const label = row.name + (row.adjusted ? " *" : "");
+          return `<div class="sp-row">${spLine(row, label, view, `data-row="${escExpHtml(row.key)}" aria-expanded="${expanded}"`)}
+            ${expanded ? spDetail(row,view) : ""}</div>`;
+        }).join("");
+      const summary = missingMonths.length ? "有 " + missingMonths.length + " 个月未录支出" : view.closed
+        ? (hasActual ? spDifference(view.paid,view.budget) : "暂无已付流水")
+        : !view.elapsed && view.forecast <= view.budget ? "尚未开始 · 仅供参考"
+        : spDifference(view.forecast, view.budget, "预计");
+      const warning = data.unallocated ? `<div class="sp-warn sp-note">未设置营业月，全年变动预算 ${spMoney(data.unallocated)} 暂无法分配。</div>` : "";
+      const methodsOpen = spendReview.querySelector("details[open]") != null;
+      spendReview.innerHTML = `
+        <div class="sp-head">
+          <div><h3>${title}支出进度</h3><small>${year} 年 · ${when}${annualRef}</small></div>
+          <div class="sp-actions">
+            <div class="sp-switch" role="group" aria-label="支出统计口径">
+              <button type="button" data-basis="cash" aria-pressed="${!spendUI.split}">按付款</button>
+              <button type="button" data-basis="split" aria-pressed="${spendUI.split}">按分摊</button>
+            </div>
+            ${monthly ? '<button type="button" data-edit-budget class="sp-link">调整本月</button>' : ""}
+          </div>
+        </div>
+        <div class="sp-stats" aria-live="polite">
+          <div class="sp-stat"><span class="sp-muted">${title}预算</span><b>${spMoney(view.budget)}</b>
+            <small class="sp-muted">${view.base !== view.budget ? "原预算 " + spMoney(view.base) : "变动 " + spMoney(planned)}</small></div>
+          <div class="sp-stat"><span class="sp-muted">${statusName}</span><b>${spMoney(view.paid)}</b>
+            <small class="sp-muted">${spendUI.split ? "按费用归属月" : "按流水付款日"}</small></div>
+          <div class="sp-stat"><span class="sp-muted">${over ? "已超预算" : "预算剩余"}</span><b class="${over ? "sp-err" : ""}">${spMoney(Math.abs(balance))}</b>
+            <small class="sp-muted">${view.scheduled ? "待计入 " + spMoney(view.scheduled) : "含设备及改造"}</small></div>
+          <div class="sp-stat"><span class="sp-muted">${view.closed ? "预算差异" : monthly ? "预计月底支出" : "预计年末支出"}</span>
+            ${view.closed ? `<b>${summary}</b><small class="sp-muted">按已记流水</small>`
+            : `<b>${missingMonths.length ? "待核" : spMoney(view.forecast)}</b><small>${summary}</small>`}</div>
+        </div>
+        <div class="sp-meter-labels"><span>预算已用 <b class="${over ? "sp-err" : ""}">${rate == null ? "—" : fmtP(rate)}</b></span>
+          <span>时间进度 ${fmtP(elapsed)} · ${view.elapsed}/${view.days} 天</span></div>
+        <div class="sp-progress" role="img" aria-label="累计支出占预算比例与时间进度">
+          <i class="${over ? "sp-over" : ""}" style="width:${Math.min(100,(rate ?? (over?1:0))*100)}%"></i>
+          <b style="left:${elapsed*100}%"></b>
+        </div>
+        <div class="sp-context">
+          <span>已住 <b>${realNights}</b> 间夜 · 应耗 <b>${spMoney(view.expected)}</b></span>
+          <span>变动支出 <b>${spMoney(spSum(variable, "paid"))}</b></span>
+          ${view.expected && spSum(variable,"paid") ? `<span class="${variance > view.expected*.15 ? "sp-warn" : ""}">比应耗${variance > 0 ? "多 " : variance < 0 ? "少 " : "持平"}${variance ? spMoney(Math.abs(variance)) : ""}</span>` : '<span>消耗差异待核</span>'}
+          ${unconfirmed ? `<span class="sp-warn">${unconfirmed} 间夜待确认</span>` : ""}
+        </div>
+        ${warning}
+        <div class="sp-head"><h3>${byMonth ? "分月明细" : "科目明细"}</h3>
+          ${monthly ? `<span class="sp-muted">固定 ${spMoney(fixedPaid)} · 弹性及其他 ${spMoney(otherPaid)}</span>` :
+          `<div class="sp-switch" role="group" aria-label="全年明细"><button type="button" data-breakdown="months" aria-pressed="${byMonth}">按月</button><button type="button" data-breakdown="accounts" aria-pressed="${!byMonth}">按科目</button></div>`}
+        </div>
+        <div class="sp-table">
+          <div class="sp-line sp-th"><span>${byMonth ? "月份" : "科目 · 点开看流水"}</span><span>预算</span><span>${statusName}</span><span class="sp-rate">已用</span><span class="sp-rem">余额</span><span class="sp-status">进度判断</span></div>
+          ${detailRows}
+        </div>
+        <div class="sp-bottom">
+          ${!byMonth && count < sorted.length ? `<button type="button" class="sp-link" data-show-all>${spendUI.all ? "收起明细" : "查看全部 " + sorted.length + " 项"}</button>` : ""}
+          <details ${methodsOpen ? "open" : ""}><summary>预算和预计支出怎么算</summary>
+            <p>2027 年度预算按分月沙盘的计划间夜占比分配变动成本和季节性人工，其余费用平均分配。推广合并核算，维保含应急预备金。其他年份默认参考 2027 预算。* 表示单月已调整。${adjustmentNote}</p>
+            <p>日常流水只统计支出，含设备改造，排除折旧、收入和平台打款。按付款看现金，按分摊看各月归属。点开流水可从付款月开始均摊，原始付款金额保持完整。</p>
+            <p>预计支出按科目汇总。固定支出补足预算，变动支出结合已住应耗、已订待住和剩余日期预计新增间夜，弹性及设备只计已登记款。手调预计合计优先，且至少覆盖已记和待付。过往月份按已记数结算。</p>
+            <p>采购比实住应耗多 15% 提示偏快，集中备货或跨月付款需核对。待确认间夜暂不计应耗。流水未录齐时，预算余额和预计差异仅供参考。</p>
+          </details>
+        </div>`;
+      spendReview.onclick = event => {
+        const button = event.target.closest("button");
+        if (!button) return;
+        const d = button.dataset;
+        if ("editBudget" in d) return editSpendMonth(view);
+        if ("showAll" in d) {
+          spendUI.all = !spendUI.all;
+          if (!spendUI.all) spendUI.open = "";
+        }
+        if (d.row) spendUI.open = d.row === spendUI.open ? "" : d.row;
+        if (d.basis) spendUI.split = d.basis === "split";
+        if (d.breakdown) spendUI.byMonth = d.breakdown === "months";
+        if (d.month) {
+          expMonth = Number(d.month);
+          expScope = "month";
+          expGroupFilter = "全部";
+          renderExpense();
+          saveAllState();
+          spendReview.scrollIntoView({ block: "start" });
+          return;
+        }
+        renderSpendReview(year, month, monthly, aggregates);
+        const replacement = [...spendReview.querySelectorAll("button")].find(el =>
+          Object.keys(d).some(key => el.dataset[key] === d[key]));
+        if (replacement) replacement.focus({ preventScroll: true });
+      };
+      spendReview.onchange = event => {
+        const select = event.target;
+        if (!select.matches("select[data-spread]")) return;
+        const record = expenseLogs[Number(select.dataset.spread)];
+        if (!record || ![1,2,3,6,12].includes(Number(select.value))) return;
+        record.spread = Number(select.value);
+        saveAllState();
+        renderSpendReview(year, month, monthly, aggregates);
+        showSaveToast(record.spread > 1 ? "已保存 · 切换「按分摊」查看各月归属" : "已改为仅计付款当月");
+      };
+    }
+
+    function editSpendMonth(view) {
+      spendUI.editing = view;
+      document.getElementById("spend-editor-title").textContent = view.key.replace("-", " 年 ") + " 月预算";
+      document.getElementById("sp-fields").innerHTML = view.rows.map((row,index) => {
+        function field(key, label, fallback) {
+          const value = row.edit[key];
+          return `<input type="number" inputmode="decimal" min="0" max="999999999" step="0.01"
+            aria-label="${escExpHtml(row.name)}${label}" data-item="${index}" data-field="${key}"
+            value="${value == null ? "" : value/100}" placeholder="${(fallback/100).toFixed(2)}"
+            ${view.closed && key === "forecast" ? "disabled" : ""}>`;
+        }
+        return `<div class="sp-input-row"><span>${escExpHtml(row.name)}</span>
+          ${field("budget","预算",row.base)}${field("forecast","预计合计",row.autoForecast)}</div>`;
+      }).join("");
+      spendEditor.showModal();
+    }
+
+    document.getElementById("sp-cancel").onclick = () => spendEditor.close();
+    document.getElementById("sp-reset").onclick = () => {
+      spendEditor.querySelectorAll("input").forEach(input => { input.value = ""; });
+    };
+    document.getElementById("spend-form").onsubmit = event => {
+      event.preventDefault();
+      const view = spendUI.editing;
+      const edits = view.rows.map(row => ({ key: row.key }));
+      for (const input of spendEditor.querySelectorAll("input")) {
+        if (input.value !== "") edits[Number(input.dataset.item)][input.dataset.field] = spCent(input.valueAsNumber);
+      }
+      const saved = edits.filter(r => r.budget != null || r.forecast != null);
+      if (saved.length) spendAdjustments[view.key] = saved;
+      else delete spendAdjustments[view.key];
+      spendEditor.close();
+      renderExpense();
+      saveAllState();
+    };
+
     function renderExpense(skipTableRebuild = false) {
       const y = Number(expYear) || CUR_YEAR;
       const m = Math.min(12, Math.max(1, Number(expMonth) || CUR_MONTH));
@@ -9309,8 +9859,11 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       const isLeapYear = (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0));
       const yrAvailNights = 6 * (isLeapYear ? 366 : 365);
 
-      const yrLogs = expenseLogs.filter(x => (Number(x.year) || CUR_YEAR) === y);
-      const mLogs = yrLogs.filter(x => Number(x.month) === m).sort((a, b) => a.day - b.day || a.id - b.id);
+      const asOf = zkbToday();
+      const yearEntries = expenseLogs.filter(x => (Number(x.year) || CUR_YEAR) === y);
+      const monthEntries = yearEntries.filter(x => Number(x.month) === m).sort((a, b) => a.day - b.day || a.id - b.id);
+      const yrLogs = yearEntries.filter(x => spLogDate(x) <= asOf);
+      const mLogs = monthEntries.filter(x => spLogDate(x) <= asOf);
       const deprYear = Math.max(0, Number(sbDepr) || 0);
       const mPnl = calcPnL(mRoomRev, mLogs, deprYear / 12, mAgg.extraRev);
       const yPnl = calcPnL(yrRoomRev, yrLogs, deprYear, yAgg.extraRev);
@@ -9362,6 +9915,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       const curRealCashOut = isMo ? mRealCashOut : yrRealCashOut;
       const curRealNetCash = isMo ? mRealNetCash : yrRealNetCash;
       const arSrc = isMo ? mAgg : yAgg;
+      renderSpendReview(y, m, isMo, yAgg.monthly);
 
       // 首屏 3 大核心数：本月营收 / 本月经营利润 / 本月现金净变动
       document.getElementById("usali-hero-rev-lbl").textContent = `${scopePrefix}营收`;
@@ -9674,7 +10228,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       // 新增：1–12 月营收 / GOP / 净利趋势与上年同比（SVG 图表 + 点击月份切换）
       const prevYear = y - 1;
       const prevAggY = getYearRevenueFromBookings(prevYear);
-      const prevLogsY = expenseLogs.filter(x => (Number(x.year) || CUR_YEAR) === prevYear);
+      const prevLogsY = expenseLogs.filter(x => (Number(x.year) || CUR_YEAR) === prevYear && spLogDate(x) <= asOf);
       const privacyLocked = typeof isPrivacyLocked === "function" && isPrivacyLocked();
       const useCtrip26Fallback = (!privacyLocked && prevYear === 2026 && prevAggY.realizedNights < 10);
       const trendSeries = [];
@@ -9879,7 +10433,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
 
       // 模块三：按一级大类筛选 pills + 流水明细表
       const allGroups = ["全部", "其他业务收入", "主营业务成本", "销售与推广费用", "管理与固定费用", "资本性支出(CapEx)"];
-      const usedGroups = allGroups.filter(g => g === "全部" || mLogs.some(x => x.group === g));
+      const usedGroups = allGroups.filter(g => g === "全部" || monthEntries.some(x => x.group === g));
       if (!usedGroups.includes(expGroupFilter)) expGroupFilter = "全部";
       document.getElementById("exp-cat-filters").innerHTML = usedGroups.map(g => {
         const on = g === expGroupFilter;
@@ -9893,8 +10447,8 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       });
 
       // 示例流水提示与演示按钮状态（不自动删旧流水，避免误删真实交易）
-      const demoInMonth = mLogs.filter(x => x.isDemo);
-      const suspectedInMonth = mLogs.filter(x => !x.isDemo && isSuspectedSampleExpense(x));
+      const demoInMonth = monthEntries.filter(x => x.isDemo);
+      const suspectedInMonth = monthEntries.filter(x => !x.isDemo && isSuspectedSampleExpense(x));
       const demoBtn = document.getElementById("exp-load-demo");
       if (demoBtn) {
         demoBtn.textContent = demoInMonth.length > 0 ? `移除演示流水 (${demoInMonth.length})` : "载入演示流水";
@@ -9914,12 +10468,13 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       }
 
       if (!skipTableRebuild) {
-        const visLogs = mLogs.filter(x => expGroupFilter === "全部" || x.group === expGroupFilter);
+        const visLogs = monthEntries.filter(x => expGroupFilter === "全部" || x.group === expGroupFilter);
         if (!visLogs.length) {
           document.getElementById("exp-body").innerHTML = `<tr><td colspan="6" class="py-5 text-center text-[var(--muted-foreground)]">${m} 月暂无收支流水（正式账本从零开始）。请在上方记一笔真实收支，或点击右上角「载入演示流水」体验。</td></tr>`;
           document.getElementById("exp-foot").innerHTML = "";
         } else {
-          const visNet = visLogs.reduce((s, x) => s + (x.dir === "in" ? 1 : -1) * (Number(x.amount) || 0), 0);
+          const arrived = visLogs.filter(x => spLogDate(x) <= asOf);
+          const visNet = arrived.reduce((s, x) => s + (x.dir === "in" ? 1 : -1) * (Number(x.amount) || 0), 0);
           document.getElementById("exp-body").innerHTML = visLogs.map(r => {
             const isIn = r.dir === "in" || r.group === "其他业务收入";
             const bCls = GROUP_BADGE_CLS[r.group] || "bg-[var(--secondary)] text-[var(--foreground)]";
@@ -9928,7 +10483,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
               ? `<span class="ml-1 px-1.5 py-0.5 rounded text-[10px] bg-[var(--warning)]/15 text-[var(--warning)]">演示</span>`
               : (isSuspectedSampleExpense(r) ? `<span class="ml-1 px-1.5 py-0.5 rounded text-[10px] bg-[var(--warning)]/15 text-[var(--warning)]">示例待核</span>` : "");
             return `<tr class="border-b border-[var(--border)]/60">
-              <td class="py-1.5 pr-2 font-medium num whitespace-nowrap">${r.month}月${r.day}日</td>
+              <td class="py-1.5 pr-2 font-medium num whitespace-nowrap">${r.month}月${r.day}日${spLogDate(r) > asOf ? ' · 待计入' : ''}</td>
               <td class="py-1.5 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${bCls}">${r.group}</span></td>
               <td class="py-1.5 px-2 font-medium whitespace-nowrap">${escExpHtml(r.cat)}${sampleTag}</td>
               <td class="py-1 px-2 text-right whitespace-nowrap"><span class="text-xs mr-0.5 ${isIn ? "text-[var(--success)]" : "text-[var(--muted-foreground)]"}">${isIn ? "+" : "-"}</span><input data-eid="${r.id}" data-ef="amount" type="number" min="0" step="10" value="${r.amount}" class="exp-inp w-20 text-right num ${amtCls} px-1.5 py-0.5" /></td>
@@ -9938,7 +10493,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
           }).join("");
 
           document.getElementById("exp-foot").innerHTML = `<tr class="font-semibold bg-[var(--secondary)]/60">
-            <td colspan="3" class="py-2 pr-2">${m} 月${expGroupFilter === "全部" ? "流水净额" : expGroupFilter + "小计"}（共 ${visLogs.length} 笔）</td>
+            <td colspan="3" class="py-2 pr-2">${m} 月${expGroupFilter === "全部" ? "流水净额" : expGroupFilter + "小计"}（已计 ${arrived.length} 笔${visLogs.length > arrived.length ? "，待计 " + (visLogs.length - arrived.length) + " 笔" : ""}）</td>
             <td class="py-2 px-2 text-right num ${visNet >= 0 ? "text-[var(--success)]" : "text-[var(--foreground)]"}">${visNet >= 0 ? "+¥" : "-¥"}${fmt0(Math.abs(visNet))}</td>
             <td colspan="2" class="py-2 pl-2 font-normal text-[var(--muted-foreground)]">其他收入 +¥${fmt0(mPnl.otherRev)} · 各项支出 -¥${fmt0(mPnl.totalOut)}</td>
           </tr>`;
@@ -11056,6 +11611,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
     };
     document.getElementById("exp-month").onchange = e => {
       expMonth = Number(e.target.value);
+      expScope = "month";
       expGroupFilter = "全部";
       renderExpense();
       saveAllState();
@@ -11144,6 +11700,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       mxRevsW = [40, 45, 50]; mxAdrs = [600, 650, 700, 750]; mxRevFilter = "全部";
       liveState = { ...DEFAULT_LIVE };
       expenseLogs = [];
+      spendAdjustments = {};
       customExpCats = { out: {}, in: {} };
       platformPayouts = [];
       finSubView = "overview";
@@ -11332,7 +11889,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
       return {
         state, items, zkbAll, lastBackupAt,
         b27State, b27Fixed, seasons, sbMonths, sbFixed, sbFixedLinked, sbDepr, sbSeasonalLabor,
-        mxRevsW, mxAdrs, liveState, expenseLogs, customExpCats, platformPayouts, expYear, expMonth,
+        mxRevsW, mxAdrs, liveState, expenseLogs, spendAdjustments, customExpCats, platformPayouts, expYear, expMonth,
         activeTab, pricingSubTab, planSubTab,
       };
     }
@@ -11381,6 +11938,7 @@ html[data-theme="dark"] .zkb-toast { background: #2D313C; border: 1px solid rgba
         };
       }
       if (Array.isArray(saved.expenseLogs)) expenseLogs = saved.expenseLogs.map((r, i) => normalizeExpenseLog(r, i + 1)).filter(Boolean);
+      spendAdjustments = normalizeSpendAdjustments(saved.spendAdjustments);
       customExpCats = normalizeCustomExpCats(saved.customExpCats);
       if (Array.isArray(saved.platformPayouts)) platformPayouts = saved.platformPayouts.map((r, i) => normalizePlatformPayout(r, "po_" + (i + 1))).filter(Boolean);
       else platformPayouts = [];
